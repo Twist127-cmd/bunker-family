@@ -740,8 +740,8 @@
    "cat": "main",
    "prio": 2,
    "once": true,
-   "dayMin": 2,
-   "dayMax": 3,
+   "dayMin": 1,
+   "dayMax": 2,
    "bg": "commune",
    "sfx": "fanfare",
    "roles": {
@@ -770,9 +770,9 @@
    ],
    "text": [
     [
-     "25 décembre. Pas de sapin, mais une lampe torche décorée de papier alu.",
-     "Matin de Noël. Quelqu'un a dessiné un sapin au charbon sur le mur, avec des boules en capsules de bouteille.",
-     "25 décembre. Sous le lit de camp le plus proche du générateur, quelqu'un a déposé des paquets emballés dans du papier journal."
+     "Noël au bunker. Pas de sapin, mais une lampe torche décorée de papier alu.",
+     "Noël, version bunker. Quelqu'un a dessiné un sapin au charbon sur le mur, avec des boules en capsules de bouteille.",
+     "Le réveillon a été interrompu, mais pas Noël. Sous le lit de camp le plus proche du générateur, quelqu'un a déposé des paquets emballés dans du papier journal."
     ],
     "{styliste?Quelqu'un} a emballé des cadeaux dans des sacs poubelle « coupe ajustée »."
    ],
@@ -816,8 +816,8 @@
    "arc": "reveillon",
    "prio": 2,
    "once": true,
-   "dayMin": 5,
-   "dayMax": 7,
+   "dayMin": 4,
+   "dayMax": 6,
    "bg": "cuisine",
    "roles": {
     "cheffe": {
@@ -896,8 +896,8 @@
    "arc": "reveillon",
    "prio": 3,
    "once": true,
-   "dayMin": 8,
-   "dayMax": 9,
+   "dayMin": 7,
+   "dayMax": 8,
    "bg": "commune",
    "sfx": "fanfare",
    "cond": "arc(\"reveillon\") >= 1",

@@ -19,7 +19,7 @@ export const SPEEDS = [{ n: 'Lente', v: 30 }, { n: 'Normale', v: 60 }, { n: 'Rap
 const BOX_Y = 131, BOX_H = H - BOX_Y, TXT_X = 8, TXT_W = W - 16, LINE = 11;
 
 export function dateLabel(day) { // jour d'histoire
-  const d = 23 + day;
+  const d = 24 + day; // on entre dans le bunker le 24 décembre au soir : jour 1 = 25 déc.
   return d <= 31 ? `${d} déc.` : `${d - 31} janv.`;
 }
 

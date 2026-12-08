@@ -24,7 +24,7 @@ static void jlog(const char *fmt, ...)
     va_list ap; va_start(ap, fmt); vsnprintf(e->t, sizeof e->t, fmt, ap); va_end(ap);
     G.jn++;
 }
-void eng_date_label(int d, char *out, int outsz) { int x = 23 + d; if (x <= 31) snprintf(out, outsz, "%d déc.", x); else snprintf(out, outsz, "%d janv.", x - 31); }
+void eng_date_label(int d, char *out, int outsz) { int x = 24 + d; if (x <= 31) snprintf(out, outsz, "%d déc.", x); else snprintf(out, outsz, "%d janv.", x - 31); }
 void (*engine_sfx_hook)(const char *id);
 
 static inline int clampi(int v, int a, int b) { return v < a ? a : v > b ? b : v; }

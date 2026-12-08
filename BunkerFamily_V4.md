@@ -120,7 +120,7 @@ Le joueur choisit **un seul membre de sa famille à incarner**, parmi tous ceux 
 
 Créer une vraie **intro cinématique légère** en 6–10 écrans successifs (texte court + ambiance et effets sonores originaux), **lisibles sur 240 × 280**, skippables après la première lecture. Le texte ci-dessous est une référence narrative à polir et adapter sans changer l'esprit :
 
-**Écran 1 — 23 décembre, 18 h 42**  
+**Écran 1 — 24 décembre, 18 h 42**  
 « Le monde vient de partir en fumée. »
 
 **Écran 2**  
@@ -138,7 +138,7 @@ Créer une vraie **intro cinématique légère** en 6–10 écrans successifs (t
 **Écran 6**  
 « Personne n'a pensé au papier toilette. »
 
-**Écran 7 — 24 décembre, 08 h 13**  
+**Écran 7 — 25 décembre, 08 h 13**  
 « Mémé rationne déjà les biscuits. Tonton affirme savoir réparer le générateur. Le dernier café a disparu. »
 
 **Écran 8**  
