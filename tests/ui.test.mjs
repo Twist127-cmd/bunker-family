@@ -62,7 +62,7 @@ test('partie jouable de bout en bout uniquement avec les 4 boutons', () => {
   assert.equal(app.screen, 'intro');
   press(app, BTN.OK, 10);
   assert.equal(app.screen, 'gallery');
-  press(app, BTN.RIGHT, 17); press(app, BTN.OK); press(app, BTN.OK); // Martine → fiche → incarner
+  press(app, BTN.RIGHT, 16); press(app, BTN.OK); press(app, BTN.OK); // Martine (dernière) → fiche → incarner
   assert.equal(app.screen, 'confirmhero');
   press(app, BTN.OK);
   assert.equal(app.screen, 'mission', 'écran « Ta mission » avant le jour 1');
@@ -128,20 +128,20 @@ test('continuer une partie sauvegardée', () => {
   assert.equal(app2.game.state.day, day);
 });
 
-test('portraits : 18 personnages × 8 expressions dessinées distinctes, mapping FR/EN', async () => {
+test('portraits : 17 personnages × 8 expressions dessinées distinctes, mapping FR/EN', async () => {
   const { EXPRESSIONS, normalizeExpr } = await import('../core/expressions.js');
   const { PortraitBank } = await import('../ui/gfx.js');
   assert.deepEqual(portraits.frames, EXPRESSIONS);
   const bank = new PortraitBank(portraits);
   for (const c of content.characters) {
-    assert.ok(portraits.chars[c.id], 'portrait manquant : ' + c.id); // 18 familiaux + 6 secondaires
+    assert.ok(portraits.chars[c.id], 'portrait manquant : ' + c.id); // 17 familiaux + 6 secondaires
     const sigs = new Set(EXPRESSIONS.map((e) => Buffer.from(bank.frame(c.id, e)).toString('base64')));
     assert.equal(sigs.size, 8, c.id + ' : expressions non distinctes');
   }
   for (const [en, fr] of [['neutral', 'neutre'], ['happy', 'heureux'], ['laugh', 'hilare'], ['surprise', 'surpris'], ['suspicious', 'mefiant'], ['angry', 'furieux'], ['sad', 'triste'], ['panic', 'panique']]) assert.equal(normalizeExpr(en), fr);
 });
 
-test('voix : les 24 personnages ont une voix et chaque son de signature existe', async () => {
+test('voix : les 23 personnages ont une voix et chaque son de signature existe', async () => {
   const fs = await import('node:fs');
   const main = fs.readFileSync(new URL('../web/platform.js', import.meta.url), 'utf8');
   const sfxIds = new Set([...main.matchAll(/^\s+(\w+): \[\[/gm), ...main.matchAll(/ (\w+): \[\[/g)].map((m) => m[1]));
@@ -154,7 +154,7 @@ test('voix : les 24 personnages ont une voix et chaque son de signature existe',
   const calls = [];
   const app = new App(content, portraits, { load: () => null, save: () => {}, sfx: () => {}, voice: (v) => calls.push(v.pitch) });
   app.meta.speed = 1;
-  app.game.newGame('hatim', 3); app.route();
+  app.game.newGame('jean_pierre', 3); app.route();
   while (app.screen === 'daystart') { app.input({ type: 'press', btn: BTN.OK }); app.tick(20); }
   for (let i = 0; i < 60; i++) app.tick(50);
   assert.ok(calls.length > 3, 'bips de voix émis : ' + calls.length);

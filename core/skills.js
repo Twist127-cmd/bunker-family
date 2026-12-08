@@ -1,4 +1,4 @@
-// Compétences spéciales des 18 survivants V3, traduites en effets exécutables.
+// Compétences spéciales des survivants V3, traduites en effets exécutables.
 // Chaque compétence : coût (recharge), limite, risque, rétroaction visible (texte + deltas).
 import { keyedRoll } from './rng.js';
 
@@ -78,17 +78,6 @@ export const SKILLS = {
         return { text: `Un coup de clé : énergie +14 ! Un coup de malchance : ${k === 'water' ? 'un tuyau voisin fuit (eau −10)' : 'la serrure du sas se décroche (sécurité −8)'}.`, expr: 'surpris', sfx: 'fail' };
       }
       return { text: '« Ça passe, tranquille ! » Un coup de clé bien placé, énergie +14.', expr: 'rire', sfx: 'repair' };
-    },
-  },
-  // Hatim — MY BOY !
-  morale_loud: {
-    target: null,
-    run(g, h, t, d) {
-      const s = g.state; const L = lowestMood(g, 2, h);
-      for (const i of L) { s.chars[i].mood = clamp(s.chars[i].mood + 3, 0, 10); relAdd(g, d, i, h, 1); }
-      res(g, d, 'morale', 8); res(g, d, 'security', -8);
-      g.ctx({}, d, 'skill').doCall('set', ['bruit']);
-      return { text: `« MY BOOOOY ! » ${L.map((i) => N(g, i)).join(' et ')} retrouvent le sourire (moral +8). Les murs aussi ont entendu (sécurité −8).`, expr: 'rire', sfx: 'loud' };
     },
   },
   // Maëlle — ON M'A DIT QUE…

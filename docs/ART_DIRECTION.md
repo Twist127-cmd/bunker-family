@@ -1,10 +1,10 @@
 # Direction artistique
 
 ## Référence officielle
-**`Info/Pixelart.png`** (planche « CASTING VISUEL », fournie par l'utilisateur) : portraits pixel art caricaturaux, grosses têtes, contours marqués, cartes à cadre bronze sur mur de briques, tuyaux rouges, lampes grillagées, panneaux radioactifs. Note : la carte n° 14 est étiquetée « Xavier marceau » sur la planche mais représente **Nathalie** (correction de casting validée) ; la carte 6 indique « Hatim v », affiché « Hatim » faute de nom confirmé.
+**`Info/Pixelart.png`** (planche « CASTING VISUEL », fournie par l'utilisateur) : portraits pixel art caricaturaux, grosses têtes, contours marqués, cartes à cadre bronze sur mur de briques, tuyaux rouges, lampes grillagées, panneaux radioactifs. Note : la carte n° 14 est étiquetée « Xavier marceau » sur la planche mais représente **Nathalie** (correction de casting validée). La carte 6 correspond à un personnage retiré du jeu.
 
 ## Références officielles des expressions
-**`Info/Expression Sheet 1.png`, `2.png`, `3.png`** : feuilles d'expressions dessinées, 6 personnages par planche dans l'ordre V3 (planche 1 : Éric, Valérie, Clément, Marie, Pierre, Hatim ; planche 2 : Maëlle, Xavier, Caroline, Louis, Sacha, Salomé ; planche 3 : Didier, Nathalie — étiquetée « Xavier marceau », correction validée —, Antonin, Lise, Jean-Pierre, Martine). Chaque personnage : 8 expressions validées.
+**`Info/Expression Sheet 1.png`, `2.png`, `3.png`** : feuilles d'expressions dessinées, 6 personnages par planche dans l'ordre V3 (planche 1 : Éric, Valérie, Clément, Marie, Pierre — le 6ᵉ panneau, personnage retiré du jeu, est ignoré ; planche 2 : Maëlle, Xavier, Caroline, Louis, Sacha, Salomé ; planche 3 : Didier, Nathalie — étiquetée « Xavier marceau », correction validée —, Antonin, Lise, Jean-Pierre, Martine). Chaque personnage : 8 expressions validées.
 
 | Expression (moteur) | Nom anglais accepté | Usage narratif typique |
 |---|---|---|
@@ -26,7 +26,7 @@ Pipeline local `tools/build_sprites.mjs` :
 1. découpe des **144 vignettes dessinées** des planches (grille détectée automatiquement sur les plaques d'étiquette, consignée dans `data/family/expression_sheets.json`) ;
 2. réduction **56×56** (affichage ×2 = 112 px en scène, ×1 en liste, ×0,5 en mosaïque) avec léger renfort de contraste ;
 3. palette **4 bpp par personnage** : 14 couleurs communes à ses 8 expressions + 2 couleurs d'effets fixes (bleu sueur/larmes, rouge symbole de colère) pour conserver les FX des planches ;
-4. stockage **base (neutre) + 7 patchs rectangulaires** : 18 × 8 ≈ **227 Ko**, format identique web et ESP32 (`firmware/generated/bf_portraits.h`).
+4. stockage **base (neutre) + 7 patchs rectangulaires** : 17 × 8 ≈ **215 Ko**, format identique web et ESP32 (`firmware/generated/bf_portraits.h`).
 
 Animation au rendu : bouche qui parle (alternance neutre ↔ heureux pendant la frappe du texte), tremblement (furieux/panique), sautillement (hilare), sursaut (surpris), respiration lente. `Info/Pixelart.png` reste la référence du casting visuel global ; les photos du PowerPoint ne servent qu'au contrôle d'identité, **aucune photo n'est affichée en jeu**.
 

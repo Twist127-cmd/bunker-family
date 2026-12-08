@@ -27,7 +27,7 @@
       "id": "ouv_papier_toilette", "title": "Le papier toilette", "cat": "main", "prio": 1, "weight": 10, "once": true, "dayMax": 1, "bg": "couloir",
       "roles": { "decouvreur": { "cond": "true", "pick": "random" }, "vendeur": { "any": ["sacha", "maelle", "pierre"], "pick": "random", "optional": true } },
       "speaker": "decouvreur", "expr": "panique", "tags": ["penurie", "humour", "ouverture"],
-      "text": ["Cri depuis les toilettes. {decouvreur} : « QUI A PENSÉ AU PAPIER TOILETTE ? »", "Personne. Il reste un rouleau. Un seul. Pour dix-huit personnes et trente jours."],
+      "text": ["Cri depuis les toilettes. {decouvreur} : « QUI A PENSÉ AU PAPIER TOILETTE ? »", "Personne. Il reste un rouleau. Un seul. Pour dix-sept personnes et trente jours."],
       "choices": [
         { "label": "Instaurer des quotas", "effects": "counter(\"efficacite\") += 1; morale -= 2; set(\"quota_pq\")", "text": "Quatre feuilles par personne et par jour. Caroline tient le registre. Personne n'a jamais été aussi précis.", "expr": "mefiant", "tags": ["autoritaire", "organisation"] },
         { "label": "Lancer une recherche de rouleaux", "check": { "who": "hero", "stat": "chance", "dc": 6 }, "success": { "text": "Derrière une caisse : un pack de douze rouleaux. Tu es acclamé comme un héros de guerre.", "effects": "morale += 8; relAll(hero, 1); set(\"pq_trouve\")", "expr": "hilare" }, "fail": { "text": "Tu trouves des journaux de 1987. Ce sera ça. Lecture et hygiène en même temps.", "effects": "morale += 1; secret(\"dictaphone\")", "expr": "triste" }, "tags": ["enquete"] },
@@ -36,9 +36,9 @@
     },
     {
       "id": "ouv_premiere_nuit", "title": "La première nuit", "cat": "main", "prio": 1, "weight": 10, "once": true, "dayMax": 1, "bg": "dortoir",
-      "roles": { "ronfleur": { "any": ["jean_pierre", "didier", "eric", "hatim"], "pick": "random" }, "insomniaque": { "cond": "x != ronfleur && (tag(x,'batterie_sociale') || tag(x,'dramatique') || tag(x,'ado') || tag(x,'horreur') || tag(x,'confort'))", "pick": "random" } },
+      "roles": { "ronfleur": { "any": ["jean_pierre", "didier", "eric"], "pick": "random" }, "insomniaque": { "cond": "x != ronfleur && (tag(x,'batterie_sociale') || tag(x,'dramatique') || tag(x,'ado') || tag(x,'horreur') || tag(x,'confort'))", "pick": "random" } },
       "speaker": "insomniaque", "expr": "triste", "tags": ["sommeil", "humour", "ouverture"],
-      "text": ["Première nuit au bunker. Dix-huit lits de camp, une seule ampoule, et {ronfleur} qui ronfle comme un moteur diesel.", "{insomniaque} n'a pas fermé l'œil. {insomniaque|Il|Elle} te regarde avec des cernes jusqu'au menton."],
+      "text": ["Première nuit au bunker. Dix-sept lits de camp, une seule ampoule, et {ronfleur} qui ronfle comme un moteur diesel.", "{insomniaque} n'a pas fermé l'œil. {insomniaque|Il|Elle} te regarde avec des cernes jusqu'au menton."],
       "choices": [
         { "label": "Réorganiser le dortoir", "effects": "rel(insomniaque, hero) += 3; rel(ronfleur, hero) -= 1; morale += 2", "text": "{ronfleur} est déplacé près du générateur. Le générateur couvre le ronflement. Ou l'inverse.", "expr": "heureux", "tags": ["organisation", "bienveillant"] },
         { "label": "Distribuer des bouchons d'oreille en mie de pain", "effects": "food -= 2; allMood(1)", "text": "Ça marche. Le dortoir entier sent la boulangerie. Tout le monde rêve de croissants.", "expr": "hilare", "tags": ["humour", "bienveillant"] },

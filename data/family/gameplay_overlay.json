@@ -149,13 +149,13 @@
         "branches": [
           "Ouvrir avec caméra : découverte",
           "Laisser fermé : la rumeur grossit",
-          "Envoyer Hatim : tout le bunker l'entend"
+          "Envoyer Pierre en éclaireur : il ressort en courant"
         ]
       },
       "objet": "Lampe torche + trousse",
       "peur": "Une porte qui grince toute seule",
       "manie": "Citer un film d'horreur",
-      "allie": "hatim",
+      "allie": "pierre",
       "rival": "valerie",
       "genre": "f",
       "genre_source": "V3 diapo 5 : « Elle soigne »"
@@ -198,46 +198,6 @@
       "rival": "caroline",
       "genre": "m",
       "genre_source": "V3 diapo 6 : « Il soulève »"
-    },
-    "hatim": {
-      "tags": [
-        "informaticien",
-        "costaud",
-        "motivateur",
-        "bruyant",
-        "bavard"
-      ],
-      "skill": {
-        "cat": "morale_loud",
-        "cooldown": 3,
-        "conditions": "Toujours possible (sauf si le silence est vital).",
-        "effets": "Discours « MY BOY ! » : humeur +3 des deux plus déprimés, moral +8.",
-        "risque": "Impossible de rester discret : sécurité −8, le bruit peut attirer quelqu'un.",
-        "recharge": "3 jours"
-      },
-      "auto": {
-        "declencheurs": [
-          "silence",
-          "annonce"
-        ],
-        "priorite": 2
-      },
-      "intrigue": {
-        "arc": "silence",
-        "conditions": "Sécurité < 50 ou intrus dehors",
-        "branches": [
-          "Hatim tient bon : exploit",
-          "MY BOOOOY ! : intrusion",
-          "On le bâillonne avec une chaussette : vexé"
-        ]
-      },
-      "objet": "Ordinateur portable blindé",
-      "peur": "Le mode silencieux",
-      "manie": "Appeler tout le monde « MY BOY »",
-      "allie": "marie",
-      "rival": "maelle",
-      "genre": "m",
-      "genre_source": "V3 diapo 7 : « Il appelle »"
     },
     "maelle": {
       "tags": [
@@ -680,7 +640,7 @@
       "peur": "Boire seul",
       "manie": "« HEIN ? »",
       "allie": "martine",
-      "rival": "hatim",
+      "rival": "caroline",
       "genre": "m",
       "genre_source": "V3 diapo 18 : « Il adore »"
     },

@@ -981,8 +981,7 @@
     {
      "label": "Le fou rire du réveillon",
      "skill": [
-      "morale_laugh",
-      "morale_loud"
+      "morale_laugh"
      ],
      "effects": "set(\"reveillon_reussi\"); morale += 15 + 2 * counter(\"fete\"); allMood(2); arc(\"reveillon\") = 2; schedule(\"rev_lendemain\", 1)",
      "text": "Ton rire déclenche celui de tout le bunker. On parlera de ce réveillon pendant cent ans.",
@@ -1081,7 +1080,7 @@
     {
      "label": "Faire comme si personne n'était là",
      "effects": "arc(\"porte\") = 1; morale -= 4; schedule(\"porte_retour\", 3)",
-     "text": "Tout le monde retient son souffle. Même Hatim. Surtout pas Hatim.",
+     "text": "Tout le monde retient son souffle. Même ceux qui n'ont pas compris pourquoi.",
      "expr": "panique",
      "tags": [
       "silence",
@@ -1428,7 +1427,7 @@
     {
      "label": "Les partager",
      "effects": "food += 4; morale += 5",
-     "text": "Trois tomates pour dix-huit personnes. Chacun a eu une miette. Chacun a souri.",
+     "text": "Trois tomates pour dix-sept personnes. Chacun a eu une miette. Chacun a souri.",
      "expr": "hilare",
      "tags": [
       "partage"

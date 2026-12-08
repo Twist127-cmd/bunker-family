@@ -1,6 +1,6 @@
 # BUNKER FAMILY
 
-Jeu de survie narrative familiale, humoristique, à choix et conséquences croisées — écran **240 × 280**, **4 boutons**, 18 survivants réels (casting V3), simulateur web d'abord, ESP32-C6-LCD-1.69 ensuite.
+Jeu de survie narrative familiale, humoristique, à choix et conséquences croisées — écran **240 × 280**, **4 boutons**, 17 survivants réels (casting V3), simulateur web d'abord, ESP32-C6-LCD-1.69 ensuite.
 
 **Jouer en ligne (téléphone ou PC) : https://twist127-cmd.github.io/bunker-family/web/** — liens des porte-clés NFC : [docs/LIENS_NFC.md](docs/LIENS_NFC.md)
 
@@ -10,14 +10,14 @@ Jeu de survie narrative familiale, humoristique, à choix et conséquences crois
 
 ```text
 Info/                 Sources privées (PPTX V3, PDF V3, Pixelart.png, Expression Sheet 1-3.png) — jamais servies ni publiées
-data/family/          characters.json (18 fiches V3 importées, tracées par diapositive),
+data/family/          characters.json (17 fiches V3 importées, tracées par diapositive),
                       gameplay_overlay.json (extrapolations de jeu documentées), expression_sheets.json
 data/events/          245 événements déclaratifs (conditions, rôles, choix, effets, effets différés)
 data/arcs/            23 intrigues        data/endings/  18 fins
 data/dialogues/       réactions, comportements automatiques, répliques
 data/config/          équilibrage, secrets, intro
 core/                 MOTEUR portable (aucune dépendance plateforme) : engine, expr (mini-langage),
-                      content (compilation/validation), rng, skills (18 compétences), actions
+                      content (compilation/validation), rng, skills (17 compétences), actions
 ui/                   Interface portable 240×280 : app (écrans), gfx (framebuffer RGB565), font (police
                       pixel à accents), backgrounds (décors en primitives), input (4 boutons, anti-rebond)
 web/                  Plateforme navigateur : index.html, main.js (canvas, clavier + tactile, WebAudio, localStorage),

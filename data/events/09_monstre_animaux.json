@@ -364,7 +364,7 @@
       "expr": "surpris"
      },
      "fail": {
-      "text": "Le détecteur ne détecte plus que Hatim. Il faut admettre que Hatim est bruyant.",
+      "text": "Le détecteur ne détecte plus que le rire de Nathalie. Il faut admettre que Nathalie est bruyante.",
       "effects": "morale += 3; schedule(\"mon_sous_le_lit\", 3)",
       "expr": "hilare"
      },
@@ -1319,7 +1319,7 @@
     {
      "label": "Rire et partager ce qui reste",
      "effects": "morale += 4",
-     "text": "Il restait une tablette cachée. Chacun a un carré. Jadis a une miette. Elle crie « MY BOY ». On ne sait pas d'où ça vient.",
+     "text": "Il restait une tablette cachée. Chacun a un carré. Jadis a une miette. Elle crie « HEIN ? ». On sait très bien d'où ça vient.",
      "expr": "hilare",
      "tags": [
       "partage",
@@ -1356,7 +1356,7 @@
    ],
    "text": [
     "3 h du matin. Une voix inconnue résonne dans le dortoir : un grognement rauque, puis « Grrr…? ».",
-    "{peureux} hurle, réveille tout le monde, et se barricade derrière un matelas. Dix-huit personnes en pyjama, lampes braquées… sur la cage de Jadis."
+    "{peureux} hurle, réveille tout le monde, et se barricade derrière un matelas. Dix-sept personnes en pyjama, lampes braquées… sur la cage de Jadis."
    ],
    "choices": [
     {
@@ -1374,7 +1374,7 @@
     {
      "label": "Couvrir la cage et tout le monde au lit",
      "effects": "morale += 2; mood(peureux) -= 1",
-     "text": "Jadis proteste : « MY BOY ! » sous sa couverture. Le dortoir finit par rire. Puis par dormir.",
+     "text": "Jadis proteste : « HEIN ?! » sous sa couverture. Le dortoir finit par rire. Puis par dormir.",
      "expr": "hilare",
      "tags": [
       "humour"
@@ -1475,8 +1475,8 @@
    ]
   },
   {
-   "id": "jadis_myboy",
-   "title": "MY BOY à plumes",
+   "id": "jadis_hein",
+   "title": "HEIN ? à plumes",
    "cat": "main",
    "once": true,
    "dayMin": 5,
@@ -1486,11 +1486,11 @@
     "jadis": {
      "id": "jadis"
     },
-    "hatim": {
-     "id": "hatim"
+    "papi": {
+     "id": "jean_pierre"
     }
    },
-   "speaker": "hatim",
+   "speaker": "papi",
    "expr": "hilare",
    "tags": [
     "humour",
@@ -1499,17 +1499,17 @@
    ],
    "text": [
     [
-     "Hatim passe une heure devant la cage de Jadis : « Répète après moi, MY BOY : MY BOOOY ! »",
-     "Hatim donne des cours de langue à Jadis. Une seule leçon : « MY BOY ».",
-     "Hatim a décidé que Jadis dirait « MY BOY ». Il répète depuis une heure. Jadis le fixe."
+     "Jean-Pierre passe une heure devant la cage de Jadis à lui raconter sa vie. Très fort.",
+     "Jean-Pierre donne des cours de chant à Jadis. Jadis écoute. Jadis retient.",
+     "Jean-Pierre parle à Jadis depuis une heure. Jadis le fixe, la tête penchée."
     ],
-    "Jadis le regarde, penche la tête… et lâche un « MY BOOOOY ! » parfait, à un volume qu'on ne pensait pas possible pour un si petit oiseau."
+    "Jadis ouvre le bec… et lâche un « HEIN ? » parfait, avec la voix exacte de Jean-Pierre, à un volume qu'on ne pensait pas possible pour un si petit oiseau."
    ],
    "choices": [
     {
      "label": "Applaudir le duo",
-     "effects": "morale += 6; security -= 2; set(\"jadis_myboy\")",
-     "text": "Désormais, chaque matin, Hatim et Jadis se saluent par un double « MY BOY ». Le bunker a deux réveils. Aucun ne se règle.",
+     "effects": "morale += 6; security -= 2; set(\"jadis_hein\")",
+     "text": "Désormais, chaque matin, Jadis crie « HEIN ? » et Jean-Pierre répond « QUOI ? ». Le bunker a deux réveils. Aucun ne se règle.",
      "expr": "hilare",
      "tags": [
       "humour",
@@ -1518,7 +1518,7 @@
     },
     {
      "label": "« Pas ça, pitié ! »",
-     "effects": "morale += 2; rel(hatim, hero) -= 1",
+     "effects": "morale += 2; rel(papi, hero) -= 1",
      "text": "Trop tard. Jadis a appris. Elle le dira au pire moment, c'est certain.",
      "speaker": "jadis",
      "expr": "hilare",
@@ -1588,7 +1588,7 @@
     {
      "label": "Ouvrir une boîte de croquettes",
      "effects": "food -= 1; attr(abou, \"faim\") -= 4; mood(abou) += 2",
-     "text": "Le bruit des croquettes arrête net la poursuite. Abou oublie la perruche. Jadis rentre dans sa cage en grommelant « MY BOY ».",
+     "text": "Le bruit des croquettes arrête net la poursuite. Abou oublie la perruche. Jadis rentre dans sa cage en grommelant « HEIN ? ».",
      "expr": "heureux",
      "tags": [
       "animal"

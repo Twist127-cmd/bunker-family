@@ -229,7 +229,7 @@
     {
      "label": "Lui faire une fête d'adieu",
      "effects": "arc(\"generateur\") = 5; morale += 8; set(\"generateur_sauve\")",
-     "text": "Une guirlande, un discours d'Éric, un « MY BOY » de Hatim. Le générateur semble ronronner plus fort. Coïncidence ?",
+     "text": "Une guirlande, un discours d'Éric, un fou rire général. Le générateur semble ronronner plus fort. Coïncidence ?",
      "expr": "hilare",
      "tags": [
       "fete",
@@ -311,7 +311,6 @@
     "nostalgique": {
      "any": [
       "jean_pierre",
-      "hatim",
       "eric"
      ],
      "optional": true,
@@ -541,7 +540,7 @@
     {
      "label": "Une constitution absurde",
      "effects": "morale += 8; secret(\"constitution\"); set(\"constitution_votee\")",
-     "text": "Article 7 : « Hatim n'a droit qu'à trois MY BOY par jour. » Article 8 : « Hatim conteste l'article 7. » Adopté.",
+     "text": "Article 7 : « Interdiction de crier avant 8 h. » Article 8 : « Interdiction de contester l'article 7 avant 8 h. » Adopté.",
      "expr": "hilare",
      "tags": [
       "humour"
@@ -883,7 +882,7 @@
     {
      "label": "Prendre des bonnes résolutions",
      "effects": "morale += 5; counter(\"efficacite\") += 1",
-     "text": "Résolutions : Hatim parlera moins fort, Éric n'installera plus de bouton, Clément fera moins de plans. Elles tiennent jusqu'à midi.",
+     "text": "Résolutions : Martine laissera toucher ses casseroles, Éric n'installera plus de bouton, Clément fera moins de plans. Elles tiennent jusqu'à midi.",
      "expr": "hilare",
      "tags": [
       "humour"
@@ -1096,7 +1095,7 @@
    ],
    "text": [
     "Des pucerons ! Des centaines, sur les plants de tomates. {jardinier} est au bord des larmes.",
-    "Les solutions proposées vont du savon noir au « MY BOY » de Hatim pour les effrayer."
+    "Les solutions proposées vont du savon noir au fou rire de Nathalie pour les effrayer."
    ],
    "choices": [
     {
@@ -1530,7 +1529,6 @@
    "roles": {
     "geek": {
      "any": [
-      "hatim",
       "clement",
       "eric",
       "caroline"
@@ -1553,7 +1551,7 @@
     {
      "label": "Organiser une lecture publique",
      "effects": "morale += 8; counter(\"ordinateur\") -= 2",
-     "text": "L'ordinateur récite ses poèmes avec une voix de synthèse. Jean-Pierre pleure. Hatim applaudit trop fort.",
+     "text": "L'ordinateur récite ses poèmes avec une voix de synthèse. Jean-Pierre pleure. Nathalie applaudit trop fort.",
      "expr": "hilare",
      "tags": [
       "fete",
@@ -1583,7 +1581,6 @@
    "roles": {
     "geek": {
      "any": [
-      "hatim",
       "clement",
       "eric",
       "caroline"
@@ -1785,7 +1782,7 @@
     {
      "label": "Tourner le film",
      "effects": "arc(\"surveille\") = 3; morale += 8; set(\"film_famille\")",
-     "text": "Dix-huit messages : des blagues, des larmes, un « MY BOY » saturé. Le meilleur film jamais tourné dans un bunker.",
+     "text": "Dix-sept messages : des blagues, des larmes, un « HEIN ? » saturé. Le meilleur film jamais tourné dans un bunker.",
      "expr": "hilare",
      "tags": [
       "famille"
@@ -1893,7 +1890,7 @@
    ],
    "text": [
     "{deco} propose que chacun décore son coin du dortoir. Dessins, photos, objets fétiches : le dortoir devient un musée de la famille.",
-    "On découvre beaucoup de choses sur chacun. Et un poster de Hatim dans le coin de Hatim."
+    "On découvre beaucoup de choses sur chacun. Et un poster de Sacha dans le coin de Sacha."
    ],
    "choices": [
     {

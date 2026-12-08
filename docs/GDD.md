@@ -1,7 +1,7 @@
 # Game Design Document — BUNKER FAMILY (document vivant)
 
 ## Promesse
-Survie narrative humoristique en pixel art, 240×280, 4 boutons. On incarne **un** des 18 survivants V3 ; les 17 autres vivent leur vie, réagissent, se vexent, s'allient. 30 jours = 30 tours enchaînables, 20 à 40 minutes. Environ 70 % comédie familiale, 20 % survie, 10 % mystère.
+Survie narrative humoristique en pixel art, 240×280, 4 boutons. On incarne **un** des 17 survivants V3 ; les 16 autres vivent leur vie, réagissent, se vexent, s'allient. 30 jours = 30 tours enchaînables, 20 à 40 minutes. Environ 70 % comédie familiale, 20 % survie, 10 % mystère.
 
 ## Boucle d'une journée (implémentée)
 1. **Bilan** : entretien quotidien (nourriture −4, eau −4, énergie −4, moral −1, sécurité −2 ; ajusté par drapeaux : rationnement, potager, ordinateur), pénuries (faim/soif blessent), retours d'absence, humeur qui suit le moral.
@@ -16,11 +16,11 @@ Survie narrative humoristique en pixel art, 240×280, 4 boutons. On incarne **un
 Nourriture, Eau, Énergie, Moral, Sécurité (0–100). Seuils de crise à 20 : faim → `crise_faim`, soif → `crise_soif`, énergie → `gen_panne`, moral → `crise_mutinerie`, sécurité → `crise_intrusion`. Objets narratifs : piles, médicaments, pièces détachées, chocolat, café, clé « P.I. », bûche, objets inutiles (fauteuil, trophée, nain de jardin, bibelot) revendables par Sacha.
 
 ## Personnages
-18 fiches V3 importées (`data/family/characters.json`) : 6 stats (total 30), 3 forces, 3 faiblesses, compétence, comportement auto, graine d'intrigue, phrase culte, liens. Couche de jeu documentée (`gameplay_overlay.json`) : tags, mécanique de compétence, allié naturel, rival, objet, peur, manie. **Le genre grammatical** (accords français) est tiré du texte des fiches V3 (source citée par personnage).
+17 fiches V3 importées (`data/family/characters.json`) : 6 stats (total 30), 3 forces, 3 faiblesses, compétence, comportement auto, graine d'intrigue, phrase culte, liens. Couche de jeu documentée (`gameplay_overlay.json`) : tags, mécanique de compétence, allié naturel, rival, objet, peur, manie. **Le genre grammatical** (accords français) est tiré du texte des fiches V3 (source citée par personnage).
 
-État en partie : santé, humeur, blessé, malade, absent, recharge de compétence. **Relations directionnelles** 18×18 (−10…+10), initialisées par les liens V3 (partenaire 7, parent/enfant 5, fratrie 4 ; −1 si « à confirmer »), allié (4), rival (−1). **Mémoire** : accusation, confiscation, humiliation, rumeur, trahison, vexation, rancune… utilisée par les votes, les répliques et les réactions.
+État en partie : santé, humeur, blessé, malade, absent, recharge de compétence. **Relations directionnelles** 17×17 (−10…+10), initialisées par les liens V3 (partenaire 7, parent/enfant 5, fratrie 4 ; −1 si « à confirmer »), allié (4), rival (−1). **Mémoire** : accusation, confiscation, humiliation, rumeur, trahison, vexation, rancune… utilisée par les votes, les répliques et les réactions.
 
-## Compétences (18, toutes exécutables)
+## Compétences (17, toutes exécutables)
 | Personnage | Compétence V3 | Mécanique |
 |---|---|---|
 | Éric | Ça doit marcher | énergie +22, annule une panne ; 1/4 : bruit inquiétant → incident à J+2 |
@@ -28,7 +28,6 @@ Nourriture, Eau, Énergie, Moral, Sécurité (0–100). Seuils de crise à 20 : 
 | Clément | Plan B, puis plan C | annule une décision après son résultat, 1×/partie |
 | Marie | Bobo ou zombie ? | soin +4 sans médicament, recharge 4 j |
 | Pierre | Un coup de clé… | énergie +14 ; 30 % casse autre chose |
-| Hatim | MY BOY ! | moral +8, humeur des 2 plus déprimés +3 ; sécurité −8 |
 | Maëlle | On m'a dit que… | +3 confiance de 2 proches ; démasquée : moral −10 |
 | Xavier | Je m'en occupe ! | sauve un blessé ou +15 provisions ; 35 % blessé |
 | Caroline | Les comptes sont pas bons | révèle le voleur, protège le stock, +6 |

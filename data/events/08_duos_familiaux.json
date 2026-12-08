@@ -51,7 +51,7 @@
    ]
   },
   {
-   "id": "duo_hatim_clement",
+   "id": "duo_eric_clement",
    "title": "Le duel technologique",
    "cat": "main",
    "once": true,
@@ -59,8 +59,8 @@
    "weight": 7,
    "bg": "radio",
    "roles": {
-    "hatim": {
-     "id": "hatim"
+    "eric": {
+     "id": "eric"
     },
     "clement": {
      "id": "clement"
@@ -74,15 +74,15 @@
     "humour"
    ],
    "text": [
-    "Hatim et Clément se disputent sur la meilleure façon d'optimiser le bunker. Hatim : « Un algorithme, MY BOY ! » Clément : « Un tableau, avec des couleurs. »",
+    "Éric et Clément se disputent sur la meilleure façon d'optimiser le bunker. Éric : « Un bouton. Qui clignote. » Clément : « Un tableau, avec des couleurs. »",
     "Ils te demandent d'arbitrer. Ils ont chacun préparé une présentation."
    ],
    "choices": [
     {
-     "label": "Équipe Hatim",
-     "effects": "rel(hatim, hero) += 3; rel(clement, hero) -= 1; energy += 4",
-     "text": "L'algorithme de Hatim calcule les rations avec précision. Il le présente en hurlant les chiffres.",
-     "speaker": "hatim",
+     "label": "Équipe Éric",
+     "effects": "rel(eric, hero) += 3; rel(clement, hero) -= 1; energy += 4",
+     "text": "Le bouton d'Éric coupe les lumières inutiles. Il clignote fièrement. Personne n'ose demander ce qu'il fait d'autre.",
+     "speaker": "eric",
      "expr": "hilare",
      "tags": [
       "choix_camp"
@@ -90,7 +90,7 @@
     },
     {
      "label": "Équipe Clément",
-     "effects": "rel(clement, hero) += 3; rel(hatim, hero) -= 1; counter(\"efficacite\") += 1",
+     "effects": "rel(clement, hero) += 3; rel(eric, hero) -= 1; counter(\"efficacite\") += 1",
      "text": "Le tableau de Clément, en sept couleurs, est affiché au mur. Personne ne comprend la légende.",
      "expr": "heureux",
      "tags": [
@@ -99,8 +99,8 @@
     },
     {
      "label": "Fusionner les deux",
-     "effects": "relm(hatim, clement) += 3; counter(\"efficacite\") += 2; energy += 4",
-     "text": "Un algorithme qui produit un tableau en couleurs. Hatim et Clément se tapent dans la main. Le bunker n'a jamais été aussi optimisé.",
+     "effects": "relm(eric, clement) += 3; counter(\"efficacite\") += 2; energy += 4",
+     "text": "Un bouton qui affiche un tableau en couleurs. Le père et le fils se tapent dans la main. Le bunker n'a jamais été aussi optimisé.",
      "expr": "hilare",
      "tags": [
       "diplomatie"
@@ -566,8 +566,8 @@
    ]
   },
   {
-   "id": "duo_marie_valerie_hatim",
-   "title": "Les présentations officielles",
+   "id": "duo_marie_valerie_repas",
+   "title": "Le repas comme avant",
    "cat": "main",
    "once": true,
    "dayMin": 6,
@@ -577,9 +577,6 @@
     "marie": {
      "id": "marie"
     },
-    "hatim": {
-     "id": "hatim"
-    },
     "valerie": {
      "id": "valerie"
     }
@@ -588,18 +585,17 @@
    "expr": "heureux",
    "tags": [
     "famille",
-    "couple",
     "humour"
    ],
    "text": [
-    "Valérie veut faire « un vrai repas de famille » avec Marie et Hatim, comme avant. Nappe, couverts, et questions gênantes.",
-    "Hatim a mis sa plus belle chemise. Il essaie de parler doucement. Il échoue dès le bonjour."
+    "Valérie veut faire « un vrai repas de famille », comme avant. Nappe, couverts, et pas un mot sur les zombies.",
+    "Marie a promis. Elle tient jusqu'à l'entrée."
    ],
    "choices": [
     {
      "label": "Aider à préparer le repas",
-     "effects": "rel(valerie, hero) += 2; relm(hatim, valerie) += 3; food -= 3; morale += 4",
-     "text": "Repas réussi. Valérie adore Hatim, Hatim adore la cuisine de Valérie, Marie est soulagée. Fin heureuse.",
+     "effects": "rel(valerie, hero) += 2; relm(marie, valerie) += 3; food -= 3; morale += 4",
+     "text": "Repas réussi. Valérie rayonne, Marie n'a parlé de zombies qu'une seule fois. Record battu.",
      "expr": "hilare",
      "tags": [
       "famille",
@@ -609,7 +605,7 @@
     {
      "label": "S'inviter pour détendre l'atmosphère",
      "effects": "morale += 5; rel(marie, hero) += 2",
-     "text": "Tu racontes des anecdotes sur l'enfance de Marie. Marie te déteste. Hatim pleure de rire. C'était parfait.",
+     "text": "Tu racontes des anecdotes sur l'enfance de Marie. Marie te déteste. Valérie pleure de rire. C'était parfait.",
      "expr": "hilare",
      "tags": [
       "humour"

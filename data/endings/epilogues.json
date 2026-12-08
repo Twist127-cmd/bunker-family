@@ -151,14 +151,14 @@
    "cond": "flag(\"photo_famille\")",
    "text": [
     "La photo de famille prise devant le générateur est développée des mois plus tard. Elle trône dans le salon de chacun.",
-    "Sur la photo de famille, Hatim a les yeux fermés et Martine fait semblant de ne pas sourire. Elle est parfaite."
+    "Sur la photo de famille, quelqu'un a les yeux fermés et Martine fait semblant de ne pas sourire. Elle est parfaite."
    ]
   },
   {
    "key": "noms",
    "prio": 4,
    "cond": "flag(\"noms_graves\")",
-   "text": "Les dix-huit noms gravés sur la porte du bunker y sont toujours. Quelqu'un a ajouté, plus tard : « Et un chat. »"
+   "text": "Les dix-sept noms gravés sur la porte du bunker y sont toujours. Quelqu'un a ajouté, plus tard : « Et un chat. »"
   },
   {
    "key": "ciel",
@@ -220,14 +220,14 @@
    "cond": "attr(abou, \"confiance\") >= 8",
    "text": [
     "Abou est sorti le premier, a reniflé l'air libre, et s'est roulé dans la première flaque venue. Il n'a jamais été aussi heureux.",
-    "Abou a gardé de l'apocalypse une seule habitude : réclamer une ration à dix-huit personnes différentes."
+    "Abou a gardé de l'apocalypse une seule habitude : réclamer une ration à dix-sept personnes différentes."
    ]
   },
   {
    "key": "jadis",
    "prio": 3,
-   "cond": "flag(\"jadis_myboy\")",
-   "text": "Jadis crie toujours « MY BOY ! » chaque matin. Hatim lui répond. Les voisins ont déménagé."
+   "cond": "flag(\"jadis_hein\")",
+   "text": "Jadis crie toujours « HEIN ? » chaque matin. Jean-Pierre lui répond « QUOI ? ». Les voisins ont déménagé."
   },
   {
    "key": "contamine_famille",

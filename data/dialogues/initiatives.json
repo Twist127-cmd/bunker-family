@@ -78,24 +78,6 @@
    ]
   },
   {
-   "key": "hatim_commente",
-   "who": "hatim",
-   "prio": 1,
-   "cooldown": 4,
-   "cond": "security < 60",
-   "effects": "security -= 2; morale += 2",
-   "expr": "hilare",
-   "text": [
-    "Hatim commente tout à voix haute. « MY BOY, CETTE CONSERVE EST INCROYABLE ! » Moral +2, discrétion −2.",
-    "Hatim a fait son échauffement matinal en criant les chiffres. Tous les chiffres. Moral +2, discrétion −2.",
-    "Hatim raconte son rêve de la nuit à tout le bunker. En entier. Très fort. Moral +2, discrétion −2.",
-    "Hatim chante sous la douche. La surface aussi profite du concert. Moral +2, discrétion −2.",
-    "Hatim a commenté le petit-déjeuner comme un match de foot : « ET MARTINE SERT LA SOUPE ! INCROYABLE ! » Moral +2, discrétion −2.",
-    "Hatim a appris à Jadis à dire « MY BOY ». Puis il a appris à tout le monde à le dire. Moral +2, discrétion −2.",
-    "Hatim a fait une conférence sur l'informatique à des gens qui dormaient. Très fort. Moral +2, discrétion −2."
-   ]
-  },
-  {
    "key": "maelle_allies",
    "who": "maelle",
    "prio": 2,
@@ -353,16 +335,16 @@
    ]
   },
   {
-   "key": "jadis_myboy",
+   "key": "jadis_hein",
    "who": "jadis",
    "prio": 2,
    "cooldown": 4,
-   "cond": "flag(\"jadis_myboy\")",
+   "cond": "flag(\"jadis_hein\")",
    "effects": "morale += 1; security -= 1",
    "expr": "hilare",
    "text": [
-    "6 h du matin : « MY BOOOOY ! » Jadis et Hatim se saluent. Le bunker entier se réveille.",
-    "Jadis a crié « MY BOY ! » pendant la sieste générale. Personne ne dort plus. Tout le monde rit."
+    "6 h du matin : « HEIN ? » Jadis réveille Jean-Pierre, qui répond « QUOI ? ». Le bunker entier se réveille.",
+    "Jadis a crié « HEIN ? » pendant la sieste générale. Personne ne dort plus. Tout le monde rit."
    ]
   },
   {

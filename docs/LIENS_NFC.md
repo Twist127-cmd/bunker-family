@@ -11,7 +11,6 @@ Un lien par porte-clé. Le jeu ouvert avec un lien personnalisé affiche « POUR
 | Clément | https://twist127-cmd.github.io/bunker-family/web/?pour=clement | 61 / 504 octets |
 | Marie | https://twist127-cmd.github.io/bunker-family/web/?pour=marie | 59 / 504 octets |
 | Pierre | https://twist127-cmd.github.io/bunker-family/web/?pour=pierre | 60 / 504 octets |
-| Hatim | https://twist127-cmd.github.io/bunker-family/web/?pour=hatim | 59 / 504 octets |
 | Maëlle | https://twist127-cmd.github.io/bunker-family/web/?pour=maelle | 60 / 504 octets |
 | Xavier | https://twist127-cmd.github.io/bunker-family/web/?pour=xavier | 60 / 504 octets |
 | Caroline | https://twist127-cmd.github.io/bunker-family/web/?pour=caroline | 62 / 504 octets |

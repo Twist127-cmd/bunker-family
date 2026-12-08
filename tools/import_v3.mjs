@@ -1,4 +1,6 @@
-// Import des 18 fiches V3 depuis le PowerPoint de Info/ (source de vérité fiches + photos).
+// Import des fiches V3 depuis le PowerPoint de Info/ (source de vérité fiches + photos).
+// Les fiches de RETIRES (personnages sortis du jeu) sont ignorées, ainsi que les liens qui pointent vers elles ;
+// les numéros sont recalculés pour rester contigus.
 // Produit : data/family/characters.json, docs/CASTING_IMPORT_REPORT.md,
 //           assets/source/private/photos/<id>.jpg (privé, gitignoré).
 import fs from 'node:fs';
@@ -88,11 +90,11 @@ slideNames.forEach((n, idx) => {
     liens, stats, totalText: total, quote, image: slideImage(n),
   });
 });
-log.push(`Fiches survivants trouvées : ${raw.length}/18`);
+log.push(`Fiches survivants trouvées : ${raw.length}/18 (avant retrait des fiches sorties du jeu)`);
 
 // 3. Noms affichés + corrections validées (cf. prompt §0)
+const RETIRES = new Set(['hatim']);
 function splitName(full) {
-  if (/^Hatim/.test(full)) return { prenom: 'Hatim', nom: '' };
   const parts = full.split(' ');
   return { prenom: parts.slice(0, -1).join(' '), nom: parts.slice(-1)[0] };
 }
@@ -102,9 +104,9 @@ for (const r of raw) {
   r.prenom = prenom; r.nom = nom; r.id = slug(prenom);
   byFirst[slug(prenom)] = r.id;
 }
-if (raw.find((r) => r.id === 'hatim')) {
-  conflicts.push('Hatim : nom de famille incomplet dans la source (« nom à préciser ») → affiché « Hatim », aucun nom inventé.');
-}
+for (let k = raw.length - 1; k >= 0; k--) if (RETIRES.has(raw[k].id) || RETIRES.has(slug(raw[k].fullName.split(' ')[0]))) raw.splice(k, 1);
+for (const id of Object.keys(byFirst)) if (RETIRES.has(byFirst[id])) delete byFirst[id];
+raw.forEach((r, i) => { r.num = i + 1; });
 
 // 4. Liens familiaux
 const TYPE = [
@@ -128,6 +130,7 @@ function parseLinks(r) {
     if (/selon sa fiche/.test(typeText)) certitude = 'certaine';
     for (const nm of names) {
       const id = byFirst[slug(nm)];
+      if (!id && RETIRES.has(slug(nm))) continue; // personnage retiré du jeu
       if (!id) { conflicts.push(`Lien vers « ${nm} » non résolu (fiche ${r.fullName}).`); continue; }
       out.push({ id, type, certitude, source: `diapositive ${r.slideNo}` });
     }
@@ -151,6 +154,7 @@ for (const r of raw) {
   const { links, notes } = parseLinks(r);
   // Salomé : correction validée — ne garder que Louis
   let L = links;
+  if (r.id === 'marie') r.liens = r.liens.replace(/^[^;]*:\s*partenaire\s*;\s*/, ''); // lien vers un personnage retiré
   if (r.id === 'salome') L = links.filter((l) => l.id === 'louis').map((l) => ({ ...l, certitude: 'certaine', note: 'correction validée' }));
   const sum = Object.values(r.stats).reduce((a, b) => a + b, 0);
   if (sum !== 30) conflicts.push(`${r.fullName} : total des stats = ${sum} (attendu 30).`);
@@ -228,7 +232,7 @@ if (pdfName) {
     for (const c of characters) for (const f of [c.surnom_satirique, c.competence_speciale.nom]) {
       if (!N.includes(norm(f))) miss.push(`${c.prenom_affiche} : « ${f} »`);
     }
-    pdfCheck = miss.length ? `${miss.length} écarts : ${miss.join(' ; ')}` : 'surnoms et pouvoirs des 18 fiches retrouvés à l\'identique dans le PDF';
+    pdfCheck = miss.length ? `${miss.length} écarts : ${miss.join(' ; ')}` : `surnoms et pouvoirs des ${characters.length} fiches retrouvés à l'identique dans le PDF`;
     if (miss.length) conflicts.push('PDF vs PPTX : ' + miss.join(' ; '));
   } catch (e) { pdfCheck = 'pdftotext indisponible — contrôle PDF non effectué'; }
 }
@@ -240,9 +244,9 @@ rep.push('# Rapport d\'import du casting V3', '');
 rep.push(`Généré par \`node tools/import_v3.mjs\` le ${new Date().toISOString().slice(0, 10)}.`, '');
 rep.push('## Résumé', '');
 for (const l of log) rep.push('- ' + l);
-rep.push(`- Personnages importés : **${characters.length}/18**`);
-rep.push(`- Photos exportées (privées) : **${characters.filter((c) => c.photo_source).length}/18** → \`assets/source/private/photos/\``);
-rep.push(`- Stats à 6 valeurs : ${characters.filter((c) => Object.keys(c.statistiques).length === 6).length}/18 ; total 30 : ${characters.filter((c) => Object.values(c.statistiques).reduce((a, b) => a + b, 0) === 30).length}/18`);
+rep.push(`- Personnages importés : **${characters.length}** (fiches retirées du jeu : ${RETIRES.size})`);
+rep.push(`- Photos exportées (privées) : **${characters.filter((c) => c.photo_source).length}/${characters.length}** → \`assets/source/private/photos/\``);
+rep.push(`- Stats à 6 valeurs : ${characters.filter((c) => Object.keys(c.statistiques).length === 6).length}/${characters.length} ; total 30 : ${characters.filter((c) => Object.values(c.statistiques).reduce((a, b) => a + b, 0) === 30).length}/${characters.length}`);
 rep.push(`- Contrôle PDF : ${pdfCheck}`, '');
 rep.push('## Correspondance diapositive → personnage → photo', '', '| # | Diapo | ID | Nom affiché | Surnom | Photo PPTX | Stats (BRI/INT/SOC/PHY/CHA/S-F) |', '|---|---|---|---|---|---|---|');
 for (const c of characters) {
@@ -260,5 +264,5 @@ rep.push('Les champs listés dans `_trace.champs_extrapoles_gameplay` de chaque 
 fs.writeFileSync(OUT_REPORT, rep.join('\n') + '\n');
 
 console.log(log.join('\n'));
-console.log(`Importés : ${characters.length}/18 — conflits/notes : ${conflicts.length}`);
+console.log(`Importés : ${characters.length} — conflits/notes : ${conflicts.length}`);
 for (const c of conflicts) console.log('  • ' + c);

@@ -1,4 +1,4 @@
-// Écrans de la console — port des écrans de ui/app.js (étape 1 : titre, galerie des 18, fiches, test matériel).
+// Écrans de la console — port des écrans de ui/app.js (étape 1 : titre, galerie des survivants, fiches, test matériel).
 #pragma once
 #include <stdint.h>
 #include <stdbool.h>

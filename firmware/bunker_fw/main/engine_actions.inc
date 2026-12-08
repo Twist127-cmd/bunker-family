@@ -59,14 +59,6 @@ static void use_skill(int t, deltas_t *d, result_t *R)
         if (sroll("small", 100) < 30) { int k = sroll("small2", 2) ? R_WATER : R_SECURITY; sres(d, k, k == R_WATER ? -10 : -8, O); snprintf(R->text, sizeof R->text, "Un coup de clé : énergie +14 ! Un coup de malchance : %s.", k == R_WATER ? "un tuyau voisin fuit (eau −10)" : "la serrure du sas se décroche (sécurité −8)"); R->expr = S_surpris; sfx("fail"); }
         else { snprintf(R->text, sizeof R->text, "« Ça passe, tranquille ! » Un coup de clé bien placé, énergie +14."); R->expr = S_hilare; sfx("repair"); }
         break;
-    case S_morale_loud: {
-        int8_t L[NCHAR]; int n = lowest_mood(2, h, L);
-        for (int k = 0; k < n; k++) { G.ch[L[k]].a[A_mood] = clampi(G.ch[L[k]].a[A_mood] + 3, 0, 10); srel(d, L[k], h, 1, O); }
-        sres(d, R_MORALE, 8, O); sres(d, R_SECURITY, -8, O); sdo(d, F_set, STRV(S_bruit), NUMV(0), NUMV(0), 1, O);
-        snprintf(R->text, sizeof R->text, "« MY BOOOOY ! » %s%s%s retrouvent le sourire (moral +8). Les murs aussi ont entendu (sécurité −8).", n > 0 ? eng_name(L[0]) : "", n > 1 ? " et " : "", n > 1 ? eng_name(L[1]) : "");
-        R->expr = S_hilare; sfx("loud");
-        break;
-    }
     case S_rumor: {
         int8_t P[NCHAR]; int8_t L[NCHAR]; int nl = eng_present_list(P), m = 0;
         for (int k = 0; k < nl; k++) if (P[k] != h) L[m++] = P[k];

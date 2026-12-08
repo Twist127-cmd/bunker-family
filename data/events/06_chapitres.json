@@ -78,7 +78,6 @@
    "roles": {
     "geek": {
      "any": [
-      "hatim",
       "clement",
       "eric",
       "caroline"
@@ -626,7 +625,7 @@
     {
      "label": "Chanson écrite par tout le bunker",
      "effects": "morale += 6; rel(fete, hero) += 3; relAll(fete, 1)",
-     "text": "Dix-huit couplets, aucun qui rime. {fete} dit que c'est le plus beau cadeau de sa vie.",
+     "text": "Dix-sept couplets, aucun qui rime. {fete} dit que c'est le plus beau cadeau de sa vie.",
      "speaker": "fete",
      "expr": "heureux",
      "tags": [
@@ -833,7 +832,7 @@
    ],
    "text": [
     "{photographe} a trouvé un appareil photo jetable avec une seule pose restante. « Photo de famille. Tout le monde. Maintenant. »",
-    "Il faut réunir dix-huit personnes devant le générateur. {boudeur?Quelqu'un} refuse de sourire."
+    "Il faut réunir dix-sept personnes devant le générateur. {boudeur?Quelqu'un} refuse de sourire."
    ],
    "choices": [
     {
@@ -849,7 +848,7 @@
       "expr": "hilare"
      },
      "fail": {
-      "text": "La photo est floue, quelqu'un a les yeux fermés et Hatim crie. C'est parfait comme ça.",
+      "text": "La photo est floue, quelqu'un a les yeux fermés et quelqu'un d'autre crie. C'est parfait comme ça.",
       "effects": "morale += 5; set(\"photo_famille\")",
       "expr": "heureux"
      },
@@ -860,7 +859,7 @@
     {
      "label": "Grimace obligatoire pour tous",
      "effects": "morale += 8; set(\"photo_famille\")",
-     "text": "Dix-huit grimaces devant un générateur. Cette photo sera encadrée dans toutes les maisons du monde d'après.",
+     "text": "Dix-sept grimaces devant un générateur. Cette photo sera encadrée dans toutes les maisons du monde d'après.",
      "expr": "hilare",
      "tags": [
       "humour",
@@ -1029,7 +1028,7 @@
     {
      "label": "Graver les noms de tous sur la porte",
      "effects": "morale += 8; relAll(hero, 1); set(\"noms_graves\")",
-     "text": "Dix-huit noms, un dessin de casserole, et « Ici a survécu une famille. Difficilement. »",
+     "text": "Dix-sept noms, un dessin de casserole, et « Ici a survécu une famille. Difficilement. »",
      "expr": "heureux",
      "tags": [
       "famille"
@@ -1314,7 +1313,7 @@
    ]
   },
   {
-   "id": "seed2_hatim",
+   "id": "lise_cours_info",
    "title": "Cours d'informatique",
    "cat": "main",
    "once": true,
@@ -1322,33 +1321,32 @@
    "weight": 8,
    "bg": "radio",
    "roles": {
-    "hatim": {
-     "id": "hatim"
+    "lise": {
+     "id": "lise"
     },
     "eleve": {
      "any": [
       "jean_pierre",
-      "martine",
-      "didier"
+      "martine"
      ],
      "pick": "random"
     }
    },
-   "speaker": "hatim",
+   "speaker": "lise",
    "expr": "hilare",
    "tags": [
     "technique",
     "humour"
    ],
    "text": [
-    "Hatim donne un cours d'informatique à {eleve}. Sans ordinateur. Avec un dessin de clavier sur un carton.",
-    "« Tu cliques, MY BOY ! » — « HEIN ? Où ça ? » — « SUR LE CARTON ! »"
+    "Lise donne un cours d'informatique à {eleve}. Sans ordinateur. Avec un dessin de clavier sur un carton.",
+    "« Tu cliques ! » — « HEIN ? Où ça ? » — « SUR LE CARTON ! »"
    ],
    "choices": [
     {
      "label": "Assister au cours",
-     "effects": "morale += 5; rel(hatim, hero) += 2; rel(eleve, hero) += 1",
-     "text": "À la fin, {eleve} sait « double-cliquer » sur le carton. Hatim le déclare diplômé en hurlant.",
+     "effects": "morale += 5; rel(lise, hero) += 2; rel(eleve, hero) += 1",
+     "text": "À la fin, {eleve} sait « double-cliquer » sur le carton. Lise {eleve|le|la} déclare {eleve|diplômé|diplômée}, en soupirant très fort.",
      "expr": "hilare",
      "tags": [
       "humour"
@@ -1357,9 +1355,9 @@
     {
      "label": "Proposer de réparer la vieille radio comme exercice",
      "check": {
-      "who": "hatim",
+      "who": "lise",
       "stat": "intelligence",
-      "dc": 6
+      "dc": 5
      },
      "success": {
       "text": "Le cours pratique est un succès : la radio capte une nouvelle fréquence !",
@@ -1367,7 +1365,7 @@
       "expr": "heureux"
      },
      "fail": {
-      "text": "{eleve} a démonté la radio « pour voir dedans ». Hatim met deux jours à la remonter.",
+      "text": "{eleve} a démonté la radio « pour voir dedans ». Lise met deux jours à la remonter.",
       "effects": "morale += 2",
       "expr": "panique"
      },
@@ -1794,7 +1792,7 @@
     {
      "label": "Lancer le potager collectif",
      "effects": "set(\"potager\"); water -= 5; food += 4; rel(nathalie, hero) += 3",
-     "text": "Dix-huit pots alignés, dix-huit noms. Le bunker devient une serre. Nathalie rit si fort que les feuilles tremblent.",
+     "text": "Dix-sept pots alignés, dix-sept noms. Le bunker devient une serre. Nathalie rit si fort que les feuilles tremblent.",
      "expr": "hilare",
      "tags": [
       "jardin",
@@ -1909,7 +1907,7 @@
     {
      "label": "Alerte générale !",
      "effects": "security -= 3; rel(lise, hero) -= 2; relm(lise, papa) += 1",
-     "text": "Dix-huit personnes fouillent le bunker en criant son nom. Lise sort de sa cachette, rouge de honte : « C'est bon, j'arrive ! »",
+     "text": "Dix-sept personnes fouillent le bunker en criant son nom. Lise sort de sa cachette, rouge de honte : « C'est bon, j'arrive ! »",
      "expr": "panique",
      "tags": [
       "collectif"
@@ -1944,7 +1942,7 @@
     {
      "label": "Ajouter sa touche à la fresque",
      "effects": "morale += 7; relAll(hero, 1); rel(papi, hero) += 2",
-     "text": "Chacun ajoute un détail. Hatim se dessine plus grand qu'il ne l'est. Ce qui est difficile.",
+     "text": "Chacun ajoute un détail. Certains se dessinent plus grands qu'ils ne le sont. Beaucoup plus grands.",
      "expr": "hilare",
      "tags": [
       "famille",

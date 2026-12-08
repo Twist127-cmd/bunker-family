@@ -1,6 +1,7 @@
 # BUNKER FAMILY — PROMPT MAÎTRE DE PRODUCTION
 
 **Version : 4.0 — Novembre 2026 — production intégrant les 18 personnages V3**  
+**Mise à jour (décembre 2026) : casting ramené à 17 survivants — une fiche du PPTX V3 est retirée du jeu et ignorée à l'import ; les mentions « 18 » ci-dessous désignent les fiches du PPTX d'origine.**  
 **Langue du produit : français**  
 **Projet : jeu de survie narrative, familial, humoristique, à choix et conséquences croisées**  
 **Plateformes : simulateur web PC d'abord ; ESP32-C6-LCD-1.69 ensuite**
@@ -33,7 +34,6 @@ Deux documents ont été déposés par l'utilisateur dans `C:\DEV\BUNKER FAMILY\
 - La seconde fiche anciennement intitulée « Xavier » correspond à **Nathalie Marceau**, compagne de Didier ; ne pas créer de doublon Xavier.
 - **Salomé Vyt est la partenaire de Louis Marceau** ; écarter les liens familiaux copiés erronément dans le fichier initial.
 - **Sacha Marceau est le frère de Louis**, et non de lui-même.
-- Le nom de famille d'**Hatim** est incomplet : l'afficher comme « Hatim » ; ne pas en fabriquer un.
 - Les liens parents/enfants explicitement présents dans la V3 doivent être conservés ; une relation signalée comme « probable » ne devient pas « certaine » sans confirmation.
 - Les citations humoristiques fictives restent des **répliques de personnages de jeu**, non de vraies citations imputées aux personnes.
 
@@ -84,7 +84,7 @@ Pour **chacun des 18 survivants**, la fiche JSON normalisée doit inclure : `id`
 
 **Ne pas utiliser uniquement le texte affiché comme logique** : traduire les compétences en effets exécutables, avec coûts, risques, limites et rétroactions visuelles. Les compétences V3 doivent conserver leur idée, même si leur modèle technique est précisé. Pour les stats, ne pas recalculer un score de 30 : la V3 les a déjà rééquilibrées. Les relations explicitement définies dans la V3 forment le graphe initial ; compléter les interactions selon événements et compatibilité des traits, pas en inventant de nouvelles parentés.
 
-**Niveau d'humour** : Éric perfectionne les machines jusqu'à provoquer une panne improbable ; Valérie propose des « soins énergétiques » de fiction, mais cela ne doit pas remplacer de vrais soins médicaux dans les événements ; Clément veut un plan, puis un autre ; Hatim lance « MY BOY ! » à des moments absurdement inopportuns ; Maëlle peut répandre des rumeurs, bâtir des clans et saturer socialement ; Salomé est gentille, mais sait très bien remettre quelqu'un à sa place. Conserver ces ancrages et les 12 autres fiches V3, sans simplifier le casting à ces exemples.
+**Niveau d'humour** : Éric perfectionne les machines jusqu'à provoquer une panne improbable ; Valérie propose des « soins énergétiques » de fiction, mais cela ne doit pas remplacer de vrais soins médicaux dans les événements ; Clément veut un plan, puis un autre ; Maëlle peut répandre des rumeurs, bâtir des clans et saturer socialement ; Salomé est gentille, mais sait très bien remettre quelqu'un à sa place. Conserver ces ancrages et les autres fiches V3, sans simplifier le casting à ces exemples.
 
 **Galerie de 18 survivants** : pagination/scrolling, portrait et six stats lisibles ; choix de n'importe lequel comme héros. Tous les autres restent des PNJ indépendants et réagissent aux choix. Une scène ne doit jamais inventer une nouvelle personne ou utiliser une photo pour quelqu'un d'autre.
 
@@ -727,7 +727,7 @@ Ne demande pas à l'utilisateur de copier ses fichiers ailleurs ni de renommer l
 
 - Des bruits viennent du placard à balais. Marie veut l’ouvrir avec une lampe torche et une caméra.
 
-- LIENS : Hatim : partenaire ; Éric et Valérie : parents ; Clément et Pierre : frères.
+- LIENS : Éric et Valérie : parents ; Clément et Pierre : frères.
 
 - BRI  2
 
@@ -799,59 +799,9 @@ Ne demande pas à l'utilisateur de copier ses fichiers ailleurs ni de renommer l
 
 - « Ça passe, tranquille ! »
 
-### Personnage 06 — Hatim (nom à préciser)
+### Personnage 06 — (fiche retirée du jeu)
 
-- Hatim (nom à préciser)
-
-- LE MÉGAPHONE DU BUNKER
-
-- Informaticien immense, costaud et surtout impossible à mettre sur silencieux. Il appelle tout le monde « MY BOY », y compris quand il annonce une catastrophe.
-
-- POINTS +
-
-- POINTS −
-
-- + Informatique
-
-- + Force
-
-- + Motivateur
-
-- − Parle très fort
-
-- − Parle très longtemps
-
-- − Aucun mode discret
-
-- POUVOIR : MY BOY !
-
-- Remonte le moral de deux proches grâce à un discours énorme. Impossible de rester discret ensuite.
-
-- COMPORTEMENT AUTO
-
-- Hatim commente tout à voix haute. Lors d’une mission discrète, il peut attirer l’attention.
-
-- DÉCLENCHEUR D’INTRIGUE
-
-- Le bunker doit rester silencieux pour éviter une intrusion. Hatim prend la parole : « MY BOOOOY ! »
-
-- LIENS : Marie : partenaire. Nom de famille incomplet dans la source.
-
-- BRI  3
-
-- SOC  7
-
-- CHA  3
-
-- INT  6
-
-- PHY  8
-
-- S-F  3
-
-- 30 / 30 PT
-
-- « MY BOY ! »
+- Personnage retiré du casting : la fiche correspondante du PPTX est ignorée par `tools/import_v3.mjs`.
 
 ### Personnage 07 — Maëlle Riccoboni
 

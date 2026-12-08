@@ -42,7 +42,7 @@ const run = (code, ctx) => runBytecode(code, dec.symbols, dec.funcs, ctx);
 test('bytecode ≡ moteur : conditions et effets identiques sur des parties simulées', () => {
   let conds = 0, effs = 0;
   for (let k = 0; k < 40; k++) {
-    playGame(C, C.characters.filter((c) => !c.kind)[k % 18].id, (k * 2654435761) >>> 0, 'mix', {
+    playGame(C, C.characters.filter((c) => !c.kind)[k % 17].id, (k * 2654435761) >>> 0, 'mix', {
       everyStep(g) {
         const s = g.state;
         if (s.phase !== 'event' || !s.cur) return;

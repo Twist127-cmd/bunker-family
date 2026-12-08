@@ -22,8 +22,7 @@
      "any": [
       "jean_pierre",
       "valerie",
-      "salome",
-      "hatim"
+      "salome"
      ],
      "optional": true,
      "pick": "random"
@@ -161,10 +160,6 @@
      ],
      "optional": true,
      "pick": "random"
-    },
-    "hatim": {
-     "id": "hatim",
-     "optional": true
     }
    },
    "speaker": "rumeur",
@@ -176,7 +171,7 @@
    ],
    "text": [
     "Une rumeur court : « Le Contaminé brille la nuit. Il va tous nous irradier. » {rumeur?Quelqu'un} jure l'avoir vu luire dans le noir.",
-    "{?hatim:Pendant ce temps, Hatim est devenu son meilleur ami en cinq minutes : « MY BOY ! Raconte encore l'histoire du frigo ! »|Le Contaminé, lui, raconte à qui veut l'entendre comment il a survécu dans un frigo.}"
+    "Le Contaminé, lui, raconte à qui veut l'entendre comment il a survécu dans un frigo."
    ],
    "choices": [
     {
@@ -492,8 +487,7 @@
     "geek": {
      "any": [
       "eric",
-      "clement",
-      "hatim"
+      "clement"
      ],
      "optional": true,
      "pick": "random"
@@ -522,7 +516,7 @@
     {
      "label": "L'accueillir",
      "effects": "arc(\"leonie\") = 2; setSt(leonie, \"invite\"); set(\"connu_leonie\"); rel(geek, hero) += 2; rel(sceptique, hero) -= 1; schedule(\"leo_traces\", 2)",
-     "text": "Elle entre, sort un carnet et commence à noter. « Fascinant. Vous êtes dix-huit, dans un espace confiné, sans café ? Fascinant. »",
+     "text": "Elle entre, sort un carnet et commence à noter. « Fascinant. Vous êtes dix-sept, dans un espace confiné, sans café ? Fascinant. »",
      "expr": "hilare",
      "tags": [
       "science",
@@ -565,8 +559,7 @@
     "eric": {
      "any": [
       "eric",
-      "didier",
-      "hatim"
+      "didier"
      ],
      "optional": true
     }
@@ -926,7 +919,7 @@
     {
      "label": "Accepter d'être des cobayes célèbres",
      "effects": "morale += 6; rel(leonie, hero) += 3; set(\"leonie_alliee\")",
-     "text": "Chapitre 7 : « Martine, ou la gouvernance par la soupe ». Chapitre 12 : « Le phénomène MY BOY ». Un best-seller annoncé.",
+     "text": "Chapitre 7 : « Martine, ou la gouvernance par la soupe ». Chapitre 12 : « L'énigme du bouton qui clignote ». Un best-seller annoncé.",
      "expr": "hilare",
      "tags": [
       "humour",

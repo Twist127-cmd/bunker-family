@@ -42,8 +42,8 @@ if (isMain) {
   shots.push(shot(app, '02b_intro_mission'));
   press(app, BTN.OK, 2);
   shots.push(shot(app, '03_galerie'));
-  press(app, BTN.RIGHT, 5); // Hatim
-  shots.push(shot(app, '04_galerie_hatim'));
+  press(app, BTN.RIGHT, 5); // Maëlle
+  shots.push(shot(app, '04_galerie_maelle'));
   press(app, BTN.OK);
   shots.push(shot(app, '05_fiche'));
   press(app, BTN.RIGHT, 2);

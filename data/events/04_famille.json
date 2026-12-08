@@ -121,10 +121,6 @@
    "roles": {
     "infirmiere": {
      "id": "marie"
-    },
-    "hatim": {
-     "id": "hatim",
-     "optional": true
     }
    },
    "speaker": "infirmiere",
@@ -162,17 +158,6 @@
      },
      "tags": [
       "courage"
-     ]
-    },
-    {
-     "label": "Envoyer Hatim",
-     "cond": "bound(hatim)",
-     "effects": "security -= 4; morale += 4; rel(hatim, hero) += 1",
-     "text": "« MY BOY, QUI EST LÀ ?! » Tout le bunker sursaute. C'était une souris. Elle est partie. Loin.",
-     "speaker": "hatim",
-     "expr": "hilare",
-     "tags": [
-      "bruit"
      ]
     },
     {
@@ -261,18 +246,18 @@
    ]
   },
   {
-   "id": "seed_hatim",
+   "id": "jp_silence",
    "title": "Silence absolu",
    "cat": "main",
    "once": true,
    "dayMin": 6,
    "bg": "sas",
    "roles": {
-    "megaphone": {
-     "id": "hatim"
+    "papi": {
+     "id": "jean_pierre"
     }
    },
-   "speaker": "megaphone",
+   "speaker": "papi",
    "expr": "heureux",
    "tags": [
     "silence",
@@ -284,33 +269,33 @@
      "Quelqu'un marche juste au-dessus du bunker. Il faut se taire. Complètement.",
      "Des voix, à la surface. Tout le monde se fige. Silence total… si possible."
     ],
-    "Hatim lève la main, ouvre la bouche, prend une grande inspiration…"
+    "Jean-Pierre n'a pas entendu la consigne. Il lève la main, ouvre la bouche, prend une grande inspiration…"
    ],
    "choices": [
     {
      "label": "Lui boucher la bouche avec une chaussette",
-     "effects": "rel(megaphone, hero) -= 3; security += 4",
-     "text": "Silence parfait. Hatim te regarde avec une immense tristesse. Et une chaussette.",
+     "effects": "rel(papi, hero) -= 3; security += 4",
+     "text": "Silence parfait. Jean-Pierre te regarde avec une immense tristesse. Et une chaussette.",
      "expr": "triste",
      "tags": [
       "autoritaire"
      ]
     },
     {
-     "label": "Lui faire confiance",
+     "label": "Lui écrire la consigne sur un carton",
      "check": {
-      "who": "megaphone",
+      "who": "papi",
       "stat": "sang_froid",
       "dc": 5
      },
      "success": {
-      "text": "Hatim chuchote. CHUCHOTE. Personne ne savait que c'était possible. Les pas s'éloignent.",
-      "effects": "security += 6; rel(megaphone, hero) += 3; morale += 4",
+      "text": "Jean-Pierre lit, hoche la tête et mime un « chut » très solennel. Les pas s'éloignent.",
+      "effects": "security += 6; rel(papi, hero) += 3; morale += 4",
       "expr": "hilare"
      },
      "fail": {
-      "text": "« MY BOOOOOY ! » Les pas s'arrêtent. Puis ils reviennent. Ils frappent.",
-      "effects": "security -= 12; secret(\"my_boy_record\"); morale += 2",
+      "text": "« HEIN ? POURQUOI VOUS CHUCHOTEZ ?! » Les pas s'arrêtent. Puis ils reviennent. Ils frappent.",
+      "effects": "security -= 12; secret(\"record_decibels\"); morale += 2",
       "expr": "panique"
      },
      "tags": [
@@ -861,7 +846,7 @@
    ],
    "text": [
     [
-     "Il reste exactement un rouleau de papier toilette. Pour dix-huit personnes.",
+     "Il reste exactement un rouleau de papier toilette. Pour dix-sept personnes.",
      "Le dernier rouleau de papier toilette trône sur l'étagère, sous un regard collectif inquiet.",
      "Mauvaise nouvelle : on vient de trouver le dernier rouleau de papier toilette. Il est à moitié entamé."
     ],

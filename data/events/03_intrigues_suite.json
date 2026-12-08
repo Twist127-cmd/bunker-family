@@ -450,7 +450,6 @@
    "roles": {
     "geek": {
      "any": [
-      "hatim",
       "clement",
       "eric",
       "caroline"
@@ -512,7 +511,6 @@
    "roles": {
     "geek": {
      "any": [
-      "hatim",
       "clement",
       "eric",
       "caroline"
@@ -803,8 +801,7 @@
      "any": [
       "jean_pierre",
       "didier",
-      "eric",
-      "hatim"
+      "eric"
      ],
      "pick": "random"
     },
@@ -1265,7 +1262,6 @@
      "any": [
       "pierre",
       "nathalie",
-      "hatim",
       "didier"
      ],
      "optional": true,
@@ -1325,13 +1321,12 @@
      ]
     },
     {
-     "label": "Discours MY BOY",
+     "label": "Lancer le fou rire",
      "skill": [
-      "morale_loud",
       "morale_laugh"
      ],
      "effects": "morale += 16; security -= 6",
-     "text": "Un discours énorme, un rire énorme. Le bunker revit. La surface aussi a entendu.",
+     "text": "Un rire énorme, contagieux. Le bunker revit. La surface aussi a entendu.",
      "expr": "hilare",
      "tags": [
       "bruit"
@@ -1440,8 +1435,8 @@
       "expr": "mefiant"
      },
      "fail": {
-      "text": "« MY BO— » trop tard. Ils pillent la réserve avant de fuir.",
-      "effects": "food -= 12; water -= 8; security += 6; secret(\"my_boy_record\")",
+      "text": "« HEIN ? QU'EST-CE QU'ON CHUCHOTE ? » Trop tard. Ils pillent la réserve avant de fuir.",
+      "effects": "food -= 12; water -= 8; security += 6; secret(\"record_decibels\")",
       "expr": "panique"
      },
      "tags": [

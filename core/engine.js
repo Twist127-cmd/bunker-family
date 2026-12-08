@@ -22,7 +22,7 @@ export class Game {
     this.C = rawContent.__compiled ? rawContent : compileContent(rawContent);
     this.chars = this.C.characters;
     this.N = this.chars.length;
-    // famille jouable (18 fiches V3) vs personnages secondaires (animaux, créature, visiteurs extérieurs)
+    // famille jouable (fiches V3) vs personnages secondaires (animaux, créature, visiteurs extérieurs)
     this.isExtra = (i) => !!(this.chars[i] && this.chars[i].kind);
     this.family = this.chars.map((c, i) => i).filter((i) => !this.isExtra(i));
     this.extras = this.chars.map((c, i) => i).filter((i) => this.isExtra(i));
@@ -950,11 +950,14 @@ export class Game {
   // ───────────────────────────── Sauvegarde ─────────────────────────────
   save() {
     const s = { ...this.state, planB: null };
-    return JSON.stringify({ v: SAVE_VERSION, contentHash: this.C.hash, state: s });
+    return JSON.stringify({ v: SAVE_VERSION, contentHash: this.C.hash, cast: this.castSig(), state: s });
   }
+  castSig() { return fnv1a(this.chars.map((c) => c.id).join(',')); }
   load(str) {
     const o = JSON.parse(str);
     if (o.v !== SAVE_VERSION) throw new Error(`Sauvegarde incompatible (v${o.v}, attendu v${SAVE_VERSION})`);
+    // l'état référence les personnages par indice : une sauvegarde faite avec une autre distribution est inutilisable
+    if (o.cast !== this.castSig()) throw new Error("Sauvegarde d'une ancienne version du jeu");
     this.state = o.state;
     this.state.cast = this.state.cast || {};
     this.state.arcLast = this.state.arcLast || {};

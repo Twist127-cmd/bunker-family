@@ -1,6 +1,6 @@
 # Personnages secondaires (mise à jour CDC « 6 nouveaux personnages »)
 
-Référence graphique : `Info/Expression Sheet 4.png` (8 expressions par personnage, même style que les planches 1-3). Fiches : `data/family/extras.json`. Non jouables : les 18 membres de la famille restent les seuls héros possibles.
+Référence graphique : `Info/Expression Sheet 4.png` (8 expressions par personnage, même style que les planches 1-3). Fiches : `data/family/extras.json`. Non jouables : les 17 membres de la famille restent les seuls héros possibles.
 
 ## Règles de disponibilité (moteur)
 
@@ -26,7 +26,7 @@ Référence graphique : `Info/Expression Sheet 4.png` (8 expressions par personn
 |---|---|---|---|
 | Monstre | 14 (bruits dans les murs, provisions disparues, traces, piège, détecteur d'Éric, sous le lit, apprivoisement, soin par Marie, protecteur, passage secret, vengeance, sabotage, gardien de 1987, dernier face-à-face) | vol nocturne anonyme, garde du sas | grognements, conversation une fois apprivoisé |
 | Abou | 5 + poursuite avec Jadis | vol de nourriture (faim), câlins, flair, alerte monstre | gourmandise, peur, joie, monstre |
-| Jadis | 4 + poursuite | répète une phrase d'un membre présent (`{echo}`), « MY BOY » | répète au pire moment, fête, peur |
+| Jadis | 4 + poursuite | répète une phrase d'un membre présent (`{echo}`), « HEIN ? » (appris de Jean-Pierre) | répète au pire moment, fête, peur |
 | Contaminé | 7 (porte, quarantaine, rumeur, carte, mensonge, alarme, départ) | histoires invraisemblables | danger, espoir |
 | Dr Léonie | 6 + crise du monstre échappé | observations, optimisations | « Fascinant. Un échantillon ? » |
 | Brocanteur | 8 (arrivée, machine, effet, arnaque, clé, concurrence, retours récurrents, dernière affaire) | — | — |
@@ -34,7 +34,7 @@ Référence graphique : `Info/Expression Sheet 4.png` (8 expressions par personn
 ## Chaînes croisées implémentées
 
 1. **Le monstre, le chien et les raviolis** : `mon_provisions` (Abou accusé) → `mon_traces` (Jadis imite le grognement) → piège / garde / détecteur → `mon_sous_le_lit` (capturer, chasser, apprivoiser, appeler Léonie) → protecteur / sabotage / gardien.
-2. **Le visiteur radioactif** : `cont_porte` → quarantaine (Marie) → `cont_rumeur` (Maëlle, Hatim « MY BOY ») → `cont_carte` (expédition, Xavier) → `cont_mensonge` (Caroline ; secret → débloque Léonie).
+2. **Le visiteur radioactif** : `cont_porte` → quarantaine (Marie) → `cont_rumeur` (Maëlle) → `cont_carte` (expédition, Xavier) → `cont_mensonge` (Caroline ; secret → débloque Léonie).
 3. **L'affaire du siècle** : `broc_machine` (Éric veut, Valérie négocie, Caroline doute) → `broc_machine_effet` (réparation + carte de la pièce interdite, ou panne) → `broc_arnaque` (le Contaminé le reconnaît).
 4. **La perruche sait tout** : clans / opposition → `jadis_temoin` → enquête, humiliation ou réconciliation (risque de mutinerie).
 5. **L'expérience de trop** : `leo_traces` (matériel d'Éric) → `leo_experience` (pièce du Brocanteur) → panne → `crise_monstre_libre`.

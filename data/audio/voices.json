@@ -7,7 +7,6 @@
     "clement":     { "pitch": 260, "wave": "square",   "var": 0.10, "ms": 35, "every": 2, "vol": 0.5, "expr": { "surpris": "planb" } },
     "marie":       { "pitch": 420, "wave": "triangle", "var": 0.22, "ms": 45, "every": 3, "vol": 0.6, "expr": { "panique": "scream", "hilare": "laugh" } },
     "pierre":      { "pitch": 200, "wave": "square",   "var": 0.20, "ms": 45, "every": 3, "vol": 0.55, "expr": { "hilare": "laugh_low" } },
-    "hatim":       { "pitch": 150, "wave": "sawtooth", "var": 0.15, "ms": 60, "every": 2, "vol": 0.9, "expr": { "hilare": "myboy", "heureux": "myboy", "surpris": "loud" } },
     "maelle":      { "pitch": 360, "wave": "triangle", "var": 0.08, "ms": 40, "every": 3, "vol": 0.45, "expr": { "mefiant": "whisper" } },
     "xavier":      { "pitch": 210, "wave": "square",   "var": 0.14, "ms": 40, "every": 2, "vol": 0.55, "expr": { "heureux": "success" } },
     "caroline":    { "pitch": 370, "wave": "square",   "var": 0.05, "ms": 35, "every": 3, "vol": 0.45, "expr": { "mefiant": "beep" } },

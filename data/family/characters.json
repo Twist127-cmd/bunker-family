@@ -493,17 +493,11 @@
         "branches": [
           "Ouvrir avec caméra : découverte",
           "Laisser fermé : la rumeur grossit",
-          "Envoyer Hatim : tout le bunker l'entend"
+          "Envoyer Pierre en éclaireur : il ressort en courant"
         ]
       },
       "phrase_culte": "Dans les films, ils meurent tous ici.",
       "liens_familiaux": [
-        {
-          "id": "hatim",
-          "type": "partenaire",
-          "certitude": "certaine",
-          "source": "diapositive 5"
-        },
         {
           "id": "eric",
           "type": "parent",
@@ -529,12 +523,12 @@
           "source": "diapositive 5"
         }
       ],
-      "liens_texte_source": "Hatim : partenaire ; Éric et Valérie : parents ; Clément et Pierre : frères.",
+      "liens_texte_source": "Éric et Valérie : parents ; Clément et Pierre : frères.",
       "liens_notes_source": null,
       "objet_indispensable": "Lampe torche + trousse",
       "peur": "Une porte qui grince toute seule",
       "manie": "Citer un film d'horreur",
-      "allie_naturel": "hatim",
+      "allie_naturel": "pierre",
       "rival_potentiel": "valerie",
       "genre": "f",
       "genre_source": "V3 diapo 5 : « Elle soigne »",
@@ -730,131 +724,8 @@
       }
     },
     {
-      "id": "hatim",
-      "numero": 6,
-      "prenom_affiche": "Hatim",
-      "nom": "",
-      "surnom_satirique": "LE MÉGAPHONE DU BUNKER",
-      "description": "Informaticien immense, costaud et surtout impossible à mettre sur silencieux. Il appelle tout le monde « MY BOY », y compris quand il annonce une catastrophe.",
-      "statistiques": {
-        "bricolage": 3,
-        "social": 7,
-        "chance": 3,
-        "intelligence": 6,
-        "physique": 8,
-        "sang_froid": 3
-      },
-      "points_forts": [
-        "Informatique",
-        "Force",
-        "Motivateur"
-      ],
-      "points_faibles": [
-        "Parle très fort",
-        "Parle très longtemps",
-        "Aucun mode discret"
-      ],
-      "competence_speciale": {
-        "nom": "MY BOY !",
-        "description": "Remonte le moral de deux proches grâce à un discours énorme. Impossible de rester discret ensuite.",
-        "categorie": "morale_loud",
-        "conditions": "Toujours possible (sauf si le silence est vital).",
-        "effets": "Discours « MY BOY ! » : humeur +3 des deux plus déprimés, moral +8.",
-        "risque": "Impossible de rester discret : sécurité −8, le bruit peut attirer quelqu'un.",
-        "recharge": "3 jours",
-        "cooldown_jours": 3,
-        "utilisations_max": null
-      },
-      "comportement_auto": {
-        "description": "Hatim commente tout à voix haute. Lors d’une mission discrète, il peut attirer l’attention.",
-        "declencheurs": [
-          "silence",
-          "annonce"
-        ],
-        "priorite": 2
-      },
-      "graine_intrigue": {
-        "description": "Le bunker doit rester silencieux pour éviter une intrusion. Hatim prend la parole : « MY BOOOOY ! »",
-        "arc": "silence",
-        "conditions": "Sécurité < 50 ou intrus dehors",
-        "branches": [
-          "Hatim tient bon : exploit",
-          "MY BOOOOY ! : intrusion",
-          "On le bâillonne avec une chaussette : vexé"
-        ]
-      },
-      "phrase_culte": "MY BOY !",
-      "liens_familiaux": [
-        {
-          "id": "marie",
-          "type": "partenaire",
-          "certitude": "certaine",
-          "source": "diapositive 7"
-        }
-      ],
-      "liens_texte_source": "Marie : partenaire. Nom de famille incomplet dans la source.",
-      "liens_notes_source": "Nom de famille incomplet dans la source.",
-      "objet_indispensable": "Ordinateur portable blindé",
-      "peur": "Le mode silencieux",
-      "manie": "Appeler tout le monde « MY BOY »",
-      "allie_naturel": "marie",
-      "rival_potentiel": "maelle",
-      "genre": "m",
-      "genre_source": "V3 diapo 7 : « Il appelle »",
-      "tags": [
-        "informaticien",
-        "costaud",
-        "motivateur",
-        "bruyant",
-        "bavard"
-      ],
-      "photo_source": "assets/source/private/photos/hatim.jpeg",
-      "portrait": "sprite:portrait/hatim",
-      "expressions": [
-        "neutre",
-        "heureux",
-        "rire",
-        "colere",
-        "surpris",
-        "suspicieux",
-        "triste",
-        "fatigue"
-      ],
-      "_trace": {
-        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
-        "diapositive": 7,
-        "champs_v3": [
-          "prenom_affiche",
-          "nom",
-          "surnom_satirique",
-          "description",
-          "statistiques",
-          "points_forts",
-          "points_faibles",
-          "competence_speciale.nom",
-          "competence_speciale.description",
-          "comportement_auto.description",
-          "graine_intrigue.description",
-          "phrase_culte",
-          "liens_familiaux",
-          "photo_source"
-        ],
-        "champs_extrapoles_gameplay": [
-          "competence_speciale.categorie/conditions/effets/risque/recharge",
-          "comportement_auto.declencheurs/priorite",
-          "graine_intrigue.arc/conditions/branches",
-          "objet_indispensable",
-          "peur",
-          "manie",
-          "allie_naturel",
-          "rival_potentiel",
-          "tags"
-        ]
-      }
-    },
-    {
       "id": "maelle",
-      "numero": 7,
+      "numero": 6,
       "prenom_affiche": "Maëlle",
       "nom": "Riccoboni",
       "surnom_satirique": "LA REINE DES RUMEURS",
@@ -978,7 +849,7 @@
     },
     {
       "id": "xavier",
-      "numero": 8,
+      "numero": 7,
       "prenom_affiche": "Xavier",
       "nom": "Marceau",
       "surnom_satirique": "LE POMPIER SANS FREIN",
@@ -1125,7 +996,7 @@
     },
     {
       "id": "caroline",
-      "numero": 9,
+      "numero": 8,
       "prenom_affiche": "Caroline",
       "nom": "Marceau",
       "surnom_satirique": "LA POLICE DES CONSERVES",
@@ -1260,7 +1131,7 @@
     },
     {
       "id": "louis",
-      "numero": 10,
+      "numero": 9,
       "prenom_affiche": "Louis",
       "nom": "Marceau",
       "surnom_satirique": "LE MULET SUPERSONIQUE",
@@ -1402,7 +1273,7 @@
     },
     {
       "id": "sacha",
-      "numero": 11,
+      "numero": 10,
       "prenom_affiche": "Sacha",
       "nom": "Marceau",
       "surnom_satirique": "LE STYLISTE DU DÉSASTRE",
@@ -1537,7 +1408,7 @@
     },
     {
       "id": "salome",
-      "numero": 12,
+      "numero": 11,
       "prenom_affiche": "Salomé",
       "nom": "Vyt",
       "surnom_satirique": "L’ANGE QUI NE SE LAISSE PAS FAIRE",
@@ -1662,7 +1533,7 @@
     },
     {
       "id": "didier",
-      "numero": 13,
+      "numero": 12,
       "prenom_affiche": "Didier",
       "nom": "Marceau",
       "surnom_satirique": "LE ROI DE LA CLÉ DE 13",
@@ -1809,7 +1680,7 @@
     },
     {
       "id": "nathalie",
-      "numero": 14,
+      "numero": 13,
       "prenom_affiche": "Nathalie",
       "nom": "Marceau",
       "surnom_satirique": "LA JARDINIÈRE QUI RIGOLE TROP",
@@ -1932,7 +1803,7 @@
     },
     {
       "id": "antonin",
-      "numero": 15,
+      "numero": 14,
       "prenom_affiche": "Antonin",
       "nom": "Marceau",
       "surnom_satirique": "LE SOUDEUR AU VENTRE FRAGILE",
@@ -2067,7 +1938,7 @@
     },
     {
       "id": "lise",
-      "numero": 16,
+      "numero": 15,
       "prenom_affiche": "Lise",
       "nom": "Marceau",
       "surnom_satirique": "LA RÉVOLUTION EN SWEAT",
@@ -2203,7 +2074,7 @@
     },
     {
       "id": "jean_pierre",
-      "numero": 17,
+      "numero": 16,
       "prenom_affiche": "Jean-Pierre",
       "nom": "Marceau",
       "surnom_satirique": "LE PAPI QUI N’ENTEND QUE L’APÉRO",
@@ -2288,7 +2159,7 @@
       "peur": "Boire seul",
       "manie": "« HEIN ? »",
       "allie_naturel": "martine",
-      "rival_potentiel": "hatim",
+      "rival_potentiel": "caroline",
       "genre": "m",
       "genre_source": "V3 diapo 18 : « Il adore »",
       "tags": [
@@ -2345,7 +2216,7 @@
     },
     {
       "id": "martine",
-      "numero": 18,
+      "numero": 17,
       "prenom_affiche": "Martine",
       "nom": "Marceau",
       "surnom_satirique": "MÉMÉ, CHEFFE SUPRÊME DES CASSEROLES",

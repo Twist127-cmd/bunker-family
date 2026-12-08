@@ -217,61 +217,9 @@
    "cooldown": 3,
    "expr": "mefiant",
    "line": [
-    "« Si quelqu'un saigne, c'est pour moi. Si quelqu'un devient zombie, c'est pour Hatim. »",
+    "« Si quelqu'un saigne, c'est pour moi. Si quelqu'un devient zombie, j'ai un plan. Il vient d'un film. Il finit mal. »",
     "Marie prépare déjà sa trousse : « Je ne veux pas être pessimiste, mais je compte les pansements. »",
     "« Revenez entiers. Ou au moins en gros morceaux. »"
-   ]
-  },
-  {
-   "key": "hatim_annonce",
-   "who": "hatim",
-   "on": [
-    "espoir",
-    "vote",
-    "fete",
-    "radio"
-   ],
-   "prio": 3,
-   "cooldown": 3,
-   "expr": "hilare",
-   "effects": "morale += 2; security -= 1",
-   "line": [
-    "« MY BOOOOY ! C'EST INCROYABLE ! »",
-    "Hatim soulève la personne la plus proche dans les airs. « MY BOY ! »",
-    "« ÇA, C'EST DU TRAVAIL D'ÉQUIPE, MY BOYS ! » Les murs vibrent.",
-    "Hatim applaudit. On l'entend probablement depuis la surface.",
-    "« Je le savais ! JE LE SAVAIS ! » Il ne savait pas."
-   ]
-  },
-  {
-   "key": "hatim_silence",
-   "who": "hatim",
-   "on": [
-    "silence"
-   ],
-   "prio": 3,
-   "cooldown": 3,
-   "expr": "heureux",
-   "line": [
-    "(Hatim chuchote) « …my boy. » C'est le plus petit « MY BOY » de l'histoire.",
-    "Hatim mime un « MY BOY » sans le son. C'est presque pire.",
-    "Hatim se bouche la bouche avec les deux mains. Il tient. Il tient. Il tient."
-   ]
-  },
-  {
-   "key": "hatim_crise",
-   "who": "hatim",
-   "on": [
-    "crise",
-    "danger"
-   ],
-   "prio": 2,
-   "cooldown": 3,
-   "expr": "furieux",
-   "line": [
-    "« PERSONNE NE TOUCHE À MA FAMILLE, MY BOY ! » Ça rassure. Ça fait aussi peur.",
-    "Hatim retrousse ses manches : « On va gérer ça. Fort. Très fort. »",
-    "« Restez derrière moi. Je suis grand. C'est mon super-pouvoir. »"
    ]
   },
   {
@@ -944,7 +892,7 @@
    "expr": "panique",
    "line": [
     "Jadis hérisse toutes ses plumes et crie « AU SECOURS ! » avec la voix de Marie.",
-    "Jadis se cache sous son aile. On l'entend murmurer « my boy… my boy… ».",
+    "Jadis se cache sous son aile. On l'entend murmurer « hein ?… hein ?… ».",
     "Jadis imite une sirène d'alarme. Tout le monde panique encore plus."
    ]
   },

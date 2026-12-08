@@ -311,7 +311,7 @@ static int pg_add(const char *s, int max_lines, int width)
 // ═════════════ ÉCRAN TITRE ═════════════
 enum { IT_CONT, IT_NEW, IT_CAST, IT_SECRETS, IT_OPTIONS };
 static int title_items(int *out) { int n = 0; if (save_exists()) out[n++] = IT_CONT; out[n++] = IT_NEW; out[n++] = IT_CAST; out[n++] = IT_SECRETS; out[n++] = IT_OPTIONS; return n; }
-static const char *const IT_LABEL[5] = { "Continuer", "Nouvelle partie", "Les 18 survivants", "Secrets & fins", "Options" };
+static const char *const IT_LABEL[5] = { "Continuer", "Nouvelle partie", "Les 17 survivants", "Secrets & fins", "Options" };
 static int gift_fam(void) { for (int k = 0; k < nfam; k++) if (fam[k] == BF_GIFT_CHAR) return k; return -1; }
 
 static void draw_title(void)
@@ -418,7 +418,7 @@ static void draw_gallery(void)
     draw_background("commune", 0, 0, W, 150, t);
     dither(0, 0, W, 150, C_BLACK, 0);
     fill(0, 0, W, 14, C_INK);
-    text_c(sc.pick ? "CHOISIS TON SURVIVANT" : "LES 18 SURVIVANTS", W / 2, 2, C_AMBER, 1, -1);
+    text_c(sc.pick ? "CHOISIS TON SURVIVANT" : "LES 17 SURVIVANTS", W / 2, 2, C_AMBER, 1, -1);
     text("◀", 6, 70, C_AMBER, 1, -1); text_r("▶", W - 6, 70, C_AMBER, 1);
     portrait_card(ci, (t - sc.t0) < 1500 ? EX_HEUREUX : EX_NEUTRE, W / 2 - 56, 20, 2, false);
     snprintf(buf, sizeof buf, "%s%s%s", c->prenom, c->nom[0] ? " " : "", c->nom);

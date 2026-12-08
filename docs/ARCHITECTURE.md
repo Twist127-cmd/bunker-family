@@ -12,7 +12,7 @@
 │  engine.js  état, journée, ordonnanceur, résolveur    │
 │  expr.js    mini-langage conditions/effets            │
 │  rng.js     RNG 32 bits + tirages à clé               │
-│  skills.js  18 compétences   actions.js  actions libres│
+│  skills.js  17 compétences   actions.js  actions libres│
 └───────────────────────────┬───────────────────────────┘
 ┌───────────────────────────▼───────────────────────────┐
 │ ui/   Renderer + Input portables                      │
@@ -39,7 +39,7 @@ Le cahier des charges préfère un `core/` en **C++ compilé en WebAssembly**. S
 | Choix | Équivalent C++ prévu |
 |---|---|
 | état = objet JSON plat (nombres, petits tableaux) | `struct GameState` à taille bornée (`MAX_LOG`, `MAX_MEM`, `MAX_CAUSAL`) |
-| relations `Int8` 18×18 | `int8_t rel[18][18]` |
+| relations `Int8` N×N (famille + personnages secondaires) | `int8_t rel[NCHAR][NCHAR]` |
 | drapeaux/compteurs par nom | table d'indices générée à la compilation du contenu |
 | AST du mini-langage | bytecode à pile (`uint8_t`) généré par `tools/` |
 | `Math.imul`, `>>> 0` | `uint32_t` natif |

@@ -305,14 +305,6 @@
    "text": "Marie chuchote : « La nuit, j'entends gratter sous le plancher du couloir. Comme un tunnel. »"
   },
   {
-   "key": "marie_3",
-   "who": "marie",
-   "prio": 1,
-   "cond": "present(hatim)",
-   "expr": "hilare",
-   "text": "Marie : « Hatim m'a promis de me protéger des zombies. Il a fait une liste. Il y a un plan avec des casseroles. »"
-  },
-  {
    "key": "marie_4",
    "who": "marie",
    "prio": 2,
@@ -347,41 +339,6 @@
    "cond": "energy < 50",
    "expr": "mefiant",
    "text": "Pierre : « Donne-moi une clé à molette et dix minutes, et je te fais tourner ce générateur. Ou exploser. Un des deux. »"
-  },
-  {
-   "key": "hatim_1",
-   "who": "hatim",
-   "prio": 1,
-   "expr": "hilare",
-   "text": [
-    "« MY BOY ! » Hatim te raconte sa journée. Tout le bunker l'entend aussi.",
-    "Hatim te soulève pour te dire bonjour. Tu n'as pas touché le sol depuis une minute.",
-    "« Tu sais ce qu'on va faire quand on sortira, MY BOY ? On va crier. FORT. » Il crie déjà."
-   ]
-  },
-  {
-   "key": "hatim_2",
-   "who": "hatim",
-   "prio": 2,
-   "cond": "arcOn(\"ordinateur\") && arc(\"ordinateur\") == 0",
-   "expr": "heureux",
-   "text": "Hatim : « MY BOY, j'ai vu un vieil ordinateur militaire près de la radio. Je peux le rallumer. FACILE. »"
-  },
-  {
-   "key": "hatim_3",
-   "who": "hatim",
-   "prio": 1,
-   "cond": "security < 40",
-   "expr": "mefiant",
-   "text": "Hatim chuchote (enfin, il essaie) : « La sécurité est basse, MY BOY. Je vais parler moins fort. » Il parle exactement aussi fort."
-  },
-  {
-   "key": "hatim_4",
-   "who": "hatim",
-   "prio": 1,
-   "cond": "present(marie)",
-   "expr": "heureux",
-   "text": "Hatim : « Marie a peur des bruits. Moi, je SUIS le bruit. On se complète. »"
   },
   {
    "key": "maelle_1",
@@ -736,16 +693,6 @@
    "text": "{x} : « Éric, on t'aime. Mais si tu installes encore un bouton, on te débranche. »"
   },
   {
-   "key": "hero_hatim",
-   "prio": 1,
-   "cond": "heroIs('hatim')",
-   "expr": "hilare",
-   "text": [
-    "{x} : « Tu peux parler moins fort ? » Tu chuchotes. {x} : « Plus moins fort. »",
-    "{x} te répond « MY BOY ». Ça devient contagieux."
-   ]
-  },
-  {
    "key": "hero_clement",
    "prio": 1,
    "cond": "heroIs('clement')",
@@ -823,7 +770,7 @@
    "text": [
     "Tu siffles à Jadis. Elle te répond en imitant {echo_qui} : {echo}",
     "Jadis se pose sur ton épaule et te mordille l'oreille. C'est de l'affection. Probablement.",
-    "Tu demandes à Jadis : « Qui est la plus belle ? » Elle répond : « MY BOY ! » C'est non."
+    "Tu demandes à Jadis : « Qui est la plus belle ? » Elle répond : « HEIN ? » C'est non."
    ]
   },
   {

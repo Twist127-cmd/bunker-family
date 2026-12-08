@@ -31,7 +31,7 @@ export class App {
     this.pf = platform;
     this.fb = new Framebuffer();
     this.game = new Game(this.C);
-    this.fam = this.game.family; // indices des 18 survivants jouables
+    this.fam = this.game.family; // indices des survivants jouables
     this.ext = this.game.extras;
     // destinataire du cadeau : paramètre de la plateforme (web : ?pour=) sinon data/config/cadeau.json
     const gid = platform.gift || this.C.cadeau.destinataire;
@@ -46,7 +46,12 @@ export class App {
   loadMeta() {
     // recent : résumé des dernières parties terminées (intrigues, scènes), pour varier les suivantes
     const d = { introSeen: false, endings: {}, secrets: {}, speed: 1, volume: 2, music: true, voices: true, runs: 0, recent: [] };
-    try { return { ...d, ...JSON.parse(this.pf.load('bf_meta') || '{}') }; } catch { return d; }
+    let m;
+    try { m = { ...d, ...JSON.parse(this.pf.load('bf_meta') || '{}') }; } catch { return d; }
+    // fins / secrets retirés du jeu depuis : on les oublie pour garder des compteurs justes
+    const keep = (o, ok) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => ok[k]));
+    m.endings = keep(m.endings, this.C.endingsById); m.secrets = keep(m.secrets, this.C.secretsById);
+    return m;
   }
   saveMeta() { try { this.pf.save('bf_meta', JSON.stringify(this.meta)); } catch {} }
   hasSave() { try { return !!this.pf.load('bf_save'); } catch { return false; } }
@@ -143,7 +148,7 @@ export class App {
     if (who >= 0 && expr) this.signature(who, expr);
   }
   voiceOf(who) { const id = this.C.characters[who] && this.C.characters[who].id; return { ...this.C.voices.default, ...((this.C.voices.voices || {})[id] || {}) }; }
-  // son de signature d'un personnage pour une expression (rire de Nathalie, MY BOY de Hatim, aboiement d'Abou…)
+  // son de signature d'un personnage pour une expression (rire de Nathalie, aboiement d'Abou…)
   signature(who, expr) {
     if (!this.meta.voices) return;
     const e = normalizeExpr(expr) || expr, v = this.voiceOf(who);
@@ -257,7 +262,7 @@ export class App {
   titleItems() {
     const it = [{ id: 'new', l: 'Nouvelle partie' }];
     if (this.hasSave()) it.unshift({ id: 'cont', l: 'Continuer' });
-    it.push({ id: 'cast', l: 'Les 18 survivants' }, { id: 'secrets', l: 'Secrets & fins' }, { id: 'options', l: 'Options' });
+    it.push({ id: 'cast', l: `Les ${this.fam.length} survivants` }, { id: 'secrets', l: 'Secrets & fins' }, { id: 'options', l: 'Options' });
     return it;
   }
   draw_title(fb) {
@@ -305,7 +310,11 @@ export class App {
     }
   }
   continueGame() {
-    try { this.game.load(this.pf.load('bf_save')); } catch (e) { this.go('message', { text: 'Sauvegarde illisible : ' + e.message }); return; }
+    try { this.game.load(this.pf.load('bf_save')); } catch (e) {
+      try { this.pf.save('bf_save', ''); } catch {} // sauvegarde inutilisable : on l'efface
+      this.go('message', { text: 'Sauvegarde illisible : ' + e.message });
+      return;
+    }
     this.stack = [];
     this.route();
   }
@@ -358,7 +367,7 @@ export class App {
     drawBackground(fb, 'commune', 0, 0, W, 150, this.t);
     fb.dither(0, 0, W, 150, COL.black, 0);
     fb.fill(0, 0, W, 14, COL.ink);
-    fb.textC(this.sc.pick ? 'CHOISIS TON SURVIVANT' : 'LES 18 SURVIVANTS', W / 2, 2, COL.amber);
+    fb.textC(this.sc.pick ? 'CHOISIS TON SURVIVANT' : `LES ${this.fam.length} SURVIVANTS`, W / 2, 2, COL.amber);
     fb.text('◀', 6, 70, COL.amber); fb.textR('▶', W - 6, 70, COL.amber);
     this.drawPortraitCard(fb, i, (this.t - this.sc.t0) < 1500 ? 'heureux' : 'neutre', W / 2 - 56, 20, 2, false);
     fb.plate(`${c.prenom_affiche} ${c.nom}`.trim(), W / 2, 136, Math.min(W - 10, measure(`${c.prenom_affiche} ${c.nom}`) + 16));
@@ -825,9 +834,9 @@ export class App {
   draw_team(fb) {
     const s = this.game.state, idx = this.fam[this.sc.sel], c = this.C.characters[idx], st = s.chars[idx];
     fb.clear(COL.black);
-    fb.fill(0, 0, W, 14, COL.ink); fb.textC(`ÉQUIPE — ${this.sc.sel + 1}/18`, W / 2, 2, COL.amber);
+    fb.fill(0, 0, W, 14, COL.ink); fb.textC(`ÉQUIPE — ${this.sc.sel + 1}/${this.fam.length}`, W / 2, 2, COL.amber);
     // grille de mini-portraits
-    for (let kk = 0; kk < 18; kk++) {
+    for (let kk = 0; kk < this.fam.length; kk++) {
       const k = this.fam[kk];
       const x = 4 + (kk % 9) * 26, y = 18 + Math.floor(kk / 9) * 30;
       const sel = k === idx;
@@ -858,8 +867,8 @@ export class App {
     this.hint(fb, '◀ ▶ · VERT fiche · ROUGE retour');
   }
   in_team(b) {
-    if (b === BTN.LEFT) { this.sc.sel = (this.sc.sel + 17) % 18; this.sfx('click'); }
-    if (b === BTN.RIGHT) { this.sc.sel = (this.sc.sel + 1) % 18; this.sfx('click'); }
+    if (b === BTN.LEFT) { this.sc.sel = (this.sc.sel + this.fam.length - 1) % this.fam.length; this.sfx('click'); }
+    if (b === BTN.RIGHT) { this.sc.sel = (this.sc.sel + 1) % this.fam.length; this.sfx('click'); }
     if (b === BTN.BACK) this.back();
     if (b === BTN.OK) this.go('sheet', { idx: this.fam[this.sc.sel], pick: false }, true);
   }

@@ -19,9 +19,9 @@ function withEvent(hero, evId, seed = 42) {
   return g;
 }
 
-test('casting V3 : 18 personnages, stats 1-10 totalisant 30, compétences catégorisées', () => {
+test('casting V3 : 17 personnages, stats 1-10 totalisant 30, compétences catégorisées', () => {
   const fam = C.characters.filter((c) => !c.kind);
-  assert.equal(fam.length, 18);
+  assert.equal(fam.length, 17);
   for (const c of fam) {
     const v = Object.values(c.statistiques);
     assert.equal(v.length, 6, c.id);
@@ -31,7 +31,8 @@ test('casting V3 : 18 personnages, stats 1-10 totalisant 30, compétences catég
     assert.ok(c.competence_speciale.categorie, c.id);
     assert.ok(['m', 'f'].includes(c.genre), c.id);
   }
-  assert.equal(C.characters.find((c) => c.id === 'hatim').nom, '');
+  const ids = new Set(C.characters.map((c) => c.id));
+  for (const c of fam) for (const id of [...c.liens_familiaux.map((l) => l.id), c.allie_naturel, c.rival_potentiel]) assert.ok(ids.has(id), `${c.id} → ${id} inconnu`);
   assert.ok(!fam.some((c, i) => fam.findIndex((d) => d.prenom_affiche === c.prenom_affiche) !== i), 'pas de doublon (Xavier/Nathalie)');
   const salome = C.characters.find((c) => c.id === 'salome');
   assert.deepEqual(salome.liens_familiaux.map((l) => l.id), ['louis']);
@@ -178,7 +179,7 @@ test('élection : vote déterminé par les relations', () => {
   const g = withEvent('caroline', 'pouvoir_elections');
   const { c1, c2 } = g.state.cur.bind;
   // tout le monde adore c2 et déteste c1
-  for (let v = 0; v < 18; v++) { g.setRel(v, c2, 10); g.setRel(v, c1, -10); }
+  for (const v of g.family) { g.setRel(v, c2, 10); g.setRel(v, c1, -10); }
   g.choose(1); // soutenir c1… mais les relations l'emportent
   assert.equal(g.state.leader, c2);
 });
@@ -210,12 +211,12 @@ test('mémoire des parties récentes : autres intrigues et autres scènes, conse
   let sameArcs = 0, sameArcsMem = 0, total = 0;
   for (let k = 0; k < 40; k++) {
     const seed = (k * 7919 + 1) >>> 0;
-    const g1 = playGame(C, heroes[k % 18], seed, 'mix');
+    const g1 = playGame(C, heroes[k % heroes.length], seed, 'mix');
     const recent = Game.recentFrom([g1.recentSummary()]);
     const sec = (g) => g.state.arcsOn.filter((a) => !C.arcsById[a].always && !C.arcsById[a].locked);
     const a1 = new Set(sec(g1));
-    const fresh = new Game(C); fresh.newGame(heroes[(k + 1) % 18], seed + 1);
-    const mem = new Game(C); mem.newGame(heroes[(k + 1) % 18], seed + 1, { recent });
+    const fresh = new Game(C); fresh.newGame(heroes[(k + 1) % heroes.length], seed + 1);
+    const mem = new Game(C); mem.newGame(heroes[(k + 1) % heroes.length], seed + 1, { recent });
     sameArcs += sec(fresh).filter((a) => a1.has(a)).length;
     sameArcsMem += sec(mem).filter((a) => a1.has(a)).length;
     total += sec(mem).length;
@@ -272,7 +273,7 @@ test('6 nouveaux personnages : disponibilité initiale et non jouables', () => {
   assert.equal(st('abou'), 'present'); assert.equal(st('jadis'), 'present');
   assert.equal(st('monstre'), 'cache');
   for (const id of ['contamine', 'leonie', 'brocanteur']) assert.equal(st(id), 'dehors');
-  assert.equal(g.presentList().length, 18, 'les rôles génériques ne concernent que la famille');
+  assert.equal(g.presentList().length, 17, 'les rôles génériques ne concernent que la famille');
   assert.ok(g.extrasPresent().every((i) => ['abou', 'jadis'].includes(C.characters[i].id)));
   assert.throws(() => new Game(C).newGame('abou', 1), /non jouable/);
   assert.ok(g.state.arcsOn.includes('monstre'), 'le monstre est présent dans toutes les parties');
@@ -283,7 +284,7 @@ test('apparitions cohérentes : visiteurs seulement après leur arrivée, monstr
   const outs = ['contamine', 'leonie', 'brocanteur'].map(idx), mon = idx('monstre');
   let checkedEvents = 0;
   for (let k = 0; k < 120; k++) {
-    playGame(C, C.characters.filter((c) => !c.kind)[k % 18].id, (k * 2654435761) >>> 0, 'mix', {
+    playGame(C, C.characters.filter((c) => !c.kind)[k % 17].id, (k * 2654435761) >>> 0, 'mix', {
       everyStep(g) {
         const s = g.state;
         if (s.phase === 'event' && s.cur) {
@@ -314,9 +315,9 @@ test('difficulté : Tranquille < Normale < Survie, niveau conservé dans la sauv
     defeats[d] = 0;
     for (let k = 0; k < 90; k++) {
       const g = new Game(C);
-      g.newGame(heroes[k % 18], (k * 2654435761 + 17) >>> 0, { difficulty: d });
+      g.newGame(heroes[k % heroes.length], (k * 2654435761 + 17) >>> 0, { difficulty: d });
       assert.equal(g.state.diff, d);
-      const p = playGame(C, heroes[k % 18], (k * 2654435761 + 17) >>> 0, 'prudent', { difficulty: d });
+      const p = playGame(C, heroes[k % heroes.length], (k * 2654435761 + 17) >>> 0, 'prudent', { difficulty: d });
       if (p.state.ending.defeat) defeats[d]++;
     }
   }

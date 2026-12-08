@@ -27,7 +27,7 @@ Tests de boutons : anti-rebond (rebond de 10 ms ignoré), appui court, ROUGE cou
 
 ## Scénario manuel (10 min)
 1. `start-web.ps1`, ouvrir http://localhost:5173/ → l'écran titre défile les portraits.
-2. « Les 18 survivants » : parcourir les 18 fiches (◀ ▶), ouvrir 5 pages de fiche (VERT puis ◀ ▶), ROUGE pour revenir.
+2. « Les 17 survivants » : parcourir les 17 fiches (◀ ▶), ouvrir 5 pages de fiche (VERT puis ◀ ▶), ROUGE pour revenir.
 3. Nouvelle partie → intro (9 écrans) → choisir Clément → jouer 3 jours. Vérifier : confirmation des décisions, ROUGE annule la pré-sélection, **PLAN B** proposé après un résultat.
 4. Maintenir ROUGE → pause → Équipe / Journal / Intrigues / Inventaire → Sauvegarder → Menu principal → Continuer : on reprend au même endroit.
 5. Mode dev (`?dev`) : forcer `ravi_cache`, choisir A, régler le jour à +4 → la vengeance se déclenche ; vérifier la chaîne de causalité ; forcer une fin.

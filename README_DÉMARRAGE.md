@@ -47,14 +47,14 @@ Les quatre boutons sont aussi cliquables sous l'écran. Une décision se valide 
 ## Options utiles
 
 * **Partie complète (30 jours)** ou **partie express (12 jours)** : au moment d'incarner un survivant.
-* **Version cadeau** : http://localhost:5173/web/?pour=marie (remplacer par l'identifiant du destinataire : eric, valerie, clement, marie, pierre, hatim, maelle, xavier, caroline, louis, sacha, salome, didier, nathalie, antonin, lise, jean_pierre, martine). L'écran titre affiche « POUR MARIE » et la galerie s'ouvre sur sa fiche. Réglage permanent : `data/config/cadeau.json`.
+* **Version cadeau** : http://localhost:5173/web/?pour=marie (remplacer par l'identifiant du destinataire : eric, valerie, clement, marie, pierre, maelle, xavier, caroline, louis, sacha, salome, didier, nathalie, antonin, lise, jean_pierre, martine). L'écran titre affiche « POUR MARIE » et la galerie s'ouvre sur sa fiche. Réglage permanent : `data/config/cadeau.json`.
 * **Options** (menu titre ou pause) : vitesse du texte, volume, musique & ambiances, voix des personnages.
 * **Difficulté** (Options) : Tranquille, Normale (par défaut) ou Survie. S'applique à la prochaine partie.
 * Les sons démarrent après le premier clic ou la première touche (règle des navigateurs).
 
 ## Une partie
 
-1. Intro (9 écrans, passable avec ROUGE dès la 2e partie) → galerie des 18 survivants → fiche → « Incarner ».
+1. Intro (9 écrans, passable avec ROUGE dès la 2e partie) → galerie des 17 survivants → fiche → « Incarner ».
 2. Chaque jour : bilan (ressources, comportements automatiques des proches) → 1 ou 2 événements à choix A/B/C(/D) → conséquences + réactions → **une action libre** (parler, réparer, fouiller, se reposer, rations, garde, soigner, compétence ★) → jour suivant.
 3. 30 jours enchaînables immédiatement. Fins multiples (18), secrets à collectionner (28).
 4. Sauvegarde automatique à chaque étape ; « Continuer » sur l'écran titre.

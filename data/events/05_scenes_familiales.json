@@ -164,7 +164,7 @@
    ],
    "text": [
     "Louis veut organiser un dîner romantique pour Salomé. Il a trouvé une bougie, une nappe et une boîte de raviolis.",
-    "Il lui manque un endroit tranquille. Dans un bunker de dix-huit personnes."
+    "Il lui manque un endroit tranquille. Dans un bunker de dix-sept personnes."
    ],
    "choices": [
     {
@@ -200,7 +200,7 @@
    ]
   },
   {
-   "id": "duo_hatim_marie",
+   "id": "duo_marie_lise",
    "title": "Soirée film d'horreur",
    "cat": "main",
    "once": true,
@@ -211,8 +211,8 @@
     "marie": {
      "id": "marie"
     },
-    "hatim": {
-     "id": "hatim"
+    "lise": {
+     "id": "lise"
     }
    },
    "speaker": "marie",
@@ -225,10 +225,10 @@
    "text": [
     [
      "Marie propose de raconter « le film le plus terrifiant de tous les temps », lampe torche sous le menton.",
-     "Soirée contes au dortoir : Marie a choisi une histoire de zombies. Hatim fait le brave.",
+     "Soirée contes au dortoir : Marie a choisi une histoire de zombies. Lise fait la blasée.",
      "Marie éteint la lumière, lampe sous le menton : « Ce soir, une histoire vraie. Ou presque. »"
     ],
-    "Hatim jure qu'il n'a pas peur. Il serre un oreiller très fort."
+    "Lise jure qu'elle n'a pas peur, que c'est « trop un truc de boomer ». Elle serre un oreiller très fort."
    ],
    "choices": [
     {
@@ -239,8 +239,8 @@
       "dc": 5
      },
      "success": {
-      "text": "Au moment le plus effrayant, Hatim hurle « MY BOOOOY ! ». Tout le bunker se réveille. Fou rire général.",
-      "effects": "morale += 7; security -= 4; relm(marie, hatim) += 2",
+      "text": "Au moment le plus effrayant, Lise hurle. Tout le bunker se réveille. Fou rire général, sauf Lise, qui nie tout.",
+      "effects": "morale += 7; security -= 4; relm(marie, lise) += 2",
       "expr": "hilare"
      },
      "fail": {
@@ -254,9 +254,9 @@
     },
     {
      "label": "Demander une histoire qui finit bien",
-     "effects": "morale += 3; rel(hatim, hero) += 2; rel(marie, hero) -= 1",
-     "text": "Marie raconte une histoire de zombies qui finissent par ouvrir une boulangerie. Hatim pleure d'émotion.",
-     "speaker": "hatim",
+     "effects": "morale += 3; rel(lise, hero) += 2; rel(marie, hero) -= 1",
+     "text": "Marie raconte une histoire de zombies qui finissent par ouvrir une boulangerie. Lise lève les yeux au ciel. Puis demande la suite.",
+     "speaker": "lise",
      "expr": "heureux"
     }
    ]
@@ -1421,7 +1421,6 @@
       "jean_pierre",
       "didier",
       "eric",
-      "hatim",
       "pierre"
      ],
      "pick": "random"

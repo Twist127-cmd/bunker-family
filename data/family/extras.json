@@ -19,7 +19,7 @@
       "points_forts": ["Mémoire des sons", "Observe tout", "Met l'ambiance"], "points_faibles": ["Répète tout", "Bruyante", "Imprévisible"],
       "competence_speciale": { "nom": "BALANCE TOUT !", "description": "Répète un mot, un bruit ou une phrase entendue : révèle un secret, sème la confusion ou dénonce par accident.", "categorie": "repete" },
       "comportement_auto": { "description": "Répète au pire moment ce qu'elle a entendu, avec la voix de la personne." },
-      "phrase_culte": "« Cuicui ! MY BOY ! Cuicui ! »",
+      "phrase_culte": "« Cuicui ! HEIN ? Cuicui ! »",
       "liens_familiaux": [{ "id": "jean_pierre", "type": "maitre" }, { "id": "martine", "type": "maitre" }],
       "tags": ["animal", "oiseau", "bruyant", "repete"], "statistiques": { "bricolage": 1, "intelligence": 6, "social": 7, "physique": 1, "chance": 6, "sang_froid": 2 }
     },

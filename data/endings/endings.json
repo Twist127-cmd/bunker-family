@@ -9,7 +9,7 @@
    "title": "Le sauvetage par radio",
    "reason": "Tu as cru au bon message radio et émis votre position au bon moment.",
    "text": [
-    "L'hélicoptère s'élève au-dessus des ruines. Dix-huit personnes serrées comme des sardines.",
+    "L'hélicoptère s'élève au-dessus des ruines. Dix-sept personnes serrées comme des sardines.",
     "{ami} te tient la main tout le vol. {rival} se plaint du siège. Rien ne change.",
     "Martine a emporté sa casserole. Jean-Pierre croit qu'on part à l'apéro. Il n'a pas tout à fait tort."
    ]
@@ -50,8 +50,8 @@
    "title": "Le dernier ravioli",
    "reason": "Trois jours sans nourriture : il faut quitter le bunker, affamés.",
    "text": [
-    "Il reste un ravioli. Un seul. Dix-huit fourchettes se lèvent.",
-    "Après un duel épique, c'est {ami} qui le mange, et le partage en dix-huit miettes.",
+    "Il reste un ravioli. Un seul. Dix-sept fourchettes se lèvent.",
+    "Après un duel épique, c'est {ami} qui le mange, et le partage en dix-sept miettes.",
     "Le lendemain, la famille quitte le bunker, le ventre vide mais unie. Direction : n'importe où avec un supermarché."
    ]
   },
@@ -222,7 +222,7 @@
    "text": [
     "Trente jours plus tard, la famille compte plus de membres qu'au départ. Personne ne se souvient exactement quand c'est arrivé.",
     "{ami} a mis une assiette de plus. Puis deux. Puis une gamelle géante pour le monstre.",
-    "On était dix-huit dans un bunker. On en ressort plus nombreux, et plus bruyants."
+    "On était dix-sept dans un bunker. On en ressort plus nombreux, et plus bruyants."
    ]
   }
  ]
