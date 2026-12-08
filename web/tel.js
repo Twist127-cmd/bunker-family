@@ -5,12 +5,12 @@
 import { App, dateLabel, SPEEDS, ITEM_LABEL, STAT_LABEL, ST_LABEL } from '../ui/app.js';
 import { BTN } from '../ui/input.js';
 import { W, COL, RES_COL, Framebuffer, toRGBA, icon } from '../ui/gfx.js';
-import { measure } from '../ui/font.js';
-import { drawBackground } from '../ui/backgrounds.js';
 import { RES, RES_LABEL, STATS } from '../core/engine.js';
 import content from './generated/content.js';
 import portraits from './generated/portraits.js';
 import { platform, bindApp } from './platform.js';
+import { drawRoom, envOf, ptext, ptextW, P } from './hd.js';
+import { playOpening, playNight, cineActive } from './cine.js';
 
 const $ = (id) => document.getElementById(id);
 const head = $('head'), main = $('main'), foot = $('foot');
@@ -51,13 +51,28 @@ function drawPortrait(canvas, idx, expr, anim = false, talking = false, dim = fa
   scratch.noClip();
   blit(canvas, 56, 56);
 }
-function drawBg(canvas, name, h) { drawBackground(scratch, name || 'commune', 0, 0, W, h, app.t); blit(canvas, W, h); }
+// Effets visuels complets ou réduits (moins de mouvement : pas de travelling, tremblement, flash ni particules)
+let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+try { const v = localStorage.getItem('bf_tel_fx'); if (v !== null) reduced = v === '1'; } catch {}
+function drawBg(canvas, name, h) { drawRoom(canvas.getContext('2d'), name || 'commune', canvas.width, canvas.height, app.t, envOf(app), { reduced }); }
+function bigText(ctx, str, cx, y, col, s) {
+  const x = Math.round(cx - ptextW(str, s) / 2);
+  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [1, -1], [-1, 1]]) ptext(ctx, str, x + dx * s, y + dy * s, P.ink, s);
+  ptext(ctx, str, x + s, y + s * 2, P.black, s); ptext(ctx, str, x, y, col, s);
+}
 function drawLogo(canvas) {
-  drawBackground(scratch, 'commune', 0, 0, W, 96, app.t);
-  scratch.dither(0, 0, W, 96, COL.black, 0);
-  scratch.textOutline('BUNKER', W / 2 - measure('BUNKER', 3) / 2, 14, COL.amber, COL.ink, 3);
-  scratch.textOutline('FAMILY', W / 2 - measure('FAMILY', 3) / 2, 50, COL.yellow, COL.ink, 3);
-  blit(canvas, W, 96);
+  const ctx = canvas.getContext('2d');
+  drawRoom(ctx, 'commune', 480, 192, app.t, envOf(app), { reduced });
+  ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(0, 0, 480, 192);
+  bigText(ctx, 'BUNKER', 240, 28, P.amber, 7);
+  bigText(ctx, 'FAMILY', 240, 104, P.yellow, 7);
+}
+// portrait fixe (cinématiques)
+const pcache = new Map();
+function portraitImg(idx, expr) {
+  const k = idx + '|' + expr;
+  if (!pcache.has(k)) { const cv = document.createElement('canvas'); cv.width = 56; cv.height = 56; drawPortrait(cv, idx, expr); pcache.set(k, cv); }
+  return pcache.get(k);
 }
 const ICON = {};
 for (const name of [...RES, 'hp', 'mood']) {
@@ -74,17 +89,23 @@ for (const name of [...RES, 'hp', 'mood']) {
 // ── Morceaux d'interface ──
 const pcanvas = (idx, expr, opts = '') => `<canvas width="56" height="56" data-p="${idx}" data-e="${esc(expr || 'neutre')}" ${opts}></canvas>`;
 const bar = (title, backAct = 'back', right = '') => `<div class="bar">${backAct ? `<button class="iconbtn" data-act="${backAct}" aria-label="Retour">‹</button>` : '<span class="spacer"></span>'}<h1>${esc(title)}</h1>${right || '<span class="spacer"></span>'}</div>`;
+let shownRes = null;
+const pct = (v) => Math.max(0, Math.min(100, v));
 function hud() {
-  const s = app.game.state;
+  const s = app.game.state, prev = shownRes && shownRes.seed === s.seed ? shownRes : null;
   const g = RES.map((r) => {
-    const v = s.res[r], crit = v <= C.balance.crisis[r];
-    return `<div class="g ${crit ? 'crit' : ''}" title="${esc(RES_LABEL[r])}"><span class="top"><img src="${ICON[r]}" alt="">${v}</span><span class="bar2"><i style="width:${Math.max(0, Math.min(100, v))}%;background:${crit ? 'var(--red)' : css(RES_COL[r])}"></i></span></div>`;
+    const v = s.res[r], crit = v <= C.balance.crisis[r], d = prev ? v - prev[r] : 0;
+    const loss = d < 0 ? `<i class="loss" style="left:${pct(v)}%;width:${pct(prev[r]) - pct(v)}%"></i>` : '';
+    const lab = d ? `<em class="${d > 0 ? 'ok' : 'ko'}">${d > 0 ? '+' : ''}${d}</em>` : '';
+    return `<div class="g ${crit ? 'crit' : ''}" title="${esc(RES_LABEL[r])}"><span class="top"><img src="${ICON[r]}" alt="">${v}</span><span class="bar2"><i class="${d > 0 ? 'gain' : ''}" style="width:${pct(v)}%;background:${crit ? 'var(--red)' : css(RES_COL[r])}"></i>${loss}</span>${lab}</div>`;
   }).join('');
+  shownRes = { ...s.res, seed: s.seed };
   return `<div class="hud"><div class="day"><b>J${s.day}/${app.game.len()}</b><span>${esc(dateLabel(app.game.storyDay()))}</span></div><div class="gauges">${g}</div><button class="iconbtn" data-act="pause" aria-label="Menu">☰</button></div>`;
 }
 function scene(bg, speaker, expr, title, big = '') {
   const c = speaker >= 0 ? ch(speaker) : null;
-  return `<div class="scene"><canvas class="bg" width="240" height="112" data-bg="${esc(bg)}"></canvas>${big}
+  const alert = IN_GAME.includes(app.screen) && envOf(app).crisis.length && !reduced;
+  return `<div class="scene ${alert ? 'alert' : ''}"><canvas class="bg" width="480" height="224" data-bg="${esc(bg)}"></canvas>${big}
     ${c ? `${pcanvas(speaker, expr, 'class="who" data-anim="1" data-talk="1"')}<div class="np"><b>${esc(c.prenom_affiche)}</b><span>${esc(c.surnom_satirique)}</span></div>` : ''}
     ${title ? `<div class="stitle ${c ? '' : 'alone'}">${esc(title)}</div>` : ''}</div>`;
 }
@@ -120,7 +141,7 @@ S.title = () => {
   const items = app.titleItems();
   const gift = app.giftIdx >= 0 ? ch(app.fam[app.giftIdx]).prenom_affiche : null;
   return {
-    main: `<div class="title-wrap"><canvas class="logo" width="240" height="96" data-logo="1"></canvas>
+    main: `<div class="title-wrap"><canvas class="logo" width="480" height="192" data-logo="1"></canvas>
       <div class="plate">${gift ? 'POUR ' + esc(gift.toUpperCase()) : 'SURVIE FAMILIALE'}</div>
       <p class="quote">${gift && C.cadeau.message ? esc(C.cadeau.message) + '<br>' : ''}« Survivre à la fin du monde, c'est facile. Survivre à sa famille, beaucoup moins. »</p>
       <div class="trio">${[-1, 0, 1].map((j) => `<canvas width="56" height="56" data-trio="${j}" class="${j ? 'dim' : ''}"></canvas>`).join('')}</div>
@@ -130,14 +151,14 @@ S.title = () => {
 S.intro = () => {
   const p = C.intro[app.sc.page];
   return {
-    main: `<div class="intro"><canvas class="bg" width="240" height="280" data-bg="${esc(p.bg)}" data-h="280"></canvas>
+    main: `<div class="intro"><canvas class="bg" width="480" height="560" data-bg="${esc(p.bg)}"></canvas>
       <div class="box">${p.time ? `<div class="when">${esc(p.time.toUpperCase())}</div>` : ''}${typedP('intro')}<span class="muted">${app.sc.page + 1}/${C.intro.length} · touche pour continuer</span></div></div>`,
     foot: (app.meta.introSeen ? '<button class="btn" data-act="back">Passer</button>' : '') + '<button class="btn primary" data-act="ok">Suite</button>',
     tap: true,
   };
 };
 S.gallery = () => ({
-  head: bar(app.sc.pick ? 'Choisis ton survivant' : 'Les 18 survivants'),
+  head: bar(app.sc.pick ? 'Choisis ton survivant' : `Les ${app.fam.length} survivants`),
   main: `${app.sc.pick ? '<p class="hintline">Touche un visage pour lire sa fiche.</p>' : ''}<div class="grid">${app.fam.map((i, k) => {
     const c = ch(i);
     return `<button class="pc ${k === app.giftIdx ? 'gift' : ''}" data-act="sel:${k}">${pcanvas(i, k === app.giftIdx ? 'heureux' : 'neutre')}<b>${esc(c.prenom_affiche)}</b><small>★ ${esc(c.competence_speciale.nom)}</small></button>`;
@@ -327,7 +348,9 @@ S.options = () => {
   return {
     head: bar('Options'),
     main: `<div class="rows">${rows.map(([l, v], i) => `<button class="row" data-act="opt:${i}"><span>${esc(l)}</span><span>${esc(v)}</span></button>`).join('')}
-      <button class="row" data-act="fs"><span>Taille du texte</span><span>${FS[fontSize].n}</span></button></div>
+      <button class="row" data-act="fs"><span>Taille du texte</span><span>${FS[fontSize].n}</span></button>
+      <button class="row" data-act="fx"><span>Effets visuels</span><span>${reduced ? 'Réduits' : 'Complets'}</span></button>
+      <button class="row" data-act="replay"><span>Revoir l'ouverture</span><span>▶</span></button></div>
       <p class="hintline"><a href="./index.html?console" style="color:var(--grey)">Version « console » (écran 240×280 et 4 boutons)</a></p>`,
   };
 };
@@ -361,7 +384,7 @@ let key = '', live = [];
 function keyOf() {
   const sc = app.sc, n = app.screen;
   const base = [n, sc.sel, sc.page, sc.step, sc.mode, sc.confirm, !!sc.typing, sc.msg, app.stack.length];
-  if (n === 'options' || n === 'confirmhero') base.push(JSON.stringify(app.meta), fontSize);
+  if (n === 'options' || n === 'confirmhero') base.push(JSON.stringify(app.meta), fontSize, reduced);
   if (n === 'title') base.push(app.hasSave());
   if (IN_GAME.includes(n)) base.push(JSON.stringify(app.game.state.res), app.game.state.day);
   return base.join('|');
@@ -420,6 +443,8 @@ function act(a) {
     case 'planb': sc.sel = n; ok(); break;
     case 'diff': app.meta.difficulty = arg; app.saveMeta(); app.sfx('click'); break;
     case 'opt': sc.sel = n; ok(); break;
+    case 'fx': reduced = !reduced; try { localStorage.setItem('bf_tel_fx', reduced ? '1' : '0'); } catch {} app.sfx('click'); key = ''; break;
+    case 'replay': opening(); break;
     case 'fs': fontSize = (fontSize + 1) % FS.length; try { localStorage.setItem('bf_tel_fs', fontSize); } catch {} applyFont(); app.sfx('click'); key = ''; break;
     case 'choice': {
       const ch2 = sc.view.choices[n];
@@ -451,12 +476,52 @@ addEventListener('popstate', () => {
 for (const ev of ['gesturestart', 'gesturechange']) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 
+// ── Cinématiques et effets d'écran ──
+const vol = () => app.meta.volume;
+async function cinema(play) {
+  platform.music(null); platform.ambience(null); app.curMusic = null; app.curPlace = null;
+  try { await play(); } catch (e) { console.error(e); }
+  app.curMusic = undefined; app.curPlace = undefined; app.updateMusic(); key = '';
+}
+function opening() { return cinema(() => playOpening({ vol: vol(), reduced, fam: app.fam, portrait: portraitImg, env: envOf(null) })); }
+function nightCine() {
+  const s = app.game.state, b = app.sc.bilan;
+  const left = app.game.len() - s.day;
+  return cinema(() => playNight({ vol: vol(), reduced, env: envOf(app), day: s.day, date: dateLabel(app.game.storyDay()), left: left > 1 ? `encore ${left} jours` : left === 1 ? 'encore 1 jour' : 'dernier jour !', crises: (b?.crises || []).map((r) => RES_LABEL[r]) }));
+}
+function fxFlash(kind) {
+  if (reduced) return;
+  const d = document.createElement('div'); d.className = 'flash ' + kind; document.body.appendChild(d); setTimeout(() => d.remove(), 800);
+  if (kind === 'red') { const a = $('app'); a.classList.remove('shake'); void a.offsetWidth; a.classList.add('shake'); setTimeout(() => a.classList.remove('shake'), 500); navigator.vibrate?.([60, 40, 90]); }
+  if (kind === 'gold') {
+    navigator.vibrate?.(25);
+    for (let i = 0; i < 18; i++) { const s = document.createElement('i'); s.className = 'spark'; const a = (i / 18) * Math.PI * 2; s.style.cssText = `left:50%;top:38%;background:${['#ffe17a', '#ffc94a', '#7dff7a', '#fff'][i % 4]};--dx:${Math.cos(a) * (80 + Math.random() * 60)}px;--dy:${Math.sin(a) * (80 + Math.random() * 60)}px`; document.body.appendChild(s); setTimeout(() => s.remove(), 1100); }
+  }
+}
+// transitions repérées entre deux images : nouvelle partie, nouveau jour, résultat d'un choix
+const seen = new WeakSet();
+let prevScreen = '';
+function watch() {
+  const sc = app.sc, n = app.screen;
+  if (n === 'intro' && prevScreen !== 'intro' && sc.page === 0 && !seen.has(sc)) { seen.add(sc); opening(); }
+  else if (n === 'daystart' && !seen.has(sc) && prevScreen !== 'pause') { seen.add(sc); nightCine(); }
+  else if (n === 'result') {
+    const st = sc.steps && sc.steps[sc.step], k = sc.step;
+    if (st && st.outcome && sc.fxStep !== k && !sc.typing) { sc.fxStep = k; fxFlash(st.outcome.ok ? 'gold' : 'red'); }
+  }
+  if (n === 'daystart') seen.add(sc);
+  prevScreen = n;
+}
+
 // ── Boucle ──
 let last = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(100, now - last); last = now;
+  if (cineActive()) { last = now; return; }
   try {
+    watch();
+    if (cineActive()) return;
     app.tick(dt);
     app.render(); // garde la logique liée à l'affichage (musique, sons du moteur, frappe de l'intro)
     const k = keyOf();

@@ -38,7 +38,7 @@ const SFX = {
   defeat: [[392, 0.2, 'triangle'], [330, 0.2, 'triangle'], [262, 0.5, 'triangle']], item: [[988, 0.05], [1318, 0.1]], talk: [[500, 0.03, 'square'], [600, 0.03, 'square']],
   rest: [[330, 0.2, 'sine'], [262, 0.3, 'sine']],
   laugh_low: [[300, 0.06], [360, 0.06], [300, 0.06], [380, 0.08]], laugh_big: [[600, 0.05], [720, 0.05], [600, 0.05], [760, 0.05], [600, 0.05], [800, 0.05], [640, 0.05], [880, 0.12]],
-  myboy: [[180, 0.12, 'sawtooth'], [240, 0.12, 'sawtooth'], [300, 0.28, 'sawtooth']], scream: [[900, 0.1, 'sawtooth'], [1200, 0.18, 'sawtooth']],
+  scream: [[900, 0.1, 'sawtooth'], [1200, 0.18, 'sawtooth']],
   whisper: [[2400, 0.03, 'sawtooth'], [0, 0.03], [2200, 0.03, 'sawtooth']], huh: [[200, 0.08, 'sine'], [280, 0.14, 'sine']],
   growl_dog: [[160, 0.12, 'sawtooth'], [140, 0.16, 'sawtooth']], purr: [[60, 0.08, 'triangle'], [0, 0.03], [62, 0.08, 'triangle'], [0, 0.03], [60, 0.08, 'triangle']],
   growl: [[70, 0.25, 'sawtooth'], [55, 0.35, 'sawtooth']], scratch: [[1800, 0.03, 'sawtooth'], [0, 0.04], [1600, 0.03, 'sawtooth'], [0, 0.04], [1900, 0.03, 'sawtooth']],
@@ -156,3 +156,10 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) actx.suspend().catch(() => {}); else if (!muted) actx.resume().catch(() => {});
 });
 
+// Contexte audio partagé (cinématiques de la version téléphone) : null si le son est coupé
+export function getAudio() {
+  if (muted) return null;
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); } catch { return null; }
+  if (actx.state !== 'running') actx.resume().catch(() => {});
+  return actx;
+}

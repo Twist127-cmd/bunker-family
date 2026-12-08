@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Décors HD — essai</title>
+<style>body{background:#111;color:#ddd;font:13px system-ui;margin:10px}canvas{image-rendering:pixelated;width:480px;display:block}.g{display:grid;grid-template-columns:repeat(auto-fill,490px);gap:10px}</style></head>
+<body><p>Décors HD (version téléphone). <code>?etat=bas</code> : bunker en difficulté · <code>?nuit</code> · <code>?fige</code></p><div class="g" id="g"></div>
+<script type="module">
+import { drawRoom, ROOM_NAMES } from '../hd.js';
+const q = new URLSearchParams(location.search), low = q.get('etat') === 'bas';
+const env = low ? { food: 8, water: 15, energy: 10, morale: 12, security: 15, day: 22, storyDay: 22, len: 30, crisis: ['energy', 'food'], night: q.has('nuit') }
+  : { food: 90, water: 85, energy: 90, morale: 85, security: 90, day: 4, storyDay: 4, len: 30, crisis: [], night: q.has('nuit') };
+const rooms = (q.get('salles') || ROOM_NAMES.join(',')).split(',');
+const cvs = rooms.map((n) => { const d = document.createElement('div'); d.innerHTML = `<b>${n}</b>`; const cv = document.createElement('canvas'); cv.width = 480; cv.height = 224; d.appendChild(cv); document.getElementById('g').appendChild(d); return [n, cv]; });
+const t0 = performance.now();
+function f(now) { if (!q.has('fige')) requestAnimationFrame(f); for (const [n, cv] of cvs) drawRoom(cv.getContext('2d'), n, 480, 224, q.has('fige') ? 4000 : now - t0 + 4000, env); }
+requestAnimationFrame(f);
+</script></body></html>

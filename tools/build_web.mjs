@@ -18,7 +18,7 @@ fs.rmSync(DIST, { recursive: true, force: true });
 const files = [];
 function copy(rel) {
   const src = path.join(ROOT, rel), dst = path.join(DIST, rel);
-  if (fs.statSync(src).isDirectory()) { for (const f of fs.readdirSync(src)) copy(path.join(rel, f)); return; }
+  if (fs.statSync(src).isDirectory()) { if (rel === path.join('web', 'dev')) return; for (const f of fs.readdirSync(src)) copy(path.join(rel, f)); return; } // web/dev : pages d'essai locales
   if (!/\.(js|css|html|webmanifest|png)$/.test(rel)) return;
   fs.mkdirSync(path.dirname(dst), { recursive: true });
   fs.copyFileSync(src, dst);

@@ -89,6 +89,11 @@ node tools/morale_report.mjs                 # moral au plus bas (réglage de la
 
 * Adresse : **https://twist127-cmd.github.io/bunker-family/web/** (ajouter `?pour=marie` pour la version cadeau). Liens des porte-clés : `docs/LIENS_NFC.md`.
 * **Sur téléphone**, le jeu s'ouvre automatiquement dans l'interface tactile (`web/tel.html`, `tel.js`, `tel.css`) : plein écran, on touche directement les choix, les visages et les menus ; ☰ en haut = pause (équipe, journal, intrigues, options) ; geste « retour » d'Android = ‹ ou pause. Taille du texte réglable dans Options. Même moteur et mêmes sauvegardes que la version console.
+* **Décors HD et cinématiques** (téléphone uniquement ; la version console et l'ESP32 gardent `ui/backgrounds.js`) :
+  * `web/hd.js` dessine les 11 salles en pixel art 2× plus fin, avec la lumière, les détails animés et la poussière. Le décor suit l'état du bunker : lumières qui faiblissent avec l'énergie, étagères qui se vident, calendrier barré, dessins d'enfants, porte abîmée, couleurs froides quand le moral baisse.
+  * `web/cine.js` joue l'ouverture (à chaque nouvelle partie, « Passer » possible, « Revoir l'ouverture » dans Options) et le passage d'un jour à l'autre.
+  * Options › Effets visuels « Réduits » retire le travelling, les tremblements, les flashs et les particules.
+  * Page d'essai locale des salles : `http://localhost:5173/web/dev/decors.html` (`?etat=bas`, `?nuit`). Elle n'est pas publiée.
 * Sur PC, l'adresse ouvre la version « console » (écran 240×280, clavier ou 4 boutons). `tel.html` marche aussi à la souris ; `?console` force la version console sur téléphone.
 * **iPhone** : installer le jeu (Partager → « Sur l'écran d'accueil ») *avant* de commencer une partie : Safari peut effacer les données d'un site non installé, et l'appli installée a sa propre mémoire. Un conseil s'affiche à la première ouverture.
 * **Android** : bouton « Installer » en haut à droite (Chrome).
