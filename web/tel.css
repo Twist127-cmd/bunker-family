@@ -193,3 +193,10 @@ table.kv td:last-child { text-align: right; font-weight: 700; }
 .cine .cap p.shout { color: var(--amber); font: 900 1.5em/1.2 ui-monospace, Menlo, monospace; letter-spacing: 1px; }
 .cine .cap p.quote { font-style: italic; color: var(--paper2); }
 .cine .skip { position: absolute; top: calc(12px + var(--safe-t)); right: 12px; padding: 9px 16px; border-radius: 22px; background: #ffffff1c; color: var(--paper); font-weight: 700; font-size: .9rem; }
+/* ouverture plein écran (images) */
+.cine.full .cap { top: auto !important; bottom: 0; padding: 60px 24px calc(28px + var(--safe-b)); background: linear-gradient(#0000, #000c 55%); }
+.cine.full .cap p { min-height: 2.9em; font-size: 1.12em; }
+.cine.full .cap p.tv { font-family: 'Courier New', ui-monospace, monospace; color: #cfe3ff; }
+.cine .load { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; color: var(--paper2); font-size: .95rem; letter-spacing: 2px; text-align: center; }
+.cine .load i { display: block; width: 120px; height: 3px; margin: 0 auto; background: linear-gradient(90deg, #0000, var(--red), #0000); background-size: 200% 100%; animation: loadbar 1.2s linear infinite; }
+@keyframes loadbar { from { background-position: 100% 0; } to { background-position: -100% 0; } }

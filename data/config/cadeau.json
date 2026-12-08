@@ -1,5 +1,7 @@
 {
   "_doc": "Présélection du destinataire de l'exemplaire offert (CDC : chaque appareil peut présélectionner son destinataire sans empêcher le choix d'un autre personnage). destinataire = identifiant d'un des 17 survivants (ex. \"marie\") ou null. message = petite dédicace affichée sur l'écran titre. Sur le web, l'adresse ?pour=<identifiant> remplace ce réglage.",
   "destinataire": null,
-  "message": "Joyeux Noël !"
+  "message": "Joyeux Noël !",
+  "_dedicaces": "Message personnel affiché sous « Joyeux Noël, <prénom> » à la fin de la cinématique d'ouverture (lien du porte-clé ?pour=<identifiant>). Facultatif.",
+  "dedicaces": {}
 }

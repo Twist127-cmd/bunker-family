@@ -193,9 +193,9 @@ const P1 = [0, 1, 2, 3, 4, 3, 2, 1], P2 = [0, 2, 1, 3, 2, 4, 3, 5], P3 = [0, 1, 
 // ── Les morceaux ──
 // Chaque morceau : bpm, nombre de mesures, mesure(i, t, q, I, F) qui programme la mesure i à l'instant t (q = noire).
 export const TRACKS = {
-  // Ouverture : 90 s exactement, calée avec la cinématique (repères en secondes dans CUES).
+  // Ouverture : 96 s, calée avec la cinématique (repères en secondes dans CUES).
   ouverture: {
-    bpm: 100, bars: 38, loop: false,
+    bpm: 100, bars: 40, loop: false,
     bar(i, t, q, I, F) {
       const prog = ['Dm9', 'Dm9', 'Bbmaj7', 'Bbmaj7', 'Gm9', 'Gm9', 'Asus', 'A'];
       const c = CH[prog[i % 8]], b = 4 * q;
@@ -231,17 +231,19 @@ export const TRACKS = {
         const mel = [['D5', 3], ['F5', 1], ['E5', 2], ['D5', 2], ['C5', 3], ['A4', 1], ['E5', 4], ['D5', 3], ['F5', 1], ['G5', 2], ['A5', 2], ['Bb5', 2], ['A5', 2], ['A5', 4]];
         if (k >= 2) { const m = MEL(mel, k - 2); for (const [n, at, d] of m) I.lead(t + at * q, n, d * q, { vol: 0.9 }); }
       }
-      // Acte 4 — la descente (27-31) : bourdon, battements de cœur, porte, noir
-      else if (i < 32) {
+      // Acte 4 — la descente (27-33) : bourdon, battements de cœur, porte, noir, lampe torche
+      else if (i < 34) {
         const k = i - 27;
-        if (k === 0) I.drone(t, 'D2', b * 5, 0.9);
-        F.heartbeat(t, 0.9); F.heartbeat(t + 2 * q, 0.9);
-        if (k === 2) F.creak(t, 1.8);
+        if (k === 0) I.drone(t, 'D2', b * 4, 0.9);
+        if (k !== 4) { F.heartbeat(t, k >= 5 ? 0.6 : 0.9); F.heartbeat(t + 2 * q, k >= 5 ? 0.6 : 0.9); }
+        if (k === 1) F.creak(t + q, 2.4);
         if (k === 3) F.clang(t, 1.2);
+        if (k === 5) { F.click(t - b + 1.6, 1); I.pad(t, ['D3', 'A3', 'E4'], b * 2, { cut0: 200, cut1: 700, att: 2, rel: 2, vol: 0.5, warm: true }); }
+        if (k === 6) F.riser(t + 2 * q, 2 * q, 0.6);
       }
-      // Acte 5 — le titre (32-37) : accord-impact, thème complet, dédicace, fin
+      // Acte 5 — le titre (34-39) : accord-impact, thème complet, dédicace, fin
       else {
-        const k = i - 32, cc = CH[['Dm9', 'Bbmaj7', 'Gm9', 'A', 'Dm9', 'Dm9'][k]];
+        const k = i - 34, cc = CH[['Dm9', 'Bbmaj7', 'Gm9', 'A', 'Dm9', 'Dm9'][k]];
         if (k === 0) { F.impact(t, 0.7); I.kick(t, 1.2); }
         I.pad(t, PAD(cc), b * (k === 5 ? 3 : 1), { cut0: 700, cut1: 2800, att: k ? 0.4 : 0.02, rel: k === 5 ? 5 : 1.5, vol: 1.1 });
         if (k < 5) { arpBar(I, t, q, cc, P2, 1900, 0.75); pulse(I, t, q, cc[0], 450, 8, 0.8); beat(I, t, q, k === 4 ? 'half' : 'four', 0.85); }
@@ -327,7 +329,7 @@ function MEL(list, k) { const out = []; let pos = 0; for (const [n, d] of list) 
 
 // Repères de l'ouverture (en secondes depuis le début) — utilisés par la cinématique
 const BAR = (60 / 100) * 4;
-export const CUES = { act2: 8 * BAR, blast: 16 * BAR, run: 19 * BAR, descent: 27 * BAR, creak: 29 * BAR, clang: 30 * BAR, dark: 31 * BAR, title: 32 * BAR, dedication: 34 * BAR, end: 38 * BAR };
+export const CUES = { act2: 8 * BAR, blast: 16 * BAR, run: 19 * BAR, stairs: 23 * BAR, descent: 27 * BAR, creak: 28 * BAR + 0.6, clang: 30 * BAR, dark: 31 * BAR, torch: 32 * BAR - 0.8, title: 34 * BAR, dedication: 36 * BAR, end: 40 * BAR, bar: BAR };
 
 // ── Lecteur ──
 // Chaque morceau a son propre bus (fondu enchaîné propre entre deux morceaux).

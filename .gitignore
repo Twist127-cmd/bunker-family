@@ -11,3 +11,5 @@ dist/
 # Firmware : fichiers générés (npm run export:esp32) et compilation
 firmware/generated/
 firmware/bunker_fw/main/generated/
+# Images IA de la cinématique en pleine taille (converties en web/cine/*.webp par « npm run cine »)
+assets/cine/

@@ -16,7 +16,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 const page = await openPage(`http://127.0.0.1:${PORT}/web/dev/musique.html`);
 try {
-  for (const [name, seconds] of [['ouverture', 91]]) {
+  for (const [name, seconds] of [['ouverture', 99]]) {
     const t0 = Date.now();
     const res = JSON.parse(await page.evaluate(`(async () => {
       const m = await import('../score.js');

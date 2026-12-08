@@ -10,7 +10,8 @@ import content from './generated/content.js';
 import portraits from './generated/portraits.js';
 import { platform, bindApp } from './platform.js';
 import { drawRoom, envOf, ptext, ptextW, P } from './hd.js';
-import { playOpening, playNight, cineActive } from './cine.js';
+import { playNight, cineActive } from './cine.js';
+import { playOpening, preloadOpening, openingActive } from './opening.js';
 
 const $ = (id) => document.getElementById(id);
 const head = $('head'), main = $('main'), foot = $('foot');
@@ -483,7 +484,16 @@ async function cinema(play) {
   try { await play(); } catch (e) { console.error(e); }
   app.curMusic = undefined; app.curPlace = undefined; app.updateMusic(); key = '';
 }
-function opening() { return cinema(() => playOpening({ vol: vol(), reduced, fam: app.fam, portrait: portraitImg, env: envOf(null) })); }
+function giftInfo() {
+  if (app.giftIdx < 0) return null;
+  const c = ch(app.fam[app.giftIdx]);
+  return { prenom: c.prenom_affiche, message: (C.cadeau.dedicaces || {})[c.id] || '' };
+}
+function opening() {
+  const voices = C.voices.voices || {};
+  return cinema(() => playOpening({ vol: vol(), reduced, fam: app.fam.map((i) => ch(i).id), gift: giftInfo(), voice: (id) => { const v = voices[id]; if (v) for (let k = 0; k < 16; k++) setTimeout(() => platform.voice(v, vol(), k), k * 70); } }));
+}
+setTimeout(() => preloadOpening(), 1500); // images et musique de l'ouverture chargées en avance
 function nightCine() {
   const s = app.game.state, b = app.sc.bilan;
   const left = app.game.len() - s.day;
@@ -518,10 +528,10 @@ let last = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(100, now - last); last = now;
-  if (cineActive()) { last = now; return; }
+  if (cineActive() || openingActive()) { last = now; return; }
   try {
     watch();
-    if (cineActive()) return;
+    if (cineActive() || openingActive()) return;
     app.tick(dt);
     app.render(); // garde la logique liée à l'affichage (musique, sons du moteur, frappe de l'intro)
     const k = keyOf();
