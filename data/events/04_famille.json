@@ -1,0 +1,1165 @@
+{
+ "_doc": "Événements issus des « déclencheurs d'intrigue » des fiches V3 (graines personnelles) + vie quotidienne + journées de secours.",
+ "events": [
+  {
+   "id": "seed_valerie",
+   "title": "L'épidémie de démangeaisons",
+   "cat": "main",
+   "once": true,
+   "dayMin": 4,
+   "bg": "dortoir",
+   "roles": {
+    "guerisseuse": {
+     "id": "valerie"
+    },
+    "infirmiere": {
+     "id": "marie",
+     "optional": true
+    },
+    "styliste": {
+     "id": "sacha",
+     "optional": true
+    }
+   },
+   "speaker": "guerisseuse",
+   "expr": "heureux",
+   "tags": [
+    "soin",
+    "plainte"
+   ],
+   "text": [
+    [
+     "Une étrange épidémie de démangeaisons frappe le bunker. Tout le monde se gratte.",
+     "Tout le bunker se gratte : les bras, le dos, les jambes. Valérie y voit une occasion de soigner.",
+     "Une épidémie de démangeaisons ! Valérie installe aussitôt un « cabinet de soins énergétiques » derrière un rideau."
+    ],
+    "Valérie ouvre son « cabinet de soins énergétiques » derrière un drap. Elle a déjà trois clients."
+   ],
+   "choices": [
+    {
+     "label": "Laisser Valérie soigner",
+     "effects": "morale += 5; rel(guerisseuse, hero) += 3; rel(infirmiere, hero) -= 1; schedule(\"seed_valerie_suite\", 2)",
+     "text": "Les massages font du bien au moral. Les démangeaisons, elles, continuent.",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Demander un vrai diagnostic à Marie",
+     "cond": "bound(infirmiere)",
+     "effects": "morale += 3; rel(infirmiere, hero) += 2; rel(guerisseuse, hero) -= 1",
+     "text": "Marie examine : « C'est la couverture en laine qui gratte. » Diagnostic : moins mystique, plus efficace. Valérie s'occupe du réconfort.",
+     "speaker": "infirmiere",
+     "expr": "mefiant",
+     "tags": [
+      "soin"
+     ]
+    },
+    {
+     "label": "Accuser les pulls de Sacha",
+     "cond": "bound(styliste)",
+     "effects": "rel(styliste, hero) -= 3; morale += 2",
+     "text": "« Mes pulls sont des œuvres d'art ! » Ce sont aussi des œuvres qui grattent.",
+     "speaker": "styliste",
+     "expr": "furieux",
+     "tags": [
+      "accusation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed_valerie_suite",
+   "title": "Ça gratte toujours",
+   "cat": "main",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "dortoir",
+   "roles": {
+    "infirmiere": {
+     "any": [
+      "marie",
+      "caroline"
+     ],
+     "optional": true
+    }
+   },
+   "speaker": "infirmiere",
+   "expr": "mefiant",
+   "tags": [
+    "soin"
+   ],
+   "text": [
+    "Les démangeaisons empirent. Le cabinet énergétique ne suffit plus : il faut un vrai soin.",
+    "{infirmiere?Quelqu'un} lève un doigt : « C'est la laine. Toujours la laine. »"
+   ],
+   "choices": [
+    {
+     "label": "Laver toutes les couvertures",
+     "effects": "water -= 6; morale += 6",
+     "text": "Grande lessive ! Les démangeaisons disparaissent. Valérie attribue le mérite à ses ondes.",
+     "expr": "hilare"
+    },
+    {
+     "label": "Utiliser les médicaments",
+     "cond": "item(\"medicaments\") > 0",
+     "effects": "item(\"medicaments\") -= 1; morale += 8",
+     "text": "Une pommade, et tout rentre dans l'ordre.",
+     "expr": "heureux"
+    }
+   ]
+  },
+  {
+   "id": "seed_marie",
+   "title": "Bruits dans le placard à balais",
+   "cat": "main",
+   "once": true,
+   "dayMin": 3,
+   "bg": "couloir",
+   "sfx": "weird",
+   "roles": {
+    "infirmiere": {
+     "id": "marie"
+    },
+    "hatim": {
+     "id": "hatim",
+     "optional": true
+    }
+   },
+   "speaker": "infirmiere",
+   "expr": "panique",
+   "tags": [
+    "bruit",
+    "mystere",
+    "horreur"
+   ],
+   "text": [
+    [
+     "Des grattements dans le placard à balais. Marie arrive avec une lampe torche et une caméra.",
+     "Quelque chose cogne dans le placard à balais. Marie est déjà là, lampe torche dans une main, caméra dans l'autre.",
+     "Marie a entendu « des pas » dans le placard à balais. Elle a installé une chaise devant, et une lampe braquée sur la porte."
+    ],
+    "« Si je meurs, montrez la vidéo à tout le monde. Je veux être virale. »"
+   ],
+   "choices": [
+    {
+     "label": "Ouvrir avec Marie",
+     "check": {
+      "who": "hero",
+      "stat": "sang_froid",
+      "dc": 5
+     },
+     "success": {
+      "text": "C'était Lise, cachée avec un stock de biscuits. Mystère résolu, biscuits partagés.",
+      "effects": "morale += 5; food += 3; rel(infirmiere, hero) += 2",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Tu cries avant d'ouvrir. Marie crie parce que tu cries. C'était un balai.",
+      "effects": "morale += 2; rel(infirmiere, hero) += 1",
+      "expr": "panique"
+     },
+     "tags": [
+      "courage"
+     ]
+    },
+    {
+     "label": "Envoyer Hatim",
+     "cond": "bound(hatim)",
+     "effects": "security -= 4; morale += 4; rel(hatim, hero) += 1",
+     "text": "« MY BOY, QUI EST LÀ ?! » Tout le bunker sursaute. C'était une souris. Elle est partie. Loin.",
+     "speaker": "hatim",
+     "expr": "hilare",
+     "tags": [
+      "bruit"
+     ]
+    },
+    {
+     "label": "Laisser le placard fermé",
+     "effects": "morale -= 2; rel(infirmiere, hero) -= 1",
+     "text": "Marie monte la garde toute la nuit devant le placard. La rumeur grossit.",
+     "expr": "mefiant"
+    },
+    {
+     "label": "Calmer tout le monde",
+     "skill": [
+      "comfort",
+      "protect",
+      "reconcile"
+     ],
+     "effects": "morale += 6",
+     "text": "Une voix douce, une main sur l'épaule : la panique retombe. C'était Lise et ses biscuits.",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed_pierre",
+   "title": "Le premier apéro du bunker",
+   "cat": "main",
+   "once": true,
+   "dayMin": 4,
+   "bg": "commune",
+   "roles": {
+    "fetard": {
+     "id": "pierre"
+    },
+    "fixer": {
+     "cond": "stat(x,'bricolage') >= 7 && !is(x,'pierre')",
+     "pick": "max:bricolage",
+     "optional": true
+    }
+   },
+   "speaker": "fetard",
+   "expr": "hilare",
+   "tags": [
+    "fete",
+    "panne"
+   ],
+   "text": [
+    [
+     "Pierre organise le premier apéro du bunker ! Cocktail bleu fluo, ambiance au top.",
+     "Pierre a décoré la salle commune avec des guirlandes de fortune. Ce soir, apéro. Il insiste.",
+     "« Ce soir, c'est l'apéro inaugural du bunker ! » Pierre a même préparé un cocktail. Il est d'un bleu très inquiétant."
+    ],
+    "Petit détail : il a « emprunté » le liquide de refroidissement du générateur. Pour la couleur."
+   ],
+   "choices": [
+    {
+     "label": "Arrêter tout de suite !",
+     "effects": "rel(fetard, hero) -= 2; morale -= 2",
+     "text": "Le cocktail retourne dans le générateur. Pierre boude, le générateur respire.",
+     "expr": "triste",
+     "tags": [
+      "prudence",
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Apéro, mais avec de l'eau colorée",
+     "effects": "water -= 4; morale += 6; rel(fetard, hero) += 2",
+     "text": "Un apéro sans alcool et sans liquide toxique. Pierre est un génie méconnu.",
+     "expr": "hilare",
+     "tags": [
+      "fete"
+     ]
+    },
+    {
+     "label": "Laisser faire (ça passe, tranquille)",
+     "effects": "morale += 8; energy -= 14; set(\"panne_active\"); rel(fetard, hero) += 3",
+     "text": "Fête incroyable ! Le générateur, lui, surchauffe. Personne n'a bu le cocktail, heureusement : il servait de décor.",
+     "expr": "panique",
+     "tags": [
+      "fete",
+      "risque"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed_hatim",
+   "title": "Silence absolu",
+   "cat": "main",
+   "once": true,
+   "dayMin": 6,
+   "bg": "sas",
+   "roles": {
+    "megaphone": {
+     "id": "hatim"
+    }
+   },
+   "speaker": "megaphone",
+   "expr": "heureux",
+   "tags": [
+    "silence",
+    "danger"
+   ],
+   "text": [
+    [
+     "Des pas au-dessus du bunker. Il faut garder le silence absolu.",
+     "Quelqu'un marche juste au-dessus du bunker. Il faut se taire. Complètement.",
+     "Des voix, à la surface. Tout le monde se fige. Silence total… si possible."
+    ],
+    "Hatim lève la main, ouvre la bouche, prend une grande inspiration…"
+   ],
+   "choices": [
+    {
+     "label": "Lui boucher la bouche avec une chaussette",
+     "effects": "rel(megaphone, hero) -= 3; security += 4",
+     "text": "Silence parfait. Hatim te regarde avec une immense tristesse. Et une chaussette.",
+     "expr": "triste",
+     "tags": [
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Lui faire confiance",
+     "check": {
+      "who": "megaphone",
+      "stat": "sang_froid",
+      "dc": 5
+     },
+     "success": {
+      "text": "Hatim chuchote. CHUCHOTE. Personne ne savait que c'était possible. Les pas s'éloignent.",
+      "effects": "security += 6; rel(megaphone, hero) += 3; morale += 4",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "« MY BOOOOOY ! » Les pas s'arrêtent. Puis ils reviennent. Ils frappent.",
+      "effects": "security -= 12; secret(\"my_boy_record\"); morale += 2",
+      "expr": "panique"
+     },
+     "tags": [
+      "confiance"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed_maelle",
+   "title": "La guerre des desserts",
+   "cat": "main",
+   "once": true,
+   "dayMin": 4,
+   "bg": "commune",
+   "roles": {
+    "reine": {
+     "id": "maelle"
+    },
+    "a": {
+     "cond": "!is(x,'maelle')",
+     "pick": "random"
+    },
+    "b": {
+     "cond": "x != a && !is(x,'maelle')",
+     "pick": "minrel:a"
+    }
+   },
+   "speaker": "reine",
+   "expr": "mefiant",
+   "tags": [
+    "rumeur",
+    "conflit"
+   ],
+   "text": [
+    [
+     "{a} et {b} s'accusent mutuellement d'avoir volé les desserts.",
+     "Guerre des desserts : {a} accuse {b} d'avoir volé sa compote. {b} jure le contraire.",
+     "{a} et {b} ne se parlent plus : chacun est convaincu que l'autre a mangé les desserts."
+    ],
+    "Maëlle sirote une tisane, très calme. Elle sait parfaitement d'où vient la rumeur."
+   ],
+   "choices": [
+    {
+     "label": "Démasquer Maëlle",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 6
+     },
+     "success": {
+      "text": "Maëlle avoue avec un sourire : « Je voulais juste un peu de calme. » La dispute retombe.",
+      "effects": "relm(a, b) += 2; rel(reine, hero) -= 2; morale += 3",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Maëlle retourne la situation : c'est toi qu'on soupçonne maintenant.",
+      "effects": "rel(a, hero) -= 2; rel(b, hero) -= 2",
+      "expr": "mefiant"
+     },
+     "tags": [
+      "enquete",
+      "rumeur"
+     ]
+    },
+    {
+     "label": "Calmer la dispute",
+     "skill": [
+      "protect",
+      "reconcile"
+     ],
+     "effects": "relm(a, b) += 4; morale += 3",
+     "text": "Deux phrases bien senties, et {a} et {b} se serrent la main. Les desserts étaient chez Maëlle.",
+     "expr": "heureux",
+     "tags": [
+      "diplomatie"
+     ]
+    },
+    {
+     "label": "Laisser les clans se former",
+     "effects": "relm(a, b) -= 3; counter(\"clans\") += 1; rel(reine, hero) += 2",
+     "text": "Le bunker se divise en deux camps. Maëlle a enfin la paix… et une armée.",
+     "expr": "heureux",
+     "tags": [
+      "rumeur"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed_louis",
+   "title": "Louis part chercher de l'eau",
+   "cat": "main",
+   "once": true,
+   "dayMin": 5,
+   "bg": "sas",
+   "cond": "water < 65",
+   "roles": {
+    "sprinteur": {
+     "id": "louis"
+    },
+    "salome": {
+     "id": "salome",
+     "optional": true
+    }
+   },
+   "speaker": "sprinteur",
+   "expr": "heureux",
+   "tags": [
+    "sortie",
+    "eau"
+   ],
+   "text": [
+    "« Deux minutes, je reviens ! » Louis est parti chercher de l'eau avant que quelqu'un ait fini sa phrase.",
+    "Une heure plus tard, il revient… en poussant un fauteuil. Avec un trophée dessus. Et zéro bouteille."
+   ],
+   "choices": [
+    {
+     "label": "Le renvoyer chercher l'eau",
+     "check": {
+      "who": "sprinteur",
+      "stat": "physique",
+      "dc": 5
+     },
+     "success": {
+      "text": "Deuxième essai : il revient avec six bidons. Et un nain de jardin. On progresse.",
+      "effects": "water += 18; item(\"nain_jardin\") += 1",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Il revient épuisé, avec un bidon. Le reste ? « Oublié. »",
+      "effects": "water += 6",
+      "expr": "triste"
+     }
+    },
+    {
+     "label": "Adopter le fauteuil",
+     "effects": "item(\"fauteuil\") += 1; item(\"trophee\") += 1; morale += 4",
+     "text": "Le fauteuil devient le trône du bunker. Tout le monde veut s'asseoir dessus.",
+     "expr": "hilare",
+     "tags": [
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fauteuil_trone",
+   "title": "Le trône",
+   "cat": "main",
+   "once": true,
+   "bg": "commune",
+   "cond": "item(\"fauteuil\") > 0 && leader >= 0",
+   "roles": {
+    "chef": {
+     "cond": "x == leader",
+     "allowHero": true
+    }
+   },
+   "speaker": "chef",
+   "expr": "heureux",
+   "tags": [
+    "pouvoir",
+    "humour"
+   ],
+   "text": [
+    "{chef} s'est approprié le fauteuil ramené par Louis. Il l'appelle « le trône ».",
+    "Il donne ses audiences depuis le trône. Un trophée de pétanque en guise de sceptre."
+   ],
+   "choices": [
+    {
+     "label": "S'incliner, hilare",
+     "effects": "morale += 5; secret(\"fauteuil_trone\")",
+     "text": "Vive le roi du fauteuil ! Personne ne le prend au sérieux. Surtout pas lui.",
+     "expr": "hilare",
+     "tags": [
+      "humour"
+     ]
+    },
+    {
+     "label": "Réclamer le fauteuil pour tous",
+     "effects": "morale += 3; rel(chef, hero) -= 2",
+     "text": "Le fauteuil devient tournant : une heure chacun. Planning affiché.",
+     "expr": "mefiant"
+    }
+   ]
+  },
+  {
+   "id": "seed_salome",
+   "title": "Les corvées de Louis",
+   "cat": "main",
+   "once": true,
+   "dayMin": 5,
+   "bg": "cuisine",
+   "roles": {
+    "ange": {
+     "id": "salome"
+    },
+    "louis": {
+     "id": "louis"
+    },
+    "profiteur": {
+     "cond": "!is(x,'louis') && !is(x,'salome') && (tag(x,'confort') || tag(x,'fetard') || tag(x,'autoritaire') || tag(x,'planificateur'))",
+     "pick": "random"
+    }
+   },
+   "speaker": "ange",
+   "expr": "furieux",
+   "tags": [
+    "injustice",
+    "corvees"
+   ],
+   "text": [
+    [
+     "Louis fait la vaisselle, la lessive et les toilettes depuis trois jours. Le planning a été « arrangé » par {profiteur}.",
+     "Louis enchaîne les corvées depuis trois jours. Le planning a été « arrangé » par {profiteur}, et Salomé vient de s'en rendre compte.",
+     "Salomé tient le planning des corvées entre ses doigts. Le nom de Louis y apparaît partout. Celui de {profiteur}, nulle part."
+    ],
+    "Salomé a tout découvert. Elle sourit. C'est très inquiétant."
+   ],
+   "choices": [
+    {
+     "label": "Soutenir Salomé",
+     "effects": "rel(ange, hero) += 3; rel(louis, hero) += 2; rel(profiteur, hero) -= 2; rel(profiteur, ange) -= 3",
+     "text": "« Je suis gentille, pas idiote. » {profiteur} hérite de toutes les corvées. Justice douce et implacable.",
+     "expr": "furieux",
+     "tags": [
+      "justice"
+     ]
+    },
+    {
+     "label": "Un planning équitable pour tous",
+     "effects": "morale += 4; counter(\"efficacite\") += 1; rel(ange, hero) += 1",
+     "text": "Un vrai planning, affiché au mur. Même toi tu fais les toilettes. Surtout toi.",
+     "expr": "heureux",
+     "tags": [
+      "justice",
+      "organisation"
+     ]
+    },
+    {
+     "label": "Ne pas s'en mêler",
+     "effects": "rel(ange, hero) -= 2; mood(louis) -= 2",
+     "text": "Salomé s'en occupe seule. Elle remet tout le bunker à sa place, toi compris.",
+     "expr": "mefiant",
+     "tags": [
+      "passif"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed_didier",
+   "title": "Le tuyau explose",
+   "cat": "main",
+   "once": true,
+   "dayMin": 4,
+   "bg": "reserve",
+   "sfx": "burst",
+   "roles": {
+    "tonton": {
+     "id": "didier"
+    },
+    "rival": {
+     "id": "eric",
+     "optional": true
+    }
+   },
+   "speaker": "tonton",
+   "expr": "heureux",
+   "tags": [
+    "fuite",
+    "panne"
+   ],
+   "text": [
+    [
+     "PSHHHHH ! Un tuyau explose dans la réserve. L'eau gicle partout.",
+     "Un sifflement, un BANG, et un geyser d'eau jaillit dans la réserve. Les conserves flottent.",
+     "Le tuyau principal de la réserve vient de céder. L'eau monte déjà jusqu'aux chevilles."
+    ],
+    "Didier arrive en souriant : « Du scotch et une clé de 13 suffiront. » {rival?Quelqu'un} lève un sourcil sceptique."
+   ],
+   "choices": [
+    {
+     "label": "Laisser Didier faire",
+     "check": {
+      "who": "tonton",
+      "stat": "bricolage",
+      "dc": 5
+     },
+     "success": {
+      "text": "Scotch, clé de 13… ça tient ! Didier raconte une blague pour fêter ça. Personne ne rit.",
+      "effects": "water -= 3; rel(tonton, hero) += 2",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Ça tient trois minutes. Puis PSHHH. Inondation de la réserve.",
+      "effects": "water -= 12; food -= 5",
+      "expr": "panique"
+     },
+     "tags": [
+      "reparation"
+     ]
+    },
+    {
+     "label": "Duel Didier contre Éric",
+     "cond": "bound(rival)",
+     "effects": "water -= 6; relm(tonton, rival) -= 2; energy += 5; morale += 4",
+     "text": "Deux méthodes, deux egos, un tuyau. Le tuyau ne s'en remet pas, mais le spectacle valait le coup.",
+     "expr": "hilare",
+     "tags": [
+      "conflit",
+      "humour"
+     ]
+    },
+    {
+     "label": "Couper l'eau générale",
+     "effects": "water -= 8",
+     "text": "Plus d'eau qui gicle. Plus d'eau du tout pendant une journée.",
+     "expr": "triste"
+    }
+   ]
+  },
+  {
+   "id": "seed_nathalie",
+   "title": "Le fou rire interdit",
+   "cat": "main",
+   "once": true,
+   "dayMin": 5,
+   "bg": "commune",
+   "cond": "security < 70",
+   "roles": {
+    "rieuse": {
+     "id": "nathalie"
+    },
+    "tonton": {
+     "id": "didier",
+     "optional": true
+    }
+   },
+   "speaker": "rieuse",
+   "expr": "hilare",
+   "tags": [
+    "silence",
+    "humour"
+   ],
+   "text": [
+    [
+     "Consigne : silence total, quelqu'un rôde dehors.",
+     "Ordre absolu : silence, quelqu'un rôde dehors. Nathalie a les joues qui tremblent.",
+     "Silence total demandé dans le bunker. Évidemment, c'est le moment où Nathalie a envie de rire."
+    ],
+    "Nathalie tombe sur un carnet de blagues de {tonton?quelqu'un}. Elle lit la première. Ses joues gonflent. Elle va exploser."
+   ],
+   "choices": [
+    {
+     "label": "Lui confisquer le carnet",
+     "effects": "rel(rieuse, hero) -= 1; security += 3",
+     "text": "Crise évitée. Nathalie pleure de rire en silence, ce qui est encore plus drôle.",
+     "expr": "triste"
+    },
+    {
+     "label": "Lui pincer le bras",
+     "check": {
+      "who": "rieuse",
+      "stat": "sang_froid",
+      "dc": 6
+     },
+     "success": {
+      "text": "Elle tient bon ! Le rôdeur s'éloigne. Ensuite, le fou rire dure vingt minutes.",
+      "effects": "morale += 8; security += 2",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "« AH NON MAIS ATTENDS ! HAHAHAHA ! » Dehors, on croit à une sirène.",
+      "effects": "security -= 12; morale += 10",
+      "expr": "hilare"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seed_martine",
+   "title": "Le procès du gratin",
+   "cat": "main",
+   "once": true,
+   "dayMin": 3,
+   "bg": "cuisine",
+   "roles": {
+    "meme": {
+     "id": "martine"
+    },
+    "accuse": {
+     "cond": "!is(x,'martine') && (tag(x,'ado') || tag(x,'fetard') || tag(x,'confort') || tag(x,'impatient'))",
+     "pick": "random"
+    }
+   },
+   "speaker": "meme",
+   "expr": "furieux",
+   "tags": [
+    "nourriture",
+    "justice",
+    "proces"
+   ],
+   "text": [
+    [
+     "Quelqu'un a jeté un reste de gratin. Martine réclame un procès immédiat.",
+     "Martine a retrouvé du gratin à la poubelle. SON gratin. Elle convoque immédiatement un tribunal.",
+     "Un reste de gratin a été jeté. Martine pose sa louche sur la table comme un marteau de juge : « Audience ouverte. »"
+    ],
+    "L'accusé : {accuse}. La juge : Martine. Le jury : Martine. L'avocat de la défense : toi, si tu veux."
+   ],
+   "choices": [
+    {
+     "label": "Défendre {accuse}",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 6
+     },
+     "success": {
+      "text": "Plaidoirie émouvante : « Il était froid, Votre Honneur. » Acquitté. Martine ressert du gratin.",
+      "effects": "rel(accuse, hero) += 3; rel(meme, hero) += 1; morale += 4",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Coupable ! Peine : éplucher toutes les patates. Tu es complice, tu épluches aussi.",
+      "effects": "rel(accuse, hero) += 1; rel(meme, hero) -= 1",
+      "expr": "triste"
+     },
+     "tags": [
+      "justice",
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Soutenir Martine",
+     "effects": "rel(meme, hero) += 3; rel(accuse, hero) -= 2; set(\"meme_soutenue\"); food += 2",
+     "text": "« On ne gaspille RIEN. » Le bunker n'a jamais été aussi économe.",
+     "expr": "heureux",
+     "tags": [
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Demander la recette du gratin",
+     "cond": "rel(meme, hero) >= 5",
+     "effects": "secret(\"recette_secrete\"); rel(meme, hero) += 2; morale += 4",
+     "text": "Le procès s'arrête net. Martine te confie LA recette. Tu ne la répèteras jamais.",
+     "expr": "hilare",
+     "tags": [
+      "famille"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed_clement",
+   "title": "Le plan, version 7",
+   "cat": "main",
+   "once": true,
+   "dayMin": 6,
+   "bg": "commune",
+   "cond": "morale < 65",
+   "roles": {
+    "planificateur": {
+     "id": "clement"
+    },
+    "partenaire": {
+     "id": "maelle",
+     "optional": true
+    }
+   },
+   "speaker": "planificateur",
+   "expr": "heureux",
+   "tags": [
+    "plan",
+    "reunion"
+   ],
+   "text": [
+    "Clément arrive avec un nouveau plan pour remonter le moral. C'est le plan numéro 7 de la semaine.",
+    "{partenaire?Quelqu'un} murmure : « Attends… il va avoir une meilleure idée. » Il a une meilleure idée."
+   ],
+   "choices": [
+    {
+     "label": "Appliquer le plan 7",
+     "check": {
+      "who": "planificateur",
+      "stat": "intelligence",
+      "dc": 6
+     },
+     "success": {
+      "text": "Le plan est bon ! Tournoi de cartes, rotation des corvées, moral en hausse.",
+      "effects": "morale += 8; counter(\"efficacite\") += 1",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "À mi-chemin, il passe au plan 8. Personne ne suit.",
+      "effects": "morale -= 2",
+      "expr": "panique"
+     },
+     "tags": [
+      "organisation"
+     ]
+    },
+    {
+     "label": "Interdire les plans pour 48 h",
+     "effects": "rel(planificateur, hero) -= 2; morale += 4",
+     "text": "Clément tient onze heures. Puis dessine un plan… pour respecter l'interdiction des plans.",
+     "expr": "triste",
+     "tags": [
+      "autoritaire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pq_penurie",
+   "title": "La crise du papier toilette",
+   "cat": "main",
+   "once": true,
+   "dayMin": 6,
+   "bg": "couloir",
+   "roles": {
+    "vendeur": {
+     "any": [
+      "sacha",
+      "maelle",
+      "pierre"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "comptable": {
+     "any": [
+      "caroline",
+      "martine"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "comptable",
+   "expr": "panique",
+   "tags": [
+    "penurie",
+    "humour"
+   ],
+   "text": [
+    [
+     "Il reste exactement un rouleau de papier toilette. Pour dix-huit personnes.",
+     "Le dernier rouleau de papier toilette trône sur l'étagère, sous un regard collectif inquiet.",
+     "Mauvaise nouvelle : on vient de trouver le dernier rouleau de papier toilette. Il est à moitié entamé."
+    ],
+    "{comptable?Quelqu'un} instaure un quota. {vendeur?Quelqu'un} parle de « valeur refuge »."
+   ],
+   "choices": [
+    {
+     "label": "Quota strict : trois feuilles",
+     "effects": "morale -= 4; counter(\"efficacite\") += 1",
+     "text": "Trois feuilles. Comptées. Le bunker apprend la précision.",
+     "expr": "triste",
+     "tags": [
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Utiliser les vieux magazines",
+     "effects": "morale += 3",
+     "text": "Lecture et hygiène en même temps. Le progrès.",
+     "expr": "hilare",
+     "tags": [
+      "humour"
+     ]
+    },
+    {
+     "label": "Le confier au marché noir",
+     "cond": "bound(vendeur) && flag(\"marche_noir\")",
+     "effects": "counter(\"influence_mn\") += 1; food -= 3; morale += 2",
+     "text": "Le rouleau devient une monnaie. Une feuille = un biscuit.",
+     "expr": "mefiant",
+     "tags": [
+      "commerce"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "course_toilettes",
+   "title": "La course aux toilettes",
+   "cat": "main",
+   "cooldown": 8,
+   "dayMin": 3,
+   "weight": 6,
+   "bg": "couloir",
+   "roles": {
+    "a": {
+     "cond": "true",
+     "pick": "random"
+    },
+    "b": {
+     "cond": "x != a",
+     "pick": "random"
+    }
+   },
+   "speaker": "a",
+   "expr": "panique",
+   "tags": [
+    "humour",
+    "conflit"
+   ],
+   "text": [
+    [
+     "Il n'y a qu'une seule toilette. {a} et {b} y arrivent exactement en même temps.",
+     "6 h 58. La file d'attente des toilettes compte déjà huit personnes. {a} et {b} se disputent la première place.",
+     "{a} sort des toilettes avec un livre. {b} attendait depuis quarante minutes."
+    ],
+    [
+     "Ils se regardent. Ce sera un duel.",
+     "Le bunker retient son souffle. La guerre des toilettes est déclarée.",
+     "{b} : « Tu lisais quoi ? Les mémoires du général de Gaulle ? EN ENTIER ? »"
+    ]
+   ],
+   "choices": [
+    {
+     "label": "Arbitrer : {a} d'abord",
+     "effects": "rel(b, hero) -= 1; rel(a, hero) += 1",
+     "text": "{b} attend en dansant d'un pied sur l'autre. Rancune légère, mais tenace.",
+     "expr": "heureux"
+    },
+    {
+     "label": "Arbitrer : {b} d'abord",
+     "effects": "rel(a, hero) -= 1; rel(b, hero) += 1",
+     "text": "{a} te jette un regard qui dit : « Je m'en souviendrai. »",
+     "speaker": "b",
+     "expr": "heureux"
+    },
+    {
+     "label": "Instaurer un planning",
+     "effects": "morale += 2; counter(\"efficacite\") += 1",
+     "text": "Planning des toilettes affiché. Clément est très ému.",
+     "expr": "hilare",
+     "tags": [
+      "organisation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reunion_interminable",
+   "title": "La réunion interminable",
+   "cat": "main",
+   "cooldown": 9,
+   "dayMin": 5,
+   "weight": 6,
+   "bg": "commune",
+   "cond": "leader >= 0",
+   "roles": {
+    "chef": {
+     "cond": "x == leader"
+    },
+    "dormeur": {
+     "cond": "x != leader && (tag(x,'malentendant') || tag(x,'fetard') || tag(x,'ado'))",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "chef",
+   "expr": "heureux",
+   "tags": [
+    "reunion",
+    "pouvoir"
+   ],
+   "text": [
+    [
+     "Le chef {chef} a convoqué une réunion. Elle dure depuis trois heures. Ordre du jour : les réunions.",
+     "Réunion du chef {chef}, épisode 4 : « Faut-il un comité pour organiser les comités ? »",
+     "Le chef {chef} présente son « plan d'action » sur 14 cartons. Il en est au carton 3."
+    ],
+    [
+     "{dormeur?Quelqu'un} ronfle au premier rang.",
+     "{dormeur?Quelqu'un} fait des avions en papier avec l'ordre du jour.",
+     "{dormeur?Quelqu'un} lève la main : « On peut faire une pause ? » Le chef : « Après le point 12. »"
+    ]
+   ],
+   "choices": [
+    {
+     "label": "Proposer une pause (définitive)",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 5
+     },
+     "success": {
+      "text": "Adopté à l'unanimité. Même le chef était soulagé.",
+      "effects": "morale += 4",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Le chef note ta proposition… pour la prochaine réunion.",
+      "effects": "morale -= 2; rel(chef, hero) -= 1",
+      "expr": "triste"
+     }
+    },
+    {
+     "label": "Écouter poliment",
+     "effects": "rel(chef, hero) += 2; morale -= 3",
+     "text": "Tu hoches la tête 214 fois. Le chef t'adore désormais.",
+     "expr": "neutre"
+    }
+   ]
+  },
+  {
+   "id": "journee_calme",
+   "title": "Une journée presque calme",
+   "cat": "filler",
+   "fallback": true,
+   "bg": "commune",
+   "roles": {
+    "a": {
+     "cond": "true",
+     "pick": "random"
+    }
+   },
+   "speaker": "a",
+   "expr": "heureux",
+   "tags": [
+    "calme"
+   ],
+   "text": [
+    "Rien ne casse, personne ne crie. C'est louche.",
+    "{a} propose une activité pour passer le temps."
+   ],
+   "choices": [
+    {
+     "label": "Tournoi de cartes",
+     "effects": "morale += 4; rel(a, hero) += 1",
+     "text": "Martine triche. Tout le monde le sait. Personne n'ose rien dire.",
+     "expr": "hilare",
+     "tags": [
+      "fete"
+     ]
+    },
+    {
+     "label": "Grand ménage",
+     "effects": "security += 4; morale -= 1",
+     "text": "On retrouve deux biscuits, une chaussette et la télécommande de rien du tout.",
+     "expr": "neutre"
+    },
+    {
+     "label": "Sieste générale",
+     "effects": "allMood(1)",
+     "text": "Le bunker ronfle à l'unisson. Une symphonie.",
+     "expr": "heureux"
+    },
+    {
+     "label": "Une soupe pour tous",
+     "skill": "cook",
+     "effects": "food -= 3; morale += 10",
+     "text": "« Mange d'abord, discute après ! » Le calme devient une fête.",
+     "expr": "hilare",
+     "tags": [
+      "nourriture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "journee_inventaire",
+   "title": "Inventaire général",
+   "cat": "filler",
+   "fallback": true,
+   "bg": "reserve",
+   "roles": {
+    "a": {
+     "cond": "tag(x,'comptable') || tag(x,'memoire') || tag(x,'econome') || true",
+     "pick": "max:intelligence"
+    }
+   },
+   "speaker": "a",
+   "expr": "mefiant",
+   "tags": [
+    "calme",
+    "organisation"
+   ],
+   "text": [
+    "{a} propose un inventaire complet. Avec des colonnes. Et des sous-colonnes."
+   ],
+   "choices": [
+    {
+     "label": "Allez, on compte",
+     "effects": "food += 4; water += 2",
+     "text": "On trouve quelques conserves oubliées derrière les autres conserves.",
+     "expr": "heureux",
+     "tags": [
+      "organisation"
+     ]
+    },
+    {
+     "label": "Non merci",
+     "effects": "morale += 1",
+     "text": "La paresse a aussi ses vertus.",
+     "expr": "neutre"
+    }
+   ]
+  },
+  {
+   "id": "journee_souvenirs",
+   "title": "Souvenirs du monde d'avant",
+   "cat": "filler",
+   "fallback": true,
+   "bg": "dortoir",
+   "roles": {
+    "a": {
+     "cond": "true",
+     "pick": "random"
+    },
+    "b": {
+     "cond": "x != a",
+     "pick": "maxrel:a"
+    }
+   },
+   "speaker": "a",
+   "expr": "triste",
+   "tags": [
+    "calme",
+    "famille"
+   ],
+   "text": [
+    "Le soir, {a} et {b} évoquent les repas de famille d'avant. Les vrais. Avec du fromage.",
+    "Un silence nostalgique s'installe."
+   ],
+   "choices": [
+    {
+     "label": "Raconter le pire repas de famille",
+     "effects": "morale += 5; relm(a, b) += 1",
+     "text": "L'histoire du gigot brûlé de 2019 fait hurler de rire tout le dortoir.",
+     "expr": "hilare",
+     "tags": [
+      "famille"
+     ]
+    },
+    {
+     "label": "Écouter en silence",
+     "effects": "relm(a, hero) += 1",
+     "text": "Parfois, écouter suffit.",
+     "expr": "heureux"
+    }
+   ]
+  }
+ ]
+}

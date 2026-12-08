@@ -1,0 +1,728 @@
+{
+  "_avertissement": "Couche d'EXTRAPOLATION DE GAMEPLAY ajoutée par l'équipe de production. Rien ici n'est un fait biographique : ce sont des règles de jeu dérivées des fiches V3 (compétences, comportements, intrigues). Les textes V3 restent dans characters.json, champs tracés vers leur diapositive.",
+  "characters": {
+    "eric": {
+      "tags": [
+        "bricoleur",
+        "inventeur",
+        "technique",
+        "bavard",
+        "accumulateur"
+      ],
+      "skill": {
+        "cat": "repair",
+        "cooldown": 3,
+        "conditions": "Une machine à réparer (énergie < 100 ou panne active).",
+        "effets": "Énergie +22, annule une panne active, sans pièce détachée.",
+        "risque": "1 fois sur 4 : bruit très inquiétant → la machine programme un incident 2 jours plus tard.",
+        "recharge": "3 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "panne"
+        ],
+        "priorite": 3
+      },
+      "intrigue": {
+        "arc": "bouton_rouge",
+        "conditions": "Éric présent, jour ≥ 3",
+        "branches": [
+          "Quelqu'un appuie : alarme générale",
+          "On démonte le bouton : Éric boude",
+          "On en fait un rituel : moral étrange"
+        ]
+      },
+      "objet": "Tournevis multifonction",
+      "peur": "Une prise sans terre",
+      "manie": "Ajouter « juste un petit module »",
+      "allie": "pierre",
+      "rival": "didier",
+      "genre": "m",
+      "genre_source": "V3 diapo 2 : « Il peut fabriquer »"
+    },
+    "valerie": {
+      "tags": [
+        "social",
+        "soin_fiction",
+        "negociatrice",
+        "confiante",
+        "reconfort"
+      ],
+      "skill": {
+        "cat": "comfort",
+        "cooldown": 2,
+        "conditions": "Un proche blessé, malade ou de mauvaise humeur.",
+        "effets": "Réussite (Chance) : humeur +3 et santé +1 du proche le plus mal. Sinon : humeur +1, et il réclame un vrai soin.",
+        "risque": "Ne remplace jamais un vrai soin : une blessure reste une blessure.",
+        "recharge": "2 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "plainte",
+          "blessure"
+        ],
+        "priorite": 2
+      },
+      "intrigue": {
+        "arc": "demangeaisons",
+        "conditions": "Moral < 60 ou quelqu'un malade",
+        "branches": [
+          "Cabinet ouvert : moral +, Marie fâchée",
+          "Marie diagnostique : c'est la laine",
+          "Interdiction : Valérie vexée"
+        ]
+      },
+      "objet": "Huile de massage « sans marque »",
+      "peur": "Qu'on se dispute à table",
+      "manie": "Proposer un câlin en pleine crise",
+      "allie": "martine",
+      "rival": "caroline",
+      "genre": "f",
+      "genre_source": "V3 diapo 3 : « Elle prétend »"
+    },
+    "clement": {
+      "tags": [
+        "planificateur",
+        "sportif",
+        "organisateur",
+        "impatient",
+        "techno"
+      ],
+      "skill": {
+        "cat": "plan",
+        "cooldown": 0,
+        "uses": 1,
+        "conditions": "Juste après avoir vu le résultat d'une décision.",
+        "effets": "Annule la décision et en choisit une autre (l'option déjà tentée est barrée).",
+        "risque": "Une seule fois par partie. La famille s'en souvient : « encore un plan ? »",
+        "recharge": "1 fois par partie"
+      },
+      "auto": {
+        "declencheurs": [
+          "crise"
+        ],
+        "priorite": 2
+      },
+      "intrigue": {
+        "arc": "pouvoir",
+        "conditions": "Jour ≥ 4",
+        "branches": [
+          "Réorganisation adoptée : efficacité, grogne",
+          "Vote anti-réunions : Clément humilié",
+          "Plan C : personne n'a compris"
+        ]
+      },
+      "objet": "Montre connectée (morte)",
+      "peur": "Une réunion sans ordre du jour",
+      "manie": "Dire « attends, j'ai mieux »",
+      "allie": "maelle",
+      "rival": "lise",
+      "genre": "m",
+      "genre_source": "V3 diapo 4 : « il change de solution »"
+    },
+    "marie": {
+      "tags": [
+        "soignante",
+        "sociable",
+        "dramatique",
+        "curieuse",
+        "horreur"
+      ],
+      "skill": {
+        "cat": "heal",
+        "cooldown": 4,
+        "conditions": "Un proche blessé ou malade.",
+        "effets": "Soigne : santé +4, retire « blessé » ou « malade », sans médicament.",
+        "risque": "Aucun, mais une fois tous les quatre jours.",
+        "recharge": "4 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "bruit",
+          "mystere"
+        ],
+        "priorite": 3
+      },
+      "intrigue": {
+        "arc": "placard",
+        "conditions": "Bruit étrange signalé",
+        "branches": [
+          "Ouvrir avec caméra : découverte",
+          "Laisser fermé : la rumeur grossit",
+          "Envoyer Hatim : tout le bunker l'entend"
+        ]
+      },
+      "objet": "Lampe torche + trousse",
+      "peur": "Une porte qui grince toute seule",
+      "manie": "Citer un film d'horreur",
+      "allie": "hatim",
+      "rival": "valerie",
+      "genre": "f",
+      "genre_source": "V3 diapo 5 : « Elle soigne »"
+    },
+    "pierre": {
+      "tags": [
+        "mecano",
+        "costaud",
+        "blagueur",
+        "fetard",
+        "impulsif"
+      ],
+      "skill": {
+        "cat": "repair_small",
+        "cooldown": 2,
+        "conditions": "Une petite panne ou de l'énergie à remonter.",
+        "effets": "Énergie +14 sans matériel.",
+        "risque": "3 fois sur 10 : il casse autre chose à côté (eau −10 ou sécurité −8).",
+        "recharge": "2 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "moral_bas"
+        ],
+        "priorite": 1
+      },
+      "intrigue": {
+        "arc": "apero",
+        "conditions": "Jour ≥ 5, moral < 70",
+        "branches": [
+          "Apéro autorisé : moral +, refroidissement en danger",
+          "Interdit : Pierre boude",
+          "Apéro sans alcool : génie méconnu"
+        ]
+      },
+      "objet": "Clé à molette porte-bonheur",
+      "peur": "Un silence gênant",
+      "manie": "La blague au pire moment",
+      "allie": "louis",
+      "rival": "caroline",
+      "genre": "m",
+      "genre_source": "V3 diapo 6 : « Il soulève »"
+    },
+    "hatim": {
+      "tags": [
+        "informaticien",
+        "costaud",
+        "motivateur",
+        "bruyant",
+        "bavard"
+      ],
+      "skill": {
+        "cat": "morale_loud",
+        "cooldown": 3,
+        "conditions": "Toujours possible (sauf si le silence est vital).",
+        "effets": "Discours « MY BOY ! » : humeur +3 des deux plus déprimés, moral +8.",
+        "risque": "Impossible de rester discret : sécurité −8, le bruit peut attirer quelqu'un.",
+        "recharge": "3 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "silence",
+          "annonce"
+        ],
+        "priorite": 2
+      },
+      "intrigue": {
+        "arc": "silence",
+        "conditions": "Sécurité < 50 ou intrus dehors",
+        "branches": [
+          "Hatim tient bon : exploit",
+          "MY BOOOOY ! : intrusion",
+          "On le bâillonne avec une chaussette : vexé"
+        ]
+      },
+      "objet": "Ordinateur portable blindé",
+      "peur": "Le mode silencieux",
+      "manie": "Appeler tout le monde « MY BOY »",
+      "allie": "marie",
+      "rival": "maelle",
+      "genre": "m",
+      "genre_source": "V3 diapo 7 : « Il appelle »"
+    },
+    "maelle": {
+      "tags": [
+        "persuasive",
+        "maligne",
+        "rassembleuse",
+        "clans",
+        "rumeur",
+        "batterie_sociale"
+      ],
+      "skill": {
+        "cat": "rumor",
+        "cooldown": 3,
+        "conditions": "Au moins deux proches présents.",
+        "effets": "Rumeur : deux proches gagnent +3 de confiance envers toi.",
+        "risque": "Si un esprit vif (Intelligence ≥ 8) est visé ou 1 fois sur 4 : démasquée → moral −10, les deux t'en veulent (−5).",
+        "recharge": "3 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "solitude",
+          "conflit"
+        ],
+        "priorite": 2
+      },
+      "intrigue": {
+        "arc": "desserts",
+        "conditions": "Jour ≥ 4",
+        "branches": [
+          "Rumeur assumée : clan Maëlle",
+          "Démasquée par Caroline",
+          "Rumeur retournée contre elle"
+        ]
+      },
+      "objet": "Carnet de « notes »",
+      "peur": "Une soirée sans pause seule",
+      "manie": "« Je dis ça, je dis rien… »",
+      "allie": "clement",
+      "rival": "caroline",
+      "genre": "f",
+      "genre_source": "V3 diapo 8 : « Elle peut convaincre »"
+    },
+    "xavier": {
+      "tags": [
+        "pompier",
+        "courageux",
+        "sportif",
+        "bois",
+        "casse_cou"
+      ],
+      "skill": {
+        "cat": "rescue",
+        "cooldown": 3,
+        "conditions": "Une sortie ou un danger physique.",
+        "effets": "Sauve un proche : annule sa blessure, ou ramène des provisions d'une sortie risquée (+15).",
+        "risque": "35 % : il revient lui-même blessé.",
+        "recharge": "3 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "sortie",
+          "danger"
+        ],
+        "priorite": 3
+      },
+      "intrigue": {
+        "arc": "toit",
+        "conditions": "Jour ≥ 6",
+        "branches": [
+          "Excursion : trouvaille",
+          "Interdite : il y va quand même",
+          "Accompagné : risque partagé"
+        ]
+      },
+      "objet": "Mousqueton fétiche",
+      "peur": "Rester assis",
+      "manie": "Mettre ses chaussures avant la fin de la phrase",
+      "allie": "louis",
+      "rival": "caroline",
+      "genre": "m",
+      "genre_source": "V3 diapo 9 : « amoureux du danger »"
+    },
+    "caroline": {
+      "tags": [
+        "memoire",
+        "calcul",
+        "detecte_mensonge",
+        "ordre",
+        "comptable"
+      ],
+      "skill": {
+        "cat": "audit",
+        "cooldown": 3,
+        "conditions": "Toujours possible.",
+        "effets": "Inventaire : révèle le voleur s'il existe, protège le prochain vol et récupère des stocks oubliés (+6 nourriture).",
+        "risque": "Elle ne lâche pas l'affaire : −1 confiance de la personne prise en défaut.",
+        "recharge": "3 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "vol",
+          "chiffre_suspect"
+        ],
+        "priorite": 3
+      },
+      "intrigue": {
+        "arc": "voleur",
+        "conditions": "Disparition de stocks",
+        "branches": [
+          "Interrogatoire : vrai coupable",
+          "Fausse piste : innocent accusé",
+          "Classement sans suite : récidive"
+        ]
+      },
+      "objet": "Carnet d'inventaire",
+      "peur": "Un chiffre arrondi",
+      "manie": "Recompter",
+      "allie": "martine",
+      "rival": "maelle",
+      "genre": "f",
+      "genre_source": "V3 diapo 10 : « Elle connaît »"
+    },
+    "louis": {
+      "tags": [
+        "rapide",
+        "fort",
+        "endurant",
+        "presse",
+        "tete_en_l_air",
+        "fetard"
+      ],
+      "skill": {
+        "cat": "scavenge",
+        "cooldown": 2,
+        "conditions": "Une sortie possible.",
+        "effets": "Course éclair : nourriture +16 ou eau +16 (la plus basse).",
+        "risque": "4 fois sur 10 : oublie la moitié de la liste (+8 seulement) et rapporte un objet absurde.",
+        "recharge": "2 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "porter",
+          "urgence"
+        ],
+        "priorite": 2
+      },
+      "intrigue": {
+        "arc": "fauteuil",
+        "conditions": "Eau < 60",
+        "branches": [
+          "Il ramène un fauteuil",
+          "Il ramène un trophée",
+          "Il ramène de l'eau (miracle)"
+        ]
+      },
+      "objet": "Baskets fluo",
+      "peur": "Attendre",
+      "manie": "« Deux minutes, je reviens ! »",
+      "allie": "salome",
+      "rival": "sacha",
+      "genre": "m",
+      "genre_source": "V3 diapo 11 : « il court »"
+    },
+    "sacha": {
+      "tags": [
+        "vendeur",
+        "creatif",
+        "style",
+        "confort",
+        "critique_tenues"
+      ],
+      "skill": {
+        "cat": "trade",
+        "cooldown": 2,
+        "conditions": "Un objet inutile dans l'inventaire (sinon il vend ses propres affaires : humeur −2).",
+        "effets": "Échange : +12 sur la ressource vitale la plus basse.",
+        "risque": "Le client est parfois de la famille : petit froid (−1).",
+        "recharge": "2 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "objet_inutile",
+          "ennui"
+        ],
+        "priorite": 1
+      },
+      "intrigue": {
+        "arc": "marche_noir",
+        "conditions": "Jour ≥ 3",
+        "branches": [
+          "Boutique autorisée : marché noir",
+          "Taxée : Sacha ruiné",
+          "Interdite : contrebande"
+        ]
+      },
+      "objet": "Ciseaux de couture",
+      "peur": "Une tenue beige",
+      "manie": "Critiquer les tenues",
+      "allie": "salome",
+      "rival": "louis",
+      "genre": "m",
+      "genre_source": "V3 diapo 12 : « mal habillé »"
+    },
+    "salome": {
+      "tags": [
+        "gentille",
+        "ecoute",
+        "caractere",
+        "dit_oui",
+        "tetue",
+        "justice"
+      ],
+      "skill": {
+        "cat": "protect",
+        "cooldown": 2,
+        "conditions": "Une dispute ou un proche accusé.",
+        "effets": "Protège : la pire relation du bunker remonte de +3 dans les deux sens, l'accusé est disculpé.",
+        "risque": "Si on insiste (utilisée deux jours de suite) : elle se fâche, −2 avec tout le monde.",
+        "recharge": "2 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "injustice",
+          "isole"
+        ],
+        "priorite": 3
+      },
+      "intrigue": {
+        "arc": "corvees",
+        "conditions": "Louis présent",
+        "branches": [
+          "Plan démasqué : coupable puni",
+          "Elle se tait : rancune",
+          "Elle remet tout le bunker à sa place"
+        ]
+      },
+      "objet": "Tisane réconfortante",
+      "peur": "L'injustice",
+      "manie": "Sourire… avant de trancher",
+      "allie": "louis",
+      "rival": "maelle",
+      "genre": "f",
+      "genre_source": "V3 diapo 13 : « souriante »"
+    },
+    "didier": {
+      "tags": [
+        "bricoleur",
+        "debrouillard",
+        "costaud",
+        "blagues_tonton",
+        "tetu"
+      ],
+      "skill": {
+        "cat": "repair_big",
+        "cooldown": 3,
+        "conditions": "Une fuite ou une grosse panne.",
+        "effets": "Réparation majeure : énergie +18 et eau +12, annule une panne active.",
+        "risque": "Il raconte sa blague : une personne perd 1 d'humeur.",
+        "recharge": "3 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "panne",
+          "fuite"
+        ],
+        "priorite": 3
+      },
+      "intrigue": {
+        "arc": "tuyau",
+        "conditions": "Eau < 70",
+        "branches": [
+          "Scotch + clé de 13 : ça tient",
+          "Ça ne tient pas : inondation",
+          "Éric s'en mêle : duel de bricoleurs"
+        ]
+      },
+      "objet": "Clé de 13",
+      "peur": "Un public qui ne rit pas",
+      "manie": "Démonter sans prévenir",
+      "allie": "pierre",
+      "rival": "eric",
+      "genre": "m",
+      "genre_source": "V3 diapo 16 : « Didier : père »"
+    },
+    "nathalie": {
+      "tags": [
+        "jardiniere",
+        "bonne_humeur",
+        "motivee",
+        "rire_fort",
+        "dispersee"
+      ],
+      "skill": {
+        "cat": "morale_laugh",
+        "cooldown": 3,
+        "conditions": "Toujours possible.",
+        "effets": "Fou rire général : moral +14, humeur +1 pour tous.",
+        "risque": "Mauvais plan pour rester caché : sécurité −10.",
+        "recharge": "3 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "pot",
+          "terre"
+        ],
+        "priorite": 1
+      },
+      "intrigue": {
+        "arc": "potager",
+        "conditions": "Jour ≥ 3",
+        "branches": [
+          "Potager : nourriture future, eau dépensée",
+          "Pas d'eau pour ça",
+          "Champignons inattendus"
+        ]
+      },
+      "objet": "Sachet de graines",
+      "peur": "Une plante qui fane",
+      "manie": "Planter dans tout ce qui a un fond",
+      "allie": "didier",
+      "rival": "martine",
+      "genre": "f",
+      "genre_source": "V3 diapo 15 : « Elle veut »"
+    },
+    "antonin": {
+      "tags": [
+        "metal",
+        "serviable",
+        "energique",
+        "influencable",
+        "estomac_fragile",
+        "fetard"
+      ],
+      "skill": {
+        "cat": "fortify",
+        "cooldown": 2,
+        "conditions": "Une porte ou une paroi à renforcer.",
+        "effets": "Soudure express : sécurité +18.",
+        "risque": "3 fois sur 10 (plus si l'air est mauvais) : l'odeur le rend malade (santé −2).",
+        "recharge": "2 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "mission_drole"
+        ],
+        "priorite": 1
+      },
+      "intrigue": {
+        "arc": "odeur",
+        "conditions": "Énergie < 50 (ventilation)",
+        "branches": [
+          "Il répare et vomit",
+          "Il fuit : fuite pas réparée",
+          "Masque improvisé de Sacha"
+        ]
+      },
+      "objet": "Masque de soudure",
+      "peur": "Une odeur de chou",
+      "manie": "Suivre la mission la plus drôle",
+      "allie": "lise",
+      "rival": "pierre",
+      "genre": "m",
+      "genre_source": "V3 diapo 16 : « prêt à souder »"
+    },
+    "lise": {
+      "tags": [
+        "energique",
+        "independante",
+        "debrouille",
+        "insolente",
+        "impatiente",
+        "ado"
+      ],
+      "skill": {
+        "cat": "defy",
+        "cooldown": 2,
+        "conditions": "Un ordre ou une règle imposée.",
+        "effets": "Refuse l'ordre idiot et trouve plus simple : +10 sur la ressource la plus basse.",
+        "risque": "Le chef apprécie peu : −2 de confiance du chef.",
+        "recharge": "2 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "ordre",
+          "couvre_feu"
+        ],
+        "priorite": 2
+      },
+      "intrigue": {
+        "arc": "resistance",
+        "conditions": "Un chef désigné",
+        "branches": [
+          "Résistance des couvertures",
+          "Négociation avec le chef",
+          "Couvre-feu levé"
+        ]
+      },
+      "objet": "Sweat à capuche",
+      "peur": "« Parce que c'est comme ça »",
+      "manie": "Faire à sa tête",
+      "allie": "antonin",
+      "rival": "clement",
+      "genre": "f",
+      "genre_source": "V3 diapo 16 : « Lise : sœur »"
+    },
+    "jean_pierre": {
+      "tags": [
+        "sociable",
+        "artiste",
+        "rassembleur",
+        "malentendant",
+        "bavard",
+        "apero"
+      ],
+      "skill": {
+        "cat": "reconcile",
+        "cooldown": 3,
+        "conditions": "Deux proches en froid.",
+        "effets": "On trinque : la pire relation du bunker +4 dans les deux sens, moral +5.",
+        "risque": "La petite fête coûte nourriture −5.",
+        "recharge": "3 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "inconnu",
+          "radio"
+        ],
+        "priorite": 2
+      },
+      "intrigue": {
+        "arc": "radio",
+        "conditions": "Radio réparée",
+        "branches": [
+          "Il croit à un apéritif général",
+          "Il note le vrai message",
+          "Il répond à la radio"
+        ]
+      },
+      "objet": "Pinceau et petit rouge",
+      "peur": "Boire seul",
+      "manie": "« HEIN ? »",
+      "allie": "martine",
+      "rival": "hatim",
+      "genre": "m",
+      "genre_source": "V3 diapo 18 : « Il adore »"
+    },
+    "martine": {
+      "tags": [
+        "cuisiniere",
+        "protectrice",
+        "econome",
+        "autoritaire",
+        "cheffe"
+      ],
+      "skill": {
+        "cat": "cook",
+        "cooldown": 2,
+        "conditions": "Au moins 5 de nourriture.",
+        "effets": "Soupe miracle : nourriture −5 → moral +14 et humeur +1 pour tous.",
+        "risque": "Personne ne critique la soupe : celui qui ose perd 2 de confiance.",
+        "recharge": "2 jours"
+      },
+      "auto": {
+        "declencheurs": [
+          "faim",
+          "critique"
+        ],
+        "priorite": 3
+      },
+      "intrigue": {
+        "arc": "voleur",
+        "conditions": "Jour ≥ 2",
+        "branches": [
+          "Raviolis confisqués : vengeance",
+          "Négociés : alliance",
+          "Ignorés : disparition"
+        ]
+      },
+      "objet": "La casserole ancestrale",
+      "peur": "Le gaspillage",
+      "manie": "« Mange d'abord, discute après ! »",
+      "allie": "jean_pierre",
+      "rival": "lise",
+      "genre": "f",
+      "genre_source": "V3 diapo 19 : « Elle pourrait »"
+    }
+  }
+}

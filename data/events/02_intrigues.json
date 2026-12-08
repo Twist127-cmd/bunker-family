@@ -1,0 +1,1680 @@
+{
+ "_doc": "Intrigues secondaires (sélection aléatoire par partie). Le cas des raviolis (cahier des charges §14) est implémenté ici avec effets différés réactivés.",
+ "events": [
+  {
+   "id": "ravi_cache",
+   "title": "Douze boîtes de raviolis",
+   "cat": "main",
+   "arc": "voleur",
+   "prio": 1,
+   "once": true,
+   "dayMin": 2,
+   "bg": "dortoir",
+   "roles": {
+    "cacheur": {
+     "any": [
+      "martine",
+      "jean_pierre",
+      "valerie",
+      "didier"
+     ],
+     "pick": "random"
+    },
+    "temoin": {
+     "cond": "tag(x,'curieuse') || tag(x,'ado') || tag(x,'memoire')",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "cacheur",
+   "expr": "mefiant",
+   "tags": [
+    "nourriture",
+    "secret"
+   ],
+   "text": [
+    "Sous le matelas de {cacheur} : douze boîtes de raviolis. Bien alignées. Étiquetées « au cas où ».",
+    "{cacheur} te fixe : « C'est pour les enfants. Et pour moi. Surtout pour moi. »"
+   ],
+   "choices": [
+    {
+     "label": "Confisquer les réserves",
+     "effects": "food += 15; morale -= 2; rel(cacheur, hero) -= 4; memory(cacheur, hero, \"confiscation\"); arc(\"voleur\") = 1; schedule(\"ravi_vengeance\", 4)",
+     "text": "Les boîtes rejoignent la réserve commune. {cacheur} te regarde comme on regarde un pickpocket.",
+     "expr": "furieux",
+     "tags": [
+      "autoritaire",
+      "confiscation",
+      "nourriture"
+     ]
+    },
+    {
+     "label": "Négocier un partage",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 5
+     },
+     "effects": "arc(\"voleur\") = 1",
+     "success": {
+      "text": "Six boîtes pour tous, six pour « les urgences ». {cacheur} apprécie ta délicatesse.",
+      "effects": "food += 6; morale += 2; rel(cacheur, hero) += 2; set(\"ravi_deuxieme_cache\"); schedule(\"ravi_cache_revelee\", 7)",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "La négociation tourne au marchandage de tapis. Trois boîtes, et un froid.",
+      "effects": "food += 3; rel(cacheur, hero) -= 1",
+      "expr": "mefiant"
+     },
+     "tags": [
+      "diplomatie",
+      "nourriture"
+     ]
+    },
+    {
+     "label": "Ne rien dire",
+     "effects": "set(\"raviolis_secret\"); arc(\"voleur\") = 1; rel(cacheur, hero) += 1; schedule(\"stocks_disparus\", 3)",
+     "text": "Tu n'as rien vu. Ce secret pèse lourd. Douze boîtes, exactement.",
+     "expr": "neutre",
+     "tags": [
+      "secret"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ravi_vengeance",
+   "title": "On ne touche pas aux casseroles",
+   "cat": "main",
+   "arc": "voleur",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "cuisine",
+   "roles": {
+    "cacheur": {
+     "any": [
+      "martine",
+      "jean_pierre",
+      "valerie",
+      "didier"
+     ],
+     "pick": "random"
+    },
+    "allie": {
+     "cond": "rel(x, cacheur) >= 4",
+     "pick": "maxrel:cacheur",
+     "optional": true
+    }
+   },
+   "speaker": "cacheur",
+   "expr": "furieux",
+   "tags": [
+    "conflit",
+    "nourriture"
+   ],
+   "text": [
+    "{cacheur} n'a pas oublié les raviolis. Grève de la cuisine décrétée.",
+    "{allie?Quelqu'un} a rejoint le piquet de grève, avec une louche en guise de pancarte."
+   ],
+   "choices": [
+    {
+     "label": "Présenter des excuses publiques",
+     "effects": "rel(cacheur, hero) += 4; forget(cacheur, hero, \"confiscation\"); morale += 3; counter(\"autorite\") -= 1",
+     "text": "Tu t'excuses devant tout le monde. {cacheur} accepte… et ressert la soupe.",
+     "expr": "heureux",
+     "tags": [
+      "honnete"
+     ]
+    },
+    {
+     "label": "Tenir bon",
+     "effects": "morale -= 6; rel(allie, hero) -= 3; memory(allie, hero, \"rancune\"); counter(\"opposition\") += 1; schedule(\"ravi_coalition\", 3)",
+     "text": "Trois jours de sandwichs à la conserve froide. La rancune mijote.",
+     "expr": "furieux",
+     "tags": [
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Cuisiner toi-même",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 6
+     },
+     "success": {
+      "text": "Ta soupe est mangeable. Presque bonne. {cacheur} est {cacheur|vexé, mais impressionné|vexée, mais impressionnée}.",
+      "effects": "morale += 2; rel(cacheur, hero) += 1",
+      "expr": "surpris"
+     },
+     "fail": {
+      "text": "Ta soupe a brûlé. La casserole aussi. La grève continue.",
+      "effects": "food -= 4; morale -= 4",
+      "expr": "panique"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ravi_coalition",
+   "title": "La coalition des rancuniers",
+   "cat": "main",
+   "arc": "voleur",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "commune",
+   "roles": {
+    "cacheur": {
+     "any": [
+      "martine",
+      "jean_pierre",
+      "valerie",
+      "didier"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "cacheur",
+   "expr": "mefiant",
+   "tags": [
+    "pouvoir",
+    "conflit"
+   ],
+   "text": [
+    "Un groupe chuchote dans un coin. {cacheur} en tête.",
+    "Ils veulent des élections. Tout de suite. Et ils savent pour qui ils ne voteront pas."
+   ],
+   "choices": [
+    {
+     "label": "Accepter des élections",
+     "effects": "arc(\"pouvoir\") = max(arc(\"pouvoir\"), 2); schedule(\"pouvoir_elections\", 1)",
+     "text": "Démocratie ! Ça risque de piquer.",
+     "expr": "panique",
+     "tags": [
+      "vote"
+     ]
+    },
+    {
+     "label": "Offrir un festin de réconciliation",
+     "req": "food >= 15",
+     "reqText": "Pas assez de nourriture (15)",
+     "effects": "food -= 12; morale += 8; rel(cacheur, hero) += 3; counter(\"opposition\") -= 2",
+     "text": "On mange, on rit, on oublie. Les raviolis étaient délicieux.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "partage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ravi_cache_revelee",
+   "title": "La seconde cache",
+   "cat": "main",
+   "arc": "voleur",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "reserve",
+   "roles": {
+    "cacheur": {
+     "any": [
+      "martine",
+      "jean_pierre",
+      "valerie",
+      "didier"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "cacheur",
+   "expr": "heureux",
+   "tags": [
+    "nourriture",
+    "partage"
+   ],
+   "text": [
+    "{cacheur} débarque avec un sac : « Les urgences, c'est maintenant. »",
+    "Les six boîtes de raviolis réapparaissent. Avec, en bonus, un pot de confiture."
+   ],
+   "choices": [
+    {
+     "label": "Merci !",
+     "effects": "food += 14; morale += 5; relm(cacheur, hero) += 2",
+     "text": "Ta délicatesse de l'autre jour a payé.",
+     "expr": "hilare",
+     "tags": [
+      "partage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stocks_disparus",
+   "title": "Il manque trois boîtes",
+   "cat": "main",
+   "arc": "voleur",
+   "prio": 2,
+   "once": true,
+   "dayMin": 5,
+   "bg": "reserve",
+   "cond": "pending(\"stocks_disparus\") == 0 && food < 45",
+   "roles": {
+    "enqueteur": {
+     "any": [
+      "caroline",
+      "martine",
+      "clement",
+      "marie"
+     ],
+     "pick": "random"
+    },
+    "suspect": {
+     "cond": "tag(x,'fetard') || tag(x,'rapide') || tag(x,'vendeur')",
+     "pick": "minrel",
+     "optional": true
+    }
+   },
+   "speaker": "enqueteur",
+   "expr": "mefiant",
+   "tags": [
+    "vol",
+    "enquete",
+    "accusation"
+   ],
+   "text": [
+    "{enqueteur} sort de la réserve, livide : « Il manque exactement trois boîtes. »",
+    "Tous les regards se tournent vers {suspect?quelqu'un}, qui a une miette au coin de la bouche."
+   ],
+   "choices": [
+    {
+     "label": "Accuser {suspect}",
+     "cond": "bound(suspect)",
+     "effects": "rel(suspect, hero) -= 5; memory(suspect, hero, \"accusation\"); arc(\"voleur\") = 2",
+     "text": "« C'était une miette de biscuit ! DE MON biscuit ! » {suspect} est {suspect|mis|mise} au ban.",
+     "speaker": "suspect",
+     "expr": "furieux",
+     "tags": [
+      "accusation",
+      "injustice"
+     ]
+    },
+    {
+     "label": "Laisser {enqueteur} enquêter",
+     "check": {
+      "who": "enqueteur",
+      "stat": "intelligence",
+      "dc": 6
+     },
+     "effects": "arc(\"voleur\") = 2",
+     "success": {
+      "text": "{enqueteur} recompte, compare, déduit. Coupable démasqué !",
+      "effects": "set(\"voleur_identifie\"); schedule(\"voleur_verite\", 1); rel(enqueteur, hero) += 2",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "{enqueteur} accuse le mulot du générateur. Affaire classée.",
+      "effects": "food -= 4; schedule(\"voleur_recidive\", 4)",
+      "expr": "triste"
+     },
+     "tags": [
+      "enquete"
+     ]
+    },
+    {
+     "label": "Faire les comptes",
+     "skill": "audit",
+     "effects": "arc(\"voleur\") = 2; set(\"voleur_identifie\"); schedule(\"voleur_verite\", 1)",
+     "text": "Tes comptes sont formels. Tu sais qui. Et pourquoi.",
+     "expr": "mefiant",
+     "tags": [
+      "enquete"
+     ]
+    },
+    {
+     "label": "Protéger {suspect}",
+     "cond": "bound(suspect)",
+     "skill": "protect",
+     "effects": "rel(suspect, hero) += 4; arc(\"voleur\") = 2; schedule(\"voleur_verite\", 2)",
+     "text": "« On n'accuse personne sans preuve. » Le ton est doux, le regard est d'acier. Tout le monde recule.",
+     "expr": "furieux",
+     "tags": [
+      "justice",
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Fermer la réserve à clé",
+     "effects": "security += 4; morale -= 3; arc(\"voleur\") = 2; schedule(\"voleur_recidive\", 5)",
+     "text": "Un cadenas sur la réserve. L'ambiance devient légèrement carcérale.",
+     "expr": "neutre",
+     "tags": [
+      "autoritaire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voleur_verite",
+   "title": "La vérité sur le voleur",
+   "cat": "main",
+   "arc": "voleur",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "reserve",
+   "roles": {
+    "cacheur": {
+     "any": [
+      "martine",
+      "jean_pierre",
+      "valerie",
+      "didier"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "fetard": {
+     "any": [
+      "pierre",
+      "louis",
+      "antonin",
+      "jean_pierre"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "fetard",
+   "expr": "triste",
+   "tags": [
+    "vol",
+    "verite"
+   ],
+   "text": [
+    "La vérité éclate : {fetard} a pris les boîtes pour un « apéro de crise » nocturne.",
+    "Et les raviolis cachés ? Ils ne faisaient que dormir sous un matelas, et ils dorment encore."
+   ],
+   "choices": [
+    {
+     "label": "Corvée de vaisselle pour {fetard}",
+     "effects": "arc(\"voleur\") = 3; rel(fetard, hero) -= 1; morale += 4; food += 3",
+     "text": "{fetard} fait la vaisselle une semaine. Justice est faite, et les assiettes brillent.",
+     "expr": "triste",
+     "tags": [
+      "justice"
+     ]
+    },
+    {
+     "label": "Pardonner, et organiser l'apéro officiellement",
+     "effects": "arc(\"voleur\") = 3; rel(fetard, hero) += 3; morale += 6; food -= 4",
+     "text": "Le crime devient une tradition. Le bunker vote l'apéro du jeudi.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "bienveillant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voleur_recidive",
+   "title": "Ça recommence",
+   "cat": "main",
+   "arc": "voleur",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "reserve",
+   "roles": {
+    "fetard": {
+     "any": [
+      "pierre",
+      "louis",
+      "antonin",
+      "jean_pierre"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "fetard",
+   "expr": "mefiant",
+   "tags": [
+    "vol"
+   ],
+   "text": [
+    "Encore des boîtes disparues. Et des traces de pas qui sentent l'apéritif.",
+    "{fetard} siffle, l'air innocent."
+   ],
+   "choices": [
+    {
+     "label": "Prendre {fetard} sur le fait",
+     "check": {
+      "who": "hero",
+      "stat": "sang_froid",
+      "dc": 5
+     },
+     "success": {
+      "text": "Caché derrière un sac de patates, tu le coinces. Il rend tout.",
+      "effects": "food += 6; arc(\"voleur\") = 3",
+      "expr": "mefiant"
+     },
+     "fail": {
+      "text": "Tu t'endors derrière le sac de patates. Il manque deux boîtes de plus.",
+      "effects": "food -= 6",
+      "expr": "triste"
+     }
+    },
+    {
+     "label": "Laisser couler",
+     "effects": "food -= 8; morale -= 2",
+     "text": "Les stocks fondent. Comme ta crédibilité.",
+     "expr": "triste"
+    }
+   ]
+  },
+  {
+   "id": "mn_boutique",
+   "title": "La boutique de luxe",
+   "cat": "main",
+   "arc": "marche_noir",
+   "prio": 1,
+   "once": true,
+   "dayMin": 3,
+   "bg": "dortoir",
+   "roles": {
+    "vendeur": {
+     "any": [
+      "sacha",
+      "maelle",
+      "pierre"
+     ],
+     "pick": "random"
+    },
+    "comptable": {
+     "any": [
+      "caroline",
+      "martine"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "vendeur",
+   "expr": "heureux",
+   "tags": [
+    "commerce",
+    "marche_noir"
+   ],
+   "text": [
+    "{vendeur} a ouvert une « boutique de luxe » derrière un rideau de douche. Prix : scandaleux.",
+    "Un pull troué : 2 conserves. Une chaussette dépareillée « vintage » : 1 café. {comptable?Quelqu'un} s'étouffe."
+   ],
+   "choices": [
+    {
+     "label": "Autoriser la boutique",
+     "effects": "arc(\"marche_noir\") = 1; set(\"marche_noir\"); counter(\"influence_mn\") += 2; rel(vendeur, hero) += 3; morale += 3; rel(comptable, hero) -= 2",
+     "text": "Le commerce reprend. Le capitalisme survit à l'apocalypse. Évidemment.",
+     "expr": "hilare",
+     "tags": [
+      "liberte",
+      "commerce"
+     ]
+    },
+    {
+     "label": "La taxer pour la communauté",
+     "effects": "arc(\"marche_noir\") = 1; set(\"marche_noir\"); food += 6; rel(vendeur, hero) -= 3; counter(\"influence_mn\") += 1",
+     "text": "10 % de taxe, versés à la réserve. {vendeur} crie au scandale fiscal.",
+     "expr": "furieux",
+     "tags": [
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Interdire le commerce",
+     "effects": "arc(\"marche_noir\") = 1; rel(vendeur, hero) -= 2; schedule(\"mn_contrebande\", 4)",
+     "text": "La boutique ferme. Officiellement.",
+     "expr": "triste",
+     "tags": [
+      "autoritaire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mn_cafe_otage",
+   "title": "Le café pris en otage",
+   "cat": "main",
+   "arc": "marche_noir",
+   "once": true,
+   "dayMin": 7,
+   "bg": "commune",
+   "cond": "flag(\"marche_noir\")",
+   "roles": {
+    "vendeur": {
+     "any": [
+      "sacha",
+      "maelle",
+      "pierre"
+     ],
+     "pick": "random"
+    },
+    "accro": {
+     "cond": "!is(x,'sacha') && (tag(x,'impatient') || tag(x,'techno') || tag(x,'cheffe') || tag(x,'comptable'))",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "vendeur",
+   "expr": "mefiant",
+   "tags": [
+    "commerce",
+    "marche_noir"
+   ],
+   "text": [
+    "{vendeur} a mis la main sur le stock de café. Prix d'une tasse : une ration de nourriture.",
+    "{accro?Quelqu'un} tremble légèrement et propose d'échanger sa montre."
+   ],
+   "choices": [
+    {
+     "label": "Payer pour tout le monde",
+     "req": "food >= 10",
+     "reqText": "Pas assez de nourriture",
+     "effects": "food -= 10; morale += 6; counter(\"influence_mn\") += 2; set(\"cafe_retrouve\")",
+     "text": "Café pour tous ! Le bunker revit. {vendeur} s'enrichit.",
+     "expr": "hilare",
+     "tags": [
+      "partage",
+      "commerce"
+     ]
+    },
+    {
+     "label": "Réquisitionner le café",
+     "effects": "set(\"cafe_retrouve\"); rel(vendeur, hero) -= 4; memory(vendeur, hero, \"confiscation\"); morale += 3; counter(\"influence_mn\") -= 1",
+     "text": "Le café est nationalisé. {vendeur} parle de « spoliation ».",
+     "expr": "furieux",
+     "tags": [
+      "autoritaire",
+      "confiscation"
+     ]
+    },
+    {
+     "label": "Négocier un prix juste",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 6
+     },
+     "success": {
+      "text": "Une tasse pour deux biscuits. Marché équitable. Tout le monde y gagne.",
+      "effects": "set(\"cafe_retrouve\"); morale += 4; rel(vendeur, hero) += 1",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "{vendeur} augmente les prix. Tu viens de créer l'inflation.",
+      "effects": "counter(\"influence_mn\") += 1; morale -= 2",
+      "expr": "triste"
+     },
+     "tags": [
+      "diplomatie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mn_gouvernement",
+   "title": "Le gouvernement du marché noir",
+   "cat": "main",
+   "arc": "marche_noir",
+   "prio": 2,
+   "once": true,
+   "dayMin": 14,
+   "bg": "commune",
+   "cond": "counter(\"influence_mn\") >= 3",
+   "roles": {
+    "vendeur": {
+     "any": [
+      "sacha",
+      "maelle",
+      "pierre"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "vendeur",
+   "expr": "heureux",
+   "tags": [
+    "pouvoir",
+    "marche_noir"
+   ],
+   "text": [
+    "{vendeur} possède désormais la moitié des stocks, trois matelas et une couronne en papier alu.",
+    "« Je propose d'acheter… la présidence du bunker. Je paie en conserves. »"
+   ],
+   "choices": [
+    {
+     "label": "Vendre le pouvoir",
+     "effects": "leader = vendeur; set(\"marche_noir_pouvoir\"); food += 20; morale -= 4",
+     "text": "{vendeur} est {vendeur|couronné|couronnée}. Premier décret : les soldes, tous les jours.",
+     "expr": "hilare",
+     "tags": [
+      "pouvoir",
+      "commerce"
+     ]
+    },
+    {
+     "label": "Refuser et redistribuer",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 7
+     },
+     "success": {
+      "text": "Discours enflammé. La boutique devient une coopérative.",
+      "effects": "food += 10; morale += 6; counter(\"influence_mn\") = 0; rel(vendeur, hero) -= 2",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Personne ne veut rendre ses achats. {vendeur} garde tout.",
+      "effects": "morale -= 4; counter(\"influence_mn\") += 1",
+      "expr": "triste"
+     },
+     "tags": [
+      "justice"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mn_contrebande",
+   "title": "Contrebande sous les lits",
+   "cat": "main",
+   "arc": "marche_noir",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "dortoir",
+   "roles": {
+    "vendeur": {
+     "any": [
+      "sacha",
+      "maelle",
+      "pierre"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "vendeur",
+   "expr": "mefiant",
+   "tags": [
+    "commerce",
+    "marche_noir"
+   ],
+   "text": [
+    "Sous les lits, un véritable entrepôt : piles, chaussettes, papier toilette. Le marché noir était juste… plus noir.",
+    "{vendeur} : « C'est pas ce que tu crois. C'est pire. »"
+   ],
+   "choices": [
+    {
+     "label": "Saisir la contrebande",
+     "effects": "item(\"piles\") += 2; water += 6; rel(vendeur, hero) -= 3",
+     "text": "Saisie record. Le papier toilette est déclaré bien commun.",
+     "expr": "furieux",
+     "tags": [
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Légaliser, finalement",
+     "effects": "set(\"marche_noir\"); counter(\"influence_mn\") += 2; rel(vendeur, hero) += 3; morale += 3",
+     "text": "Tu as eu tort. {vendeur} a eu raison. Ça fait mal.",
+     "expr": "heureux",
+     "tags": [
+      "liberte"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rev_noel",
+   "title": "Noël au bunker",
+   "cat": "main",
+   "prio": 2,
+   "once": true,
+   "dayMin": 2,
+   "dayMax": 3,
+   "bg": "commune",
+   "sfx": "fanfare",
+   "roles": {
+    "styliste": {
+     "any": [
+      "sacha",
+      "nathalie",
+      "valerie"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "papi": {
+     "any": [
+      "jean_pierre",
+      "martine"
+     ],
+     "optional": true
+    }
+   },
+   "speaker": "papi",
+   "expr": "heureux",
+   "tags": [
+    "fete",
+    "noel"
+   ],
+   "text": [
+    [
+     "25 décembre. Pas de sapin, mais une lampe torche décorée de papier alu.",
+     "Matin de Noël. Quelqu'un a dessiné un sapin au charbon sur le mur, avec des boules en capsules de bouteille.",
+     "25 décembre. Sous le lit de camp le plus proche du générateur, quelqu'un a déposé des paquets emballés dans du papier journal."
+    ],
+    "{styliste?Quelqu'un} a emballé des cadeaux dans des sacs poubelle « coupe ajustée »."
+   ],
+   "choices": [
+    {
+     "label": "Chanter tous ensemble",
+     "effects": "morale += 8; allMood(1)",
+     "text": "Faux, fort et ensemble. Le meilleur Noël du monde d'après.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "bruit"
+     ]
+    },
+    {
+     "label": "Partager le chocolat",
+     "cond": "item(\"chocolat\") > 0",
+     "effects": "item(\"chocolat\") -= 1; morale += 12; relAll(hero, 2)",
+     "text": "La dernière tablette, coupée en carrés minuscules. Des larmes coulent.",
+     "expr": "hilare",
+     "tags": [
+      "partage",
+      "fete"
+     ]
+    },
+    {
+     "label": "Ouvrir les cadeaux",
+     "effects": "morale += 5; item(\"bibelot\") += 1",
+     "text": "Tu reçois un bibelot en forme de chat qui salue. Merveilleux. Inutile. Parfait.",
+     "expr": "surpris",
+     "tags": [
+      "fete"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rev_prepa",
+   "title": "Préparer le dernier réveillon",
+   "cat": "main",
+   "arc": "reveillon",
+   "prio": 2,
+   "once": true,
+   "dayMin": 5,
+   "dayMax": 7,
+   "bg": "cuisine",
+   "roles": {
+    "cheffe": {
+     "any": [
+      "martine",
+      "nathalie",
+      "valerie",
+      "didier"
+     ],
+     "pick": "random"
+    },
+    "fetard": {
+     "any": [
+      "pierre",
+      "louis",
+      "antonin",
+      "jean_pierre"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "cheffe",
+   "expr": "heureux",
+   "tags": [
+    "fete",
+    "reveillon"
+   ],
+   "text": [
+    "Le 31 approche. {cheffe} veut un vrai réveillon : « Même à la fin du monde, on fait les choses bien. »",
+    "{fetard?Quelqu'un} propose déjà un concours de danse. Il faut des sacrifices."
+   ],
+   "choices": [
+    {
+     "label": "Sacrifier des provisions (−12)",
+     "effects": "food -= 12; counter(\"fete\") += 3; arc(\"reveillon\") = 1; rel(cheffe, hero) += 2",
+     "text": "La réserve maigrit, l'excitation grossit.",
+     "expr": "heureux",
+     "tags": [
+      "fete",
+      "sacrifice"
+     ]
+    },
+    {
+     "label": "Sacrifier de l'énergie pour les guirlandes",
+     "effects": "energy -= 10; counter(\"fete\") += 2; arc(\"reveillon\") = 1",
+     "text": "Des guirlandes de lampes ! Le générateur grommelle.",
+     "expr": "heureux",
+     "tags": [
+      "fete",
+      "sacrifice"
+     ]
+    },
+    {
+     "label": "Tout donner (−10 nourriture, −8 énergie)",
+     "effects": "food -= 10; energy -= 8; counter(\"fete\") += 5; arc(\"reveillon\") = 1; rel(cheffe, hero) += 3",
+     "text": "Ce réveillon sera légendaire. Ou ruineux. Probablement les deux.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "sacrifice"
+     ]
+    },
+    {
+     "label": "Un réveillon simple, c'est bien",
+     "effects": "arc(\"reveillon\") = 1; counter(\"fete\") += 1",
+     "text": "{cheffe} soupire : « Simple. D'accord. Simple comme… triste. »",
+     "expr": "triste"
+    }
+   ]
+  },
+  {
+   "id": "rev_fete",
+   "title": "Le réveillon du 31",
+   "cat": "main",
+   "arc": "reveillon",
+   "prio": 3,
+   "once": true,
+   "dayMin": 8,
+   "dayMax": 9,
+   "bg": "commune",
+   "sfx": "fanfare",
+   "cond": "arc(\"reveillon\") >= 1",
+   "roles": {
+    "cheffe": {
+     "any": [
+      "martine",
+      "nathalie",
+      "valerie",
+      "didier"
+     ],
+     "pick": "random"
+    },
+    "fetard": {
+     "any": [
+      "pierre",
+      "louis",
+      "antonin",
+      "jean_pierre"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "cheffe",
+   "expr": "heureux",
+   "tags": [
+    "fete",
+    "reveillon"
+   ],
+   "text": [
+    "Minuit approche. Le bunker est décoré comme jamais.",
+    "{fetard?Quelqu'un} monte le son de la radio. {cheffe} sort le plat mystère."
+   ],
+   "choices": [
+    {
+     "label": "Que la fête commence !",
+     "check": {
+      "who": "hero",
+      "stat": "chance",
+      "dc": 9,
+      "bonus": 0
+     },
+     "effects": "morale += 4 * counter(\"fete\"); arc(\"reveillon\") = 2; schedule(\"rev_lendemain\", 1)",
+     "success": {
+      "text": "Tout est parfait. Les ennemis trinquent. Même le générateur semble danser.",
+      "effects": "set(\"reveillon_reussi\"); secret(\"noel_parfait\"); allMood(3); morale += 10",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "C'est le chaos, mais un beau chaos. On s'en souviendra.",
+      "effects": "set(\"reveillon_reussi\"); allMood(1)",
+      "expr": "hilare"
+     },
+     "tags": [
+      "fete"
+     ]
+    },
+    {
+     "label": "Discours solennel",
+     "effects": "arc(\"reveillon\") = 2; schedule(\"rev_lendemain\", 1)",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 6
+     },
+     "success": {
+      "text": "Ton discours fait pleurer jusqu'à Caroline. Réveillon inoubliable.",
+      "effects": "set(\"reveillon_reussi\"); morale += 12 + 2 * counter(\"fete\"); relAll(hero, 2)",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Tu parles quarante minutes. Le plat refroidit. Ambiance mitigée.",
+      "effects": "morale += counter(\"fete\")",
+      "expr": "triste"
+     },
+     "tags": [
+      "discours"
+     ]
+    },
+    {
+     "label": "Le fou rire du réveillon",
+     "skill": [
+      "morale_laugh",
+      "morale_loud"
+     ],
+     "effects": "set(\"reveillon_reussi\"); morale += 15 + 2 * counter(\"fete\"); allMood(2); arc(\"reveillon\") = 2; schedule(\"rev_lendemain\", 1)",
+     "text": "Ton rire déclenche celui de tout le bunker. On parlera de ce réveillon pendant cent ans.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "bruit"
+     ]
+    },
+    {
+     "label": "Sortir la bûche du frigo interdit",
+     "cond": "item(\"buche\") > 0",
+     "effects": "item(\"buche\") -= 1; set(\"reveillon_reussi\"); morale += 14 + 2 * counter(\"fete\"); allMood(2); secret(\"noel_parfait\"); arc(\"reveillon\") = 2; schedule(\"rev_lendemain\", 1)",
+     "text": "Minuit. La bûche de Noël sauvée du monde d'avant fait son entrée. Silence, puis ovation. Le meilleur réveillon de l'histoire.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "partage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "porte_toc",
+   "title": "Quelqu'un frappe",
+   "cat": "main",
+   "arc": "porte",
+   "prio": 1,
+   "once": true,
+   "dayMin": 6,
+   "bg": "sas",
+   "sfx": "knock",
+   "roles": {
+    "gentil": {
+     "any": [
+      "jean_pierre",
+      "valerie",
+      "salome"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "mefiant": {
+     "any": [
+      "caroline",
+      "xavier",
+      "martine"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "gentil",
+   "expr": "heureux",
+   "tags": [
+    "inconnu",
+    "danger"
+   ],
+   "text": [
+    "TOC. TOC. TOC. Quelqu'un frappe à la porte blindée. Une voix faible : « Pitié… de l'eau… »",
+    "{gentil?Quelqu'un} a déjà la main sur la poignée. {mefiant?Quelqu'un d'autre} la retient."
+   ],
+   "choices": [
+    {
+     "label": "Ouvrir à l'inconnu",
+     "effects": "arc(\"porte\") = 1; water -= 6; security -= 8; set(\"inconnu_dedans\"); schedule(\"porte_inconnu\", 2); rel(gentil, hero) += 2; rel(mefiant, hero) -= 2",
+     "text": "Une silhouette emmitouflée entre en titubant. Elle remercie, et regarde partout.",
+     "expr": "surpris",
+     "tags": [
+      "bienveillant",
+      "risque"
+     ]
+    },
+    {
+     "label": "Parler à travers la porte",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 6
+     },
+     "effects": "arc(\"porte\") = 1",
+     "success": {
+      "text": "Ses réponses se contredisent. Tu passes un peu d'eau par la trappe, et elle repart. Elle parle d'un « tunnel ».",
+      "effects": "water -= 3; set(\"indice_tunnel\"); secret(\"inconnu_identite\")",
+      "expr": "mefiant"
+     },
+     "fail": {
+      "text": "La voix se tait. Puis des pas qui s'éloignent. Puis des pas qui reviennent ?",
+      "effects": "schedule(\"porte_retour\", 3)",
+      "expr": "panique"
+     },
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Faire comme si personne n'était là",
+     "effects": "arc(\"porte\") = 1; morale -= 4; schedule(\"porte_retour\", 3)",
+     "text": "Tout le monde retient son souffle. Même Hatim. Surtout pas Hatim.",
+     "expr": "panique",
+     "tags": [
+      "silence",
+      "egoiste"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "porte_inconnu",
+   "title": "L'inconnu ment-il ?",
+   "cat": "main",
+   "arc": "porte",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "commune",
+   "roles": {
+    "detective": {
+     "cond": "tag(x,'detecte_mensonge') || tag(x,'memoire') || tag(x,'curieuse')",
+     "pick": "max:intelligence",
+     "optional": true
+    }
+   },
+   "speaker": "detective",
+   "expr": "mefiant",
+   "tags": [
+    "inconnu",
+    "enquete"
+   ],
+   "text": [
+    "L'inconnu dit venir d'un autre refuge. Il raconte beaucoup, mange beaucoup, et compte les conserves du regard.",
+    "{detective?Quelqu'un} te glisse : « Il a dit trois prénoms différents. »"
+   ],
+   "choices": [
+    {
+     "label": "Lui faire confiance",
+     "check": {
+      "who": "hero",
+      "stat": "chance",
+      "dc": 6
+     },
+     "success": {
+      "text": "Il était sincère ! Avant de partir, il dessine le plan d'un tunnel et laisse ses piles.",
+      "effects": "item(\"piles\") += 2; set(\"indice_tunnel\"); secret(\"inconnu_identite\"); morale += 4",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Au matin, l'inconnu a disparu. Avec des conserves.",
+      "effects": "food -= 12; security -= 5; morale -= 4",
+      "expr": "furieux"
+     },
+     "tags": [
+      "confiance"
+     ]
+    },
+    {
+     "label": "Le raccompagner poliment dehors",
+     "effects": "security += 4; rel(detective, hero) += 2; secret(\"inconnu_identite\")",
+     "text": "Il part en grommelant. Dans sa poche tombée : la carte d'un pillard. Bien vu.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "porte_retour",
+   "title": "Ils sont revenus",
+   "cat": "main",
+   "arc": "porte",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "sas",
+   "sfx": "knock",
+   "roles": {
+    "costaud": {
+     "cond": "stat(x,'physique') >= 7",
+     "pick": "max:physique",
+     "optional": true
+    }
+   },
+   "speaker": "costaud",
+   "expr": "furieux",
+   "tags": [
+    "danger",
+    "intrusion"
+   ],
+   "text": [
+    "Cette fois, ils sont plusieurs. Ils essaient de forcer la porte avec un pied-de-biche.",
+    "{costaud?Quelqu'un} fait craquer ses doigts."
+   ],
+   "choices": [
+    {
+     "label": "Tenir la porte",
+     "check": {
+      "who": "costaud",
+      "stat": "physique",
+      "dc": 6
+     },
+     "success": {
+      "text": "La porte tient. Ils abandonnent, épuisés.",
+      "effects": "security += 5; morale += 4",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "La porte tient, mais {costaud?quelqu'un} se blesse à l'épaule.",
+      "effects": "injure(costaud, 3); security -= 6",
+      "expr": "panique"
+     },
+     "tags": [
+      "force"
+     ]
+    },
+    {
+     "label": "Renforcer en urgence",
+     "skill": "fortify",
+     "effects": "security += 15",
+     "text": "Soudure express sur les gonds. Le pied-de-biche glisse. Ils s'en vont.",
+     "expr": "heureux",
+     "tags": [
+      "technique"
+     ]
+    },
+    {
+     "label": "Leur jeter des vivres",
+     "effects": "food -= 8; water -= 6; security += 2",
+     "text": "Ils prennent les vivres et partent. Tranquillité achetée.",
+     "expr": "triste",
+     "tags": [
+      "partage"
+     ]
+    },
+    {
+     "label": "Soigner les blessés sans médicament",
+     "skill": "heal",
+     "effects": "security += 3; morale += 5",
+     "text": "Pendant qu'ils tiennent la porte, tu soignes les égratignures. L'équipe tient bon.",
+     "expr": "heureux",
+     "tags": [
+      "soin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pot_graines",
+   "title": "Des tomates sous terre",
+   "cat": "main",
+   "arc": "potager",
+   "prio": 1,
+   "once": true,
+   "dayMin": 3,
+   "bg": "reserve",
+   "roles": {
+    "jardinier": {
+     "any": [
+      "nathalie",
+      "martine",
+      "valerie"
+     ],
+     "pick": "random"
+    },
+    "comptable": {
+     "any": [
+      "caroline",
+      "clement"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "jardinier",
+   "expr": "heureux",
+   "tags": [
+    "jardin",
+    "nourriture"
+   ],
+   "text": [
+    "{jardinier} a trouvé un sachet de graines et trois seaux. « On va faire pousser des tomates ! Sous terre ! »",
+    "{comptable?Quelqu'un} calcule à voix haute ce que ça coûtera en eau."
+   ],
+   "choices": [
+    {
+     "label": "Lancer le potager",
+     "effects": "arc(\"potager\") = 1; set(\"potager\"); water -= 6; rel(jardinier, hero) += 3; schedule(\"pot_recolte\", 7)",
+     "text": "Trois seaux, une lampe chauffante, beaucoup d'amour. Et un peu d'eau chaque jour.",
+     "expr": "hilare",
+     "tags": [
+      "jardin",
+      "espoir"
+     ]
+    },
+    {
+     "label": "Pas d'eau pour ça",
+     "effects": "arc(\"potager\") = 1; rel(jardinier, hero) -= 3; morale -= 2",
+     "text": "{jardinier} range ses graines, le regard triste. Une graine roule sous un meuble…",
+     "expr": "triste",
+     "tags": [
+      "economie"
+     ]
+    },
+    {
+     "label": "Un petit pot, pour essayer",
+     "effects": "arc(\"potager\") = 1; water -= 2; rel(jardinier, hero) += 1; schedule(\"pot_petite_recolte\", 6)",
+     "text": "Un pot. Une graine. Un espoir minuscule.",
+     "expr": "heureux",
+     "tags": [
+      "jardin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pot_recolte",
+   "title": "La récolte",
+   "cat": "main",
+   "arc": "potager",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "reserve",
+   "roles": {
+    "jardinier": {
+     "any": [
+      "nathalie",
+      "martine",
+      "valerie"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "jardinier",
+   "expr": "hilare",
+   "tags": [
+    "jardin",
+    "nourriture"
+   ],
+   "text": [
+    "Le potager a tenu ! Des tomates. Petites, pâles, mais des tomates.",
+    "Et au fond d'un seau, une tomate énorme que {jardinier} a baptisée « Gérard »."
+   ],
+   "choices": [
+    {
+     "label": "Tout récolter",
+     "check": {
+      "who": "hero",
+      "stat": "chance",
+      "dc": 4
+     },
+     "effects": "arc(\"potager\") = 2; set(\"potager_recolte\")",
+     "success": {
+      "text": "Une récolte magnifique. Gérard est mangée en dernier, avec respect.",
+      "effects": "food += 24; morale += 6; secret(\"tomate_geante\")",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "La moitié a moisi. L'autre moitié est délicieuse.",
+      "effects": "food += 12; morale += 3",
+      "expr": "heureux"
+     }
+    },
+    {
+     "label": "Replanter les graines",
+     "effects": "arc(\"potager\") = 2; set(\"potager_recolte\"); food += 10; schedule(\"pot_recolte2\", 6)",
+     "text": "On mange peu, on replante beaucoup. L'autonomie se construit.",
+     "expr": "heureux",
+     "tags": [
+      "jardin",
+      "espoir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pot_recolte2",
+   "title": "Deuxième récolte",
+   "cat": "main",
+   "arc": "potager",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "reserve",
+   "roles": {
+    "jardinier": {
+     "any": [
+      "nathalie",
+      "martine",
+      "valerie"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "jardinier",
+   "expr": "hilare",
+   "tags": [
+    "jardin"
+   ],
+   "text": [
+    "Les seaux débordent. Le bunker a désormais un vrai potager.",
+    "{jardinier} parle aux plantes. Elles semblent répondre."
+   ],
+   "choices": [
+    {
+     "label": "Récolter",
+     "effects": "food += 22; set(\"autonomie\"); morale += 4",
+     "text": "La communauté autonome n'est plus un rêve.",
+     "expr": "hilare",
+     "tags": [
+      "jardin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pot_petite_recolte",
+   "title": "Le pot miraculeux",
+   "cat": "main",
+   "arc": "potager",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "reserve",
+   "roles": {
+    "jardinier": {
+     "any": [
+      "nathalie",
+      "martine",
+      "valerie"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "jardinier",
+   "expr": "heureux",
+   "tags": [
+    "jardin"
+   ],
+   "text": [
+    "Le petit pot a donné trois tomates cerises.",
+    "{jardinier} les présente comme des pierres précieuses."
+   ],
+   "choices": [
+    {
+     "label": "Les partager",
+     "effects": "food += 4; morale += 5",
+     "text": "Trois tomates pour dix-huit personnes. Chacun a eu une miette. Chacun a souri.",
+     "expr": "hilare",
+     "tags": [
+      "partage"
+     ]
+    },
+    {
+     "label": "Agrandir le potager",
+     "effects": "set(\"potager\"); water -= 4; schedule(\"pot_recolte\", 6)",
+     "text": "Le pot devient trois seaux. L'aventure continue.",
+     "expr": "heureux",
+     "tags": [
+      "jardin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "champi_apparition",
+   "title": "Les champignons mystérieux",
+   "cat": "main",
+   "arc": "champignons",
+   "prio": 1,
+   "once": true,
+   "dayMin": 8,
+   "bg": "couloir",
+   "roles": {
+    "peureuse": {
+     "any": [
+      "marie",
+      "valerie",
+      "lise"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "gourmand": {
+     "cond": "tag(x,'fetard') || tag(x,'impulsif')",
+     "pick": "random",
+     "optional": true
+    },
+    "savant": {
+     "cond": "stat(x,'intelligence') >= 7",
+     "pick": "max:intelligence",
+     "optional": true
+    }
+   },
+   "speaker": "peureuse",
+   "expr": "panique",
+   "tags": [
+    "mystere",
+    "champignons"
+   ],
+   "text": [
+    "Dans l'humidité du couloir, des champignons bleutés ont poussé en une nuit.",
+    "{peureuse?Quelqu'un} hurle : « C'est le début de l'invasion ! » {gourmand?Quelqu'un} demande s'ils sont comestibles. RÉPONSE : ON NE MANGE JAMAIS UN CHAMPIGNON INCONNU."
+   ],
+   "choices": [
+    {
+     "label": "Interdire formellement d'y goûter",
+     "effects": "arc(\"champignons\") = 1; rel(gourmand, hero) -= 1; schedule(\"champi_lumiere\", 3)",
+     "text": "Panneau officiel : « NE PAS MANGER. NE PAS LÉCHER. NE PAS NOMMER. » Sage décision.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Les faire étudier par {savant}",
+     "cond": "bound(savant)",
+     "effects": "arc(\"champignons\") = 1; schedule(\"champi_lumiere\", 2); rel(savant, hero) += 1",
+     "text": "{savant} les observe avec des gants, une loupe et beaucoup de distance.",
+     "expr": "mefiant",
+     "speaker": "savant",
+     "tags": [
+      "science"
+     ]
+    },
+    {
+     "label": "Tout brûler",
+     "effects": "arc(\"champignons\") = 9; energy -= 5; morale += 2",
+     "text": "Lance-flammes improvisé (un briquet et un déodorant). Problème réglé, sourcils aussi.",
+     "expr": "panique",
+     "tags": [
+      "risque"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "champi_lumiere",
+   "title": "Ça brille",
+   "cat": "main",
+   "arc": "champignons",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "couloir",
+   "roles": {
+    "savant": {
+     "cond": "stat(x,'intelligence') >= 6",
+     "pick": "max:intelligence",
+     "optional": true
+    }
+   },
+   "speaker": "savant",
+   "expr": "surpris",
+   "tags": [
+    "science",
+    "champignons"
+   ],
+   "text": [
+    "La nuit, les champignons émettent une lueur bleue. Assez pour éclairer le couloir.",
+    "{savant?Quelqu'un} propose de les « cultiver comme lampes ». Toujours sans les manger."
+   ],
+   "choices": [
+    {
+     "label": "Cultiver les champignons-lampes",
+     "effects": "arc(\"champignons\") = 2; set(\"lampes_vivantes\"); secret(\"champignon_lumineux\"); energy += 12; water -= 4",
+     "text": "Le couloir est éclairé gratuitement. Le générateur dit merci.",
+     "expr": "hilare",
+     "tags": [
+      "science"
+     ]
+    },
+    {
+     "label": "Trop bizarre, on arrache",
+     "effects": "arc(\"champignons\") = 9; morale += 1",
+     "text": "Le couloir redevient sombre et rassurant. Enfin, sombre.",
+     "expr": "neutre"
+    }
+   ]
+  },
+  {
+   "id": "btn_installe",
+   "title": "Le bouton rouge",
+   "cat": "main",
+   "arc": "bouton_rouge",
+   "prio": 1,
+   "once": true,
+   "dayMin": 3,
+   "bg": "commune",
+   "roles": {
+    "inventeur": {
+     "any": [
+      "eric",
+      "didier",
+      "pierre"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "inventeur",
+   "expr": "hilare",
+   "tags": [
+    "technique",
+    "humour"
+   ],
+   "text": [
+    "{inventeur} a installé un gros bouton rouge sur le mur. Étiquette : « NE PAS TOUCHER ».",
+    "« À quoi il sert ? » — « Attends, j'ai une idée ! Enfin, je l'avais. »"
+   ],
+   "choices": [
+    {
+     "label": "Le laisser en place",
+     "effects": "arc(\"bouton_rouge\") = 1; rel(inventeur, hero) += 2; schedule(\"btn_appui\", 3)",
+     "text": "Le bouton reste là. Il attend. Il te regarde.",
+     "expr": "heureux",
+     "tags": [
+      "curiosite"
+     ]
+    },
+    {
+     "label": "Le faire démonter",
+     "effects": "arc(\"bouton_rouge\") = 9; rel(inventeur, hero) -= 3; memory(inventeur, hero, \"vexe\")",
+     "text": "{inventeur} le démonte en marmonnant que « personne ne comprend le génie ».",
+     "expr": "triste",
+     "tags": [
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Ajouter « VRAIMENT »",
+     "effects": "arc(\"bouton_rouge\") = 1; schedule(\"btn_appui\", 2)",
+     "text": "« NE VRAIMENT PAS TOUCHER ». Évidemment, c'est pire.",
+     "expr": "hilare",
+     "tags": [
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "btn_appui",
+   "title": "Quelqu'un a appuyé",
+   "cat": "main",
+   "arc": "bouton_rouge",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "commune",
+   "sfx": "alarm",
+   "roles": {
+    "coupable": {
+     "cond": "tag(x,'curieuse') || tag(x,'impulsif') || tag(x,'ado') || tag(x,'presse') || tag(x,'insolente')",
+     "pick": "random"
+    },
+    "inventeur": {
+     "any": [
+      "eric",
+      "didier",
+      "pierre"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "coupable",
+   "expr": "panique",
+   "tags": [
+    "alarme",
+    "humour",
+    "mystere"
+   ],
+   "text": [
+    "CLIC. Une sirène hurle. Des lumières rouges tournent. {coupable} a la main sur le bouton.",
+    "« Il était marqué NE PAS TOUCHER. Il fallait bien vérifier ! » Au fond du couloir, la porte « P.I. » vient de faire clac."
+   ],
+   "choices": [
+    {
+     "label": "Aller voir la porte P.I.",
+     "effects": "arc(\"bouton_rouge\") = 2; secret(\"bouton_rouge\"); arc(\"piece\") = max(arc(\"piece\"), 2); schedule(\"piece_carnet\", 1); security -= 4",
+     "text": "Le bouton déverrouillait la pièce interdite ! {inventeur?Quelqu'un} jure qu'il l'avait prévu.",
+     "expr": "surpris",
+     "tags": [
+      "mystere"
+     ]
+    },
+    {
+     "label": "Sermonner {coupable}",
+     "effects": "arc(\"bouton_rouge\") = 2; rel(coupable, hero) -= 2; morale -= 2; security -= 6",
+     "text": "{coupable} boude. La sirène a ameuté la moitié de la surface.",
+     "expr": "furieux",
+     "tags": [
+      "autoritaire"
+     ]
+    }
+   ]
+  }
+ ]
+}

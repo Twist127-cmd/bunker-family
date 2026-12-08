@@ -1,0 +1,75 @@
+{
+  "_doc": "Équilibrage global. Ressources 0-100. Réglé par simulation (npm run sim).",
+  "start": {
+    "food": 70,
+    "water": 66,
+    "energy": 58,
+    "morale": 60,
+    "security": 60
+  },
+  "upkeep": {
+    "food": -4,
+    "water": -4,
+    "energy": -4,
+    "morale": -1,
+    "security": -2
+  },
+  "crisis": {
+    "food": 20,
+    "water": 20,
+    "energy": 20,
+    "morale": 20,
+    "security": 20
+  },
+  "maxEventsPerDay": 2,
+  "maxInitiatives": 3,
+  "maxReactions": 2,
+  "_docArcs": "Intrigues par partie (réglé par simulation le 01/12/2026) : moins d'intrigues, menées plus loin. arcsSecondary = secondaires en plus de la dominante (partie complète) ; express : expressArcsSecondary et seulement expressAlwaysArcs intrigues fondatrices (dont celles marquées expressKeep).",
+  "arcsSecondary": [
+    2,
+    3
+  ],
+  "expressArcsSecondary": [
+    1,
+    1
+  ],
+  "expressAlwaysArcs": 3,
+  "secondaryChance": 40,
+  "secondaryDayMin": 3,
+  "expressUpkeep": 2,
+  "expressSecondary": 90,
+  "pacing": {
+    "_doc": "Rythme des intrigues (tirage pondéré). Une intrigue active non conclue gagne stalePct % de poids par jour d'histoire sans avancer (plafonné à staleCap jours), et ×finaleMul dans les finaleDays derniers jours, pour que ses conclusions soient jouées.",
+    "stalePct": 60,
+    "staleCap": 15,
+    "finaleDays": 12,
+    "finaleMul": 6
+  },
+  "variety": {
+    "_doc": "Variété entre parties (mémoire des 3 dernières, meta.recent). arcPenalty : retard au tirage des intrigues (échelle 0-999) selon qu'elle était active 1, 2 ou 3 parties plus tôt. eventWeightPct : poids restant (%) d'une scène vue 1, 2 ou 3 parties plus tôt.",
+    "arcPenalty": [700, 400, 150],
+    "eventWeightPct": [25, 50, 75]
+  },
+  "mutiny": {
+    "_doc": "Fin « mutinerie » : compteur moral_bas_jours = jours consécutifs commencés avec un moral ≤ morale (2 jours = mutinerie). fatigue : [jour d'histoire, perte de moral quotidienne supplémentaire] (usure de l'enfermement).",
+    "morale": 30,
+    "fatigue": [[18, 1], [25, 2]]
+  },
+  "defaultDifficulty": "normale",
+  "difficulty": {
+    "_doc": "lossMul/gainMul : pertes/gains de ressources (fractions cumulées) ; dc : difficulté ajoutée aux tests (1 = -10 % de réussite) ; start : bonus de départ. Réglé par simulation (16/11/2026), remesuré le 01/12/2026 après rythme des intrigues + usure du moral : défaites en jeu prudent ≈ 7 % / 17 % / 35 % (express 6 % / 19 % / 49 %), en jeu au hasard ≈ 35 % / 61 % / 79 %.",
+    "tranquille": {
+      "label": "Tranquille"
+    },
+    "normale": {
+      "label": "Normale",
+      "lossMul": 1.1,
+      "dc": 0.5
+    },
+    "survie": {
+      "label": "Survie",
+      "lossMul": 1.2,
+      "dc": 1
+    }
+  }
+}

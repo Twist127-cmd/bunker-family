@@ -1,0 +1,49 @@
+{
+  "_doc": "Scènes d'ouverture du jour 1 (une tirée au hasard selon la graine, poids égaux). Chacune reprend un élément de l'intro et lance une conséquence différée.",
+  "events": [
+    {
+      "id": "ouv_biscuits", "title": "Le rationnement des biscuits", "cat": "main", "prio": 1, "weight": 10, "once": true, "dayMax": 1, "bg": "cuisine",
+      "roles": { "meme": { "any": ["martine", "caroline", "valerie"], "pick": "random" }, "gourmand": { "cond": "tag(x,'fetard') || tag(x,'ado') || tag(x,'rapide') || tag(x,'impulsif')", "pick": "random" } },
+      "speaker": "meme", "expr": "mefiant", "tags": ["nourriture", "autoritaire", "ouverture"],
+      "text": ["Premier matin. {meme} a déjà compté les biscuits : « Deux par personne et par jour. Pas un de plus. »", "{gourmand} en a déjà mangé six. Les miettes sont encore sur son pull."],
+      "choices": [
+        { "label": "Soutenir le rationnement", "effects": "food += 6; rel(meme, hero) += 3; rel(gourmand, hero) -= 2; set(\"rationnement_biscuits\")", "text": "Les biscuits passent sous clé. {gourmand} te regarde comme on regarde un traître.", "expr": "heureux", "tags": ["autoritaire", "economie"] },
+        { "label": "Défendre {gourmand}", "effects": "rel(gourmand, hero) += 3; rel(meme, hero) -= 2; morale += 3; food -= 3", "text": "« C'est la fin du monde, laissez-le manger ! » {meme} note ton nom sur une liste. Une liste mystérieuse.", "speaker": "gourmand", "expr": "hilare", "tags": ["liberte"] },
+        { "label": "Proposer un biscuit « bonus » par bonne action", "check": { "who": "hero", "stat": "social", "dc": 5 }, "success": { "text": "Le système du biscuit-mérite est adopté. Tout le monde devient soudain très serviable.", "effects": "morale += 4; counter(\"efficacite\") += 1; relm(meme, gourmand) += 1", "expr": "hilare" }, "fail": { "text": "Débat de quarante minutes sur la définition d'une « bonne action ». Personne n'a eu de biscuit.", "effects": "morale -= 2", "expr": "triste" }, "tags": ["organisation"] }
+      ]
+    },
+    {
+      "id": "ouv_generateur", "title": "« Je sais le réparer »", "cat": "main", "prio": 1, "weight": 10, "once": true, "dayMax": 1, "bg": "generateur", "sfx": "weird",
+      "roles": { "tonton": { "any": ["didier", "eric", "pierre", "antonin"], "pick": "random" }, "sceptique": { "cond": "x != tonton && (tag(x,'calcul') || tag(x,'planificateur') || tag(x,'detecte_mensonge') || tag(x,'comptable'))", "pick": "random", "optional": true } },
+      "speaker": "tonton", "expr": "heureux", "tags": ["panne", "technique", "ouverture"],
+      "text": ["Le générateur crachote. {tonton} affirme savoir le réparer : « J'ai fait pareil sur une tondeuse en 2009. »", "{sceptique?Quelqu'un} rappelle que la tondeuse a pris feu."],
+      "choices": [
+        { "label": "Faire confiance à {tonton}", "check": { "who": "tonton", "stat": "bricolage", "dc": 5 }, "success": { "text": "Deux coups de clé et une prière : ça repart. {tonton} est porté en triomphe.", "effects": "energy += 12; rel(tonton, hero) += 3; arc(\"generateur\") = 1", "expr": "hilare" }, "fail": { "text": "Ça repart… avec une fumée bleue. Ça tiendra quelques jours. Peut-être.", "effects": "energy += 4; schedule(\"gen_panne\", 4); arc(\"generateur\") = 1", "expr": "panique" }, "tags": ["reparation", "confiance"] },
+        { "label": "Lire d'abord le manuel", "check": { "who": "hero", "stat": "intelligence", "dc": 6 }, "success": { "text": "Le manuel est en allemand. Les schémas, eux, sont clairs. Réparation propre, énergie +10.", "effects": "energy += 10; rel(sceptique, hero) += 2; arc(\"generateur\") = 1", "expr": "heureux" }, "fail": { "text": "Tu lis le manuel à l'envers pendant une heure. {tonton} répare pendant ce temps, vexé.", "effects": "energy += 6; rel(tonton, hero) -= 1; arc(\"generateur\") = 1", "expr": "triste" }, "tags": ["prudence"] },
+        { "label": "Éteindre et économiser", "effects": "set(\"rationnement_elec\"); morale -= 3; energy += 4", "text": "Lampes éteintes, lampes de poche allumées. Ambiance colonie de vacances, version apocalypse.", "expr": "neutre", "tags": ["economie"] }
+      ]
+    },
+    {
+      "id": "ouv_papier_toilette", "title": "Le papier toilette", "cat": "main", "prio": 1, "weight": 10, "once": true, "dayMax": 1, "bg": "couloir",
+      "roles": { "decouvreur": { "cond": "true", "pick": "random" }, "vendeur": { "any": ["sacha", "maelle", "pierre"], "pick": "random", "optional": true } },
+      "speaker": "decouvreur", "expr": "panique", "tags": ["penurie", "humour", "ouverture"],
+      "text": ["Cri depuis les toilettes. {decouvreur} : « QUI A PENSÉ AU PAPIER TOILETTE ? »", "Personne. Il reste un rouleau. Un seul. Pour dix-huit personnes et trente jours."],
+      "choices": [
+        { "label": "Instaurer des quotas", "effects": "counter(\"efficacite\") += 1; morale -= 2; set(\"quota_pq\")", "text": "Quatre feuilles par personne et par jour. Caroline tient le registre. Personne n'a jamais été aussi précis.", "expr": "mefiant", "tags": ["autoritaire", "organisation"] },
+        { "label": "Lancer une recherche de rouleaux", "check": { "who": "hero", "stat": "chance", "dc": 6 }, "success": { "text": "Derrière une caisse : un pack de douze rouleaux. Tu es acclamé comme un héros de guerre.", "effects": "morale += 8; relAll(hero, 1); set(\"pq_trouve\")", "expr": "hilare" }, "fail": { "text": "Tu trouves des journaux de 1987. Ce sera ça. Lecture et hygiène en même temps.", "effects": "morale += 1; secret(\"dictaphone\")", "expr": "triste" }, "tags": ["enquete"] },
+        { "label": "Laisser {vendeur} gérer le stock", "cond": "bound(vendeur)", "effects": "counter(\"influence_mn\") += 2; rel(vendeur, hero) += 2; morale -= 1", "text": "{vendeur} transforme le rouleau en monnaie. Une feuille = un biscuit. L'économie du bunker est née.", "speaker": "vendeur", "expr": "heureux", "tags": ["commerce"] }
+      ]
+    },
+    {
+      "id": "ouv_premiere_nuit", "title": "La première nuit", "cat": "main", "prio": 1, "weight": 10, "once": true, "dayMax": 1, "bg": "dortoir",
+      "roles": { "ronfleur": { "any": ["jean_pierre", "didier", "eric", "hatim"], "pick": "random" }, "insomniaque": { "cond": "x != ronfleur && (tag(x,'batterie_sociale') || tag(x,'dramatique') || tag(x,'ado') || tag(x,'horreur') || tag(x,'confort'))", "pick": "random" } },
+      "speaker": "insomniaque", "expr": "triste", "tags": ["sommeil", "humour", "ouverture"],
+      "text": ["Première nuit au bunker. Dix-huit lits de camp, une seule ampoule, et {ronfleur} qui ronfle comme un moteur diesel.", "{insomniaque} n'a pas fermé l'œil. {insomniaque|Il|Elle} te regarde avec des cernes jusqu'au menton."],
+      "choices": [
+        { "label": "Réorganiser le dortoir", "effects": "rel(insomniaque, hero) += 3; rel(ronfleur, hero) -= 1; morale += 2", "text": "{ronfleur} est déplacé près du générateur. Le générateur couvre le ronflement. Ou l'inverse.", "expr": "heureux", "tags": ["organisation", "bienveillant"] },
+        { "label": "Distribuer des bouchons d'oreille en mie de pain", "effects": "food -= 2; allMood(1)", "text": "Ça marche. Le dortoir entier sent la boulangerie. Tout le monde rêve de croissants.", "expr": "hilare", "tags": ["humour", "bienveillant"] },
+        { "label": "« On s'habituera »", "effects": "mood(insomniaque) -= 2; schedule(\"quot_ronflements\", 4)", "text": "On ne s'habitue pas. On ne s'habitue jamais.", "expr": "triste", "tags": ["passif"] }
+      ]
+    }
+  ]
+}

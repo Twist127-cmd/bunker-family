@@ -1,0 +1,29 @@
+{
+  "name": "bunker-family",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BUNKER FAMILY — survie narrative familiale, 240x280, 4 boutons",
+  "type": "module",
+  "scripts": {
+    "import": "node tools/import_v3.mjs",
+    "build": "node tools/build_content.mjs",
+    "validate": "node tools/validate_content.mjs",
+    "dev": "node tools/build_content.mjs && node tools/serve.mjs",
+    "start": "node tools/serve.mjs",
+    "test": "node tools/build_content.mjs && node tools/run_tests.mjs",
+    "sim": "node tools/simulate.mjs",
+    "screenshots": "node tools/screenshots.mjs",
+    "setup": "node tools/import_v3.mjs && node tools/build_sprites.mjs && node tools/build_content.mjs",
+    "sprites": "node tools/build_sprites.mjs",
+    "export:esp32": "node tools/export_c_assets.mjs && node tools/export_content_bin.mjs",
+    "icons": "node tools/build_icons.mjs",
+    "build:web": "node tools/build_web.mjs",
+    "preview:web": "node tools/build_web.mjs && node tools/serve.mjs --dist",
+    "deploy": "node tools/deploy_pages.mjs",
+    "nfc": "node tools/nfc_links.mjs"
+  },
+  "devDependencies": {
+    "jpeg-js": "0.4.4",
+    "pngjs": "7.0.0"
+  }
+}

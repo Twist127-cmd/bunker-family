@@ -1,0 +1,5 @@
+## Composants du registre Espressif (téléchargés au premier build dans managed_components/)
+dependencies:
+  idf: ">=5.5"
+  # Pilote du codec audio ES8311 (même composant que le firmware d'usine Waveshare)
+  espressif/esp_codec_dev: "^1.3.0"

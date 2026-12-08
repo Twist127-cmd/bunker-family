@@ -1,0 +1,1600 @@
+{
+ "_doc": "Le Monstre (caché jusqu'à sa découverte), Abou (cocker de Clément et Maëlle) et Jadis (perruche de Jean-Pierre et Martine). Chaîne 1 « Le monstre, le chien et les raviolis » et chaîne 4 « La perruche sait tout ». Rôle à états : {\"id\":\"monstre\",\"states\":[\"cache\"]} lie le monstre même invisible (son portrait n'est montré qu'après la découverte).",
+ "events": [
+  {
+   "id": "mon_bruits",
+   "title": "Quelque chose vit dans les murs",
+   "cat": "main",
+   "arc": "monstre",
+   "prio": 1,
+   "once": true,
+   "dayMin": 3,
+   "bg": "couloir",
+   "sfx": "scratch",
+   "cond": "arc(\"monstre\") == 0",
+   "roles": {
+    "monstre": {
+     "id": "monstre",
+     "states": [
+      "cache"
+     ]
+    },
+    "temoin": {
+     "cond": "tag(x,'horreur') || tag(x,'curieuse') || tag(x,'dramatique') || tag(x,'ado')",
+     "pick": "random"
+    }
+   },
+   "speaker": "temoin",
+   "expr": "panique",
+   "tags": [
+    "mystere",
+    "bruit",
+    "monstre"
+   ],
+   "text": [
+    [
+     "Des griffures dans les murs, la nuit. Et des réserves qui disparaissent par petites quantités.",
+     "Grrr… scritch… scritch… Le bruit vient des conduits d'aération. Il se déplace.",
+     "Trois nuits de suite, le même bruit : quelque chose gratte derrière la cloison du couloir."
+    ],
+    "{temoin} jure avoir vu deux yeux jaunes briller derrière une grille. « Deux. Gros. Jaunes. Je ne suis pas folle. »"
+   ],
+   "choices": [
+    {
+     "label": "Enquêter",
+     "effects": "arc(\"monstre\") = 1; schedule(\"mon_traces\", 2)",
+     "text": "Lampe torche, carnet, et une bonne dose de courage. L'enquête commence.",
+     "expr": "mefiant",
+     "tags": [
+      "enquete",
+      "courage"
+     ]
+    },
+    {
+     "label": "Condamner les conduits",
+     "effects": "arc(\"monstre\") = 1; security += 6; counter(\"mon_colere\") += 1; schedule(\"mon_provisions\", 3)",
+     "text": "Planches, vis et scotch de Didier. Les bruits s'arrêtent. Pour l'instant. Quelque chose, derrière, n'apprécie pas.",
+     "expr": "neutre",
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Installer un piège",
+     "effects": "arc(\"monstre\") = 1; food -= 2; schedule(\"mon_piege\", 2)",
+     "text": "Un carton, un bâton, une ficelle et un biscuit. Le piège le plus ancien du monde.",
+     "expr": "heureux",
+     "tags": [
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mon_provisions",
+   "title": "Les provisions disparues",
+   "cat": "main",
+   "arc": "monstre",
+   "prio": 2,
+   "once": true,
+   "dayMin": 4,
+   "bg": "reserve",
+   "cond": "arc(\"monstre\") <= 1 && st(monstre) == \"cache\"",
+   "roles": {
+    "monstre": {
+     "id": "monstre",
+     "states": [
+      "cache"
+     ]
+    },
+    "abou": {
+     "id": "abou",
+     "optional": true
+    },
+    "comptable": {
+     "any": [
+      "caroline",
+      "martine",
+      "clement"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "defenseur": {
+     "any": [
+      "maelle",
+      "clement"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "comptable",
+   "expr": "furieux",
+   "tags": [
+    "vol",
+    "accusation",
+    "monstre",
+    "nourriture"
+   ],
+   "text": [
+    [
+     "{comptable?Quelqu'un} sort de la réserve, livide : « Six boîtes de raviolis. Disparues. Les couvercles sont… mâchés. »",
+     "{comptable?Quelqu'un} recompte trois fois l'étagère du haut : « Il manquait six boîtes hier. Aujourd'hui, il en manque douze. »",
+     "La réserve a été visitée cette nuit. {comptable?Quelqu'un} brandit une boîte vide, le couvercle tordu comme par des dents."
+    ],
+    "Tous les regards se tournent vers {abou?le coupable le plus probable}, qui remue la queue avec une innocence suspecte."
+   ],
+   "choices": [
+    {
+     "label": "Accuser Abou",
+     "cond": "bound(abou)",
+     "effects": "attr(abou, \"confiance\") -= 3; mood(abou) -= 2; rel(defenseur, hero) -= 2; arc(\"monstre\") = max(arc(\"monstre\"), 1); schedule(\"mon_traces\", 3)",
+     "text": "Abou est privé de croquettes. {defenseur?Quelqu'un} le défend : « Il a des dents minuscules ! » Personne n'écoute. La nuit suivante, d'autres boîtes disparaissent.",
+     "speaker": "abou",
+     "expr": "triste",
+     "tags": [
+      "accusation",
+      "injustice"
+     ]
+    },
+    {
+     "label": "Examiner les couvercles",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 5
+     },
+     "effects": "arc(\"monstre\") = max(arc(\"monstre\"), 1)",
+     "success": {
+      "text": "Les marques de dents sont énormes. Bien trop grandes pour un chien. Quelque chose d'autre vit ici.",
+      "effects": "arc(\"monstre\") = 2; schedule(\"mon_traces\", 1)",
+      "expr": "surpris"
+     },
+     "fail": {
+      "text": "Tu conclus que les couvercles « ont été ouverts ». Merci, Sherlock.",
+      "effects": "schedule(\"mon_traces\", 3)",
+      "expr": "triste"
+     },
+     "tags": [
+      "enquete"
+     ]
+    },
+    {
+     "label": "Mettre la réserve sous clé",
+     "effects": "security += 3; food += 2; counter(\"mon_colere\") += 1; arc(\"monstre\") = max(arc(\"monstre\"), 1)",
+     "text": "Cadenas sur la réserve. Cette nuit-là, on entend un long gémissement déçu dans les tuyaux.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mon_traces",
+   "title": "Des griffes sur le béton",
+   "cat": "main",
+   "arc": "monstre",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "couloir",
+   "sfx": "scratch",
+   "roles": {
+    "monstre": {
+     "id": "monstre",
+     "states": [
+      "cache"
+     ]
+    },
+    "jadis": {
+     "id": "jadis",
+     "optional": true
+    },
+    "abou": {
+     "id": "abou",
+     "optional": true
+    }
+   },
+   "speaker": "jadis",
+   "expr": "panique",
+   "tags": [
+    "mystere",
+    "monstre",
+    "enquete"
+   ],
+   "text": [
+    [
+     "Au matin, de longues traces de griffes sur le béton du couloir. Et un petit tas de couvercles de conserve, soigneusement empilés.",
+     "Sur le béton, des griffures profondes, comme si quelque chose avait couru dans le couloir pendant la nuit. Et des miettes partout.",
+     "La grille d'aération du couloir pend, à moitié arrachée. Autour : des traces de griffes et trois couvercles de conserve léchés."
+    ],
+    "{?jadis:Jadis se met soudain à imiter un grognement rauque et profond, qu'elle a entendu toute la nuit dans les conduits.|Toute la nuit, un grognement rauque et profond est sorti des conduits.} Quelqu'un, ou quelque chose, vit là."
+   ],
+   "choices": [
+    {
+     "label": "Monter la garde cette nuit",
+     "check": {
+      "who": "hero",
+      "stat": "sang_froid",
+      "dc": 6
+     },
+     "effects": "arc(\"monstre\") = 2",
+     "success": {
+      "text": "3 h du matin. Deux yeux jaunes. Une silhouette énorme. Elle te regarde, tu la regardes. Elle repart. Tu ne dors plus.",
+      "effects": "set(\"monstre_apercu\"); schedule(\"mon_sous_le_lit\", 2)",
+      "expr": "panique"
+     },
+     "fail": {
+      "text": "Tu t'endors à 2 h. Au réveil, tes chaussettes ont disparu. Et un biscuit a été laissé à leur place.",
+      "effects": "schedule(\"mon_sous_le_lit\", 3)",
+      "expr": "surpris"
+     },
+     "tags": [
+      "courage"
+     ]
+    },
+    {
+     "label": "Suivre Abou qui renifle",
+     "cond": "bound(abou)",
+     "effects": "arc(\"monstre\") = 2; attr(abou, \"confiance\") += 2; schedule(\"mon_sous_le_lit\", 2)",
+     "text": "Abou mène droit à une grille descellée. Derrière : un nid de couvertures volées, des biscuits et… une peluche ? Abou est réhabilité.",
+     "speaker": "abou",
+     "expr": "heureux",
+     "tags": [
+      "enquete"
+     ]
+    },
+    {
+     "label": "Demander à Éric un détecteur",
+     "cond": "present(eric)",
+     "effects": "arc(\"monstre\") = 2; schedule(\"mon_detecteur\", 1)",
+     "text": "Éric s'illumine : « Un détecteur de monstre ? J'ai exactement les pièces qu'il faut. Et d'autres. »",
+     "expr": "hilare",
+     "tags": [
+      "technique"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mon_piege",
+   "title": "Le piège a fonctionné",
+   "cat": "main",
+   "arc": "monstre",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "reserve",
+   "roles": {
+    "monstre": {
+     "id": "monstre",
+     "states": [
+      "cache"
+     ]
+    },
+    "abou": {
+     "id": "abou",
+     "optional": true
+    }
+   },
+   "speaker": "abou",
+   "expr": "triste",
+   "tags": [
+    "monstre",
+    "humour"
+   ],
+   "text": [
+    "Le piège s'est refermé ! Sous le carton, quelque chose gigote et gémit.",
+    "On soulève le carton… {?abou:C'est Abou, un biscuit dans la gueule, l'air profondément vexé.|Rien. Le biscuit a disparu, et le carton est griffé de l'intérieur.}"
+   ],
+   "choices": [
+    {
+     "label": "Reposer un piège plus solide",
+     "effects": "arc(\"monstre\") = 2; schedule(\"mon_sous_le_lit\", 2); counter(\"mon_colere\") += 1",
+     "text": "Un piège en métal soudé par Antonin. La nuit suivante, il est retrouvé tordu en forme de nœud. Quelque chose de très fort vit ici.",
+     "expr": "panique",
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Laisser des biscuits en offrande",
+     "effects": "arc(\"monstre\") = 2; food -= 2; counter(\"mon_ami\") += 1; schedule(\"mon_sous_le_lit\", 3)",
+     "text": "Une assiette de biscuits près de la grille. Au matin, l'assiette est vide… et lavée. Lavée !",
+     "expr": "surpris",
+     "tags": [
+      "bienveillant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mon_detecteur",
+   "title": "Le détecteur de monstre",
+   "cat": "main",
+   "arc": "monstre",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "commune",
+   "sfx": "alarm",
+   "roles": {
+    "eric": {
+     "id": "eric"
+    },
+    "monstre": {
+     "id": "monstre",
+     "states": [
+      "cache"
+     ]
+    }
+   },
+   "speaker": "eric",
+   "expr": "hilare",
+   "tags": [
+    "technique",
+    "monstre",
+    "humour",
+    "bruit"
+   ],
+   "text": [
+    "Éric présente son détecteur : une antenne de radio, une boîte de conserve, trois LED et un bouton (rouge, évidemment).",
+    "Il appuie. TOUTES les alarmes du bunker se déclenchent en même temps."
+   ],
+   "choices": [
+    {
+     "label": "Laisser sonner pour faire sortir la bête",
+     "effects": "security -= 6; morale -= 3; set(\"monstre_apercu\"); schedule(\"mon_sous_le_lit\", 1)",
+     "text": "Dans le vacarme, une forme énorme fonce dans le couloir et disparaît dans le conduit. Au moins, c'est confirmé.",
+     "expr": "panique",
+     "tags": [
+      "bruit"
+     ]
+    },
+    {
+     "label": "Débrancher et calibrer",
+     "check": {
+      "who": "eric",
+      "stat": "bricolage",
+      "dc": 6
+     },
+     "success": {
+      "text": "Calibré, le détecteur bipe doucement près de la grille du dortoir. La bête est là. Juste là.",
+      "effects": "set(\"monstre_localise\"); schedule(\"mon_sous_le_lit\", 1); rel(eric, hero) += 2",
+      "expr": "surpris"
+     },
+     "fail": {
+      "text": "Le détecteur ne détecte plus que Hatim. Il faut admettre que Hatim est bruyant.",
+      "effects": "morale += 3; schedule(\"mon_sous_le_lit\", 3)",
+      "expr": "hilare"
+     },
+     "tags": [
+      "technique"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mon_sous_le_lit",
+   "title": "Le monstre sous le lit",
+   "cat": "main",
+   "arc": "monstre",
+   "prio": 3,
+   "once": true,
+   "dayMin": 8,
+   "bg": "dortoir",
+   "sfx": "growl",
+   "cond": "arc(\"monstre\") >= 2 || day >= 15",
+   "roles": {
+    "monstre": {
+     "id": "monstre",
+     "states": [
+      "cache"
+     ]
+    },
+    "dormeur": {
+     "cond": "true",
+     "pick": "random",
+     "allowHero": true
+    },
+    "cheffe": {
+     "any": [
+      "martine",
+      "nathalie",
+      "valerie"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "leonie": {
+     "id": "leonie",
+     "optional": true
+    }
+   },
+   "speaker": "monstre",
+   "expr": "hilare",
+   "tags": [
+    "monstre",
+    "mystere",
+    "danger"
+   ],
+   "text": [
+    [
+     "{dormeur} se réveille en pleine nuit. Quelque chose mâche bruyamment au pied du lit.",
+     "{dormeur} ouvre un œil à 3 h du matin : un bruit de mastication régulier, tout près. Trop près.",
+     "Un craquement de biscuit dans le noir. Puis un autre. {dormeur} se redresse lentement dans son lit."
+    ],
+    "Une créature énorme, aux yeux jaunes et aux dents terrifiantes, est assise sur la couverture… en train de manger le paquet de biscuits caché sous l'oreiller. Elle fige. « Grrr…? »"
+   ],
+   "choices": [
+    {
+     "label": "Tenter de la capturer",
+     "check": {
+      "who": "hero",
+      "stat": "physique",
+      "dc": 8
+     },
+     "effects": "arc(\"monstre\") = 3; set(\"connu_monstre\")",
+     "success": {
+      "text": "Une couverture, un plongeon, un cri : la créature est prise ! Elle tremble. Elle a peur. Elle ressemble soudain à un gros chien mouillé.",
+      "effects": "set(\"monstre_captif\"); setSt(monstre, \"present\"); security += 4; counter(\"mon_colere\") += 1; schedule(\"mon_apprivoiser\", 2)",
+      "expr": "panique",
+      "speaker": "monstre"
+     },
+     "fail": {
+      "text": "La créature s'échappe en renversant trois lits et une armoire. Les biscuits, eux, sont partis avec elle.",
+      "effects": "morale -= 4; food -= 3; counter(\"mon_colere\") += 1; schedule(\"mon_vengeance\", 4)",
+      "expr": "surpris"
+     },
+     "tags": [
+      "force",
+      "danger"
+     ]
+    },
+    {
+     "label": "La chasser à grands cris",
+     "effects": "arc(\"monstre\") = 4; set(\"connu_monstre\"); setSt(monstre, \"chasse\"); counter(\"mon_colere\") += 2; security += 5; schedule(\"mon_vengeance\", 5)",
+     "text": "Casseroles, lampes, hurlements : la créature fuit par le conduit. Elle reviendra peut-être. Et elle n'a pas l'air contente.",
+     "expr": "furieux",
+     "tags": [
+      "autoritaire",
+      "bruit"
+     ]
+    },
+    {
+     "label": "Lui tendre un biscuit",
+     "effects": "arc(\"monstre\") = 3; set(\"connu_monstre\"); counter(\"mon_ami\") += 2; food -= 2; schedule(\"mon_apprivoiser\", 2)",
+     "text": "La créature hésite, renifle… et prend le biscuit avec une délicatesse inattendue. Elle ronronne. Les monstres ronronnent.",
+     "speaker": "monstre",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant",
+      "courage"
+     ]
+    },
+    {
+     "label": "Appeler Dr Léonie",
+     "cond": "st(leonie) == \"invite\"",
+     "effects": "arc(\"monstre\") = 3; set(\"connu_monstre\"); schedule(\"leo_monstre\", 1)",
+     "text": "Léonie arrive en pyjama avec un carnet : « Ne bougez pas. C'est la découverte du siècle. » La créature non plus ne bouge pas.",
+     "speaker": "leonie",
+     "expr": "surpris",
+     "tags": [
+      "science"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mon_apprivoiser",
+   "title": "Apprivoiser l'inapprivoisable",
+   "cat": "main",
+   "arc": "monstre",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "cuisine",
+   "speaker": "cheffe",
+   "expr": "heureux",
+   "tags": [
+    "monstre",
+    "bienveillant",
+    "nourriture"
+   ],
+   "text": [
+    "{cheffe?Quelqu'un} a une théorie : « Un ventre plein n'a jamais fait de mal à personne. » Une gamelle de soupe est posée devant la grille.",
+    "La créature sort lentement. {?abou:Abou grogne, puis remue la queue, puis grogne encore. Il hésite.|Elle renifle la soupe avec méfiance.}"
+   ],
+   "choices": [
+    {
+     "label": "L'inviter à rester",
+     "effects": "arc(\"monstre\") = 4; setSt(monstre, \"present\"); counter(\"mon_ami\") += 2; food -= 4; set(\"monstre_apprivoise\")",
+     "text": "Elle s'installe sous l'escalier, sur une couverture. Elle a désormais une gamelle à son nom : « Gros Grrr ». Bienvenue dans la famille. Enfin, presque.",
+     "speaker": "monstre",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant",
+      "famille"
+     ]
+    },
+    {
+     "label": "La nourrir, mais garder la distance",
+     "effects": "arc(\"monstre\") = 4; counter(\"mon_ami\") += 1; food -= 2",
+     "text": "Une gamelle chaque soir près de la grille. Elle reste dans les conduits, mais les vols ont cessé.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ],
+   "roles": {
+    "monstre": {
+     "id": "monstre",
+     "states": [
+      "cache",
+      "present"
+     ]
+    },
+    "cheffe": {
+     "any": [
+      "martine",
+      "nathalie",
+      "valerie"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "abou": {
+     "id": "abou",
+     "optional": true
+    }
+   }
+  },
+  {
+   "id": "mon_soin_marie",
+   "title": "Est-il blessé ?",
+   "cat": "main",
+   "arc": "monstre",
+   "once": true,
+   "dayMin": 10,
+   "bg": "dortoir",
+   "cond": "flag(\"connu_monstre\") && (st(monstre) == \"present\" || flag(\"monstre_captif\"))",
+   "roles": {
+    "monstre": {
+     "id": "monstre"
+    },
+    "marie": {
+     "id": "marie"
+    }
+   },
+   "speaker": "monstre",
+   "expr": "triste",
+   "tags": [
+    "monstre",
+    "soin"
+   ],
+   "text": [
+    "La créature boite. Une profonde entaille sur la patte, mal cicatrisée.",
+    "Marie s'approche, trousse à la main : « Bobo ou zombie… voyons voir. » La créature gronde, puis la laisse faire."
+   ],
+   "choices": [
+    {
+     "label": "Aider Marie à la soigner",
+     "effects": "counter(\"mon_ami\") += 2; rel(marie, hero) += 2; item(\"medicaments\") -= 1",
+     "text": "Pansement géant, encouragements, un biscuit. La créature lèche la main de Marie. Marie pleure. De joie, et un peu de dégoût.",
+     "expr": "heureux",
+     "tags": [
+      "soin",
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "« Trop dangereux, recule ! »",
+     "effects": "rel(marie, hero) -= 1; counter(\"mon_colere\") += 1",
+     "text": "Marie recule. La créature retourne dans l'ombre, en boitant. On l'entend gémir toute la nuit.",
+     "expr": "triste",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mon_protecteur",
+   "title": "Notre meilleur ennemi",
+   "cat": "main",
+   "arc": "monstre",
+   "prio": 3,
+   "once": true,
+   "dayMin": 9,
+   "bg": "sas",
+   "sfx": "growl",
+   "cond": "st(monstre) == \"present\" && counter(\"mon_ami\") >= 2 && security < 55",
+   "roles": {
+    "monstre": {
+     "id": "monstre"
+    }
+   },
+   "speaker": "monstre",
+   "expr": "furieux",
+   "tags": [
+    "monstre",
+    "danger",
+    "intrusion"
+   ],
+   "text": [
+    "Des pillards forcent la porte du sas ! Ils sont quatre, armés de barres de fer.",
+    "Avant que quiconque réagisse, Gros Grrr surgit de l'ombre, les yeux en feu, et pousse un rugissement qui fait trembler les murs."
+   ],
+   "choices": [
+    {
+     "label": "Le laisser défendre le bunker",
+     "effects": "security += 22; morale += 8; counter(\"mon_ami\") += 1; secret(\"monstre_gardien\")",
+     "text": "Les pillards détalent en hurlant. On ne les reverra jamais. Gros Grrr revient s'asseoir sous l'escalier, très fier, et réclame un biscuit.",
+     "expr": "hilare",
+     "tags": [
+      "courage"
+     ]
+    },
+    {
+     "label": "Le retenir et négocier avec les pillards",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 6
+     },
+     "success": {
+      "text": "« Vous voyez la bête derrière moi ? Partez. » Ils partent. Négociation éclair.",
+      "effects": "security += 15; morale += 4",
+      "expr": "mefiant"
+     },
+     "fail": {
+      "text": "Ils hésitent, Gros Grrr s'impatiente, rugit, et tout le monde s'enfuit. Y compris Jean-Pierre.",
+      "effects": "security += 10; morale -= 2",
+      "expr": "panique"
+     },
+     "tags": [
+      "diplomatie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mon_passage",
+   "title": "Gros Grrr connaît un passage",
+   "cat": "main",
+   "arc": "monstre",
+   "once": true,
+   "dayMin": 12,
+   "bg": "couloir",
+   "cond": "st(monstre) == \"present\" && counter(\"mon_ami\") >= 3",
+   "roles": {
+    "monstre": {
+     "id": "monstre"
+    }
+   },
+   "speaker": "monstre",
+   "expr": "heureux",
+   "tags": [
+    "monstre",
+    "tunnel",
+    "secret"
+   ],
+   "text": [
+    "Gros Grrr tire sur la manche de {hero} et l'entraîne vers un conduit. Il veut montrer quelque chose.",
+    "Derrière la grille : un passage étroit, des réserves oubliées, et des dessins anciens gravés sur la pierre."
+   ],
+   "choices": [
+    {
+     "label": "Le suivre jusqu'au bout",
+     "effects": "food += 12; water += 10; unlockArc(\"tunnel\"); set(\"indice_tunnel\"); counter(\"mon_ami\") += 1",
+     "text": "Une cache de conserves militaires et le début d'un tunnel. Gros Grrr connaissait tout. Il vivait là bien avant vous.",
+     "expr": "surpris",
+     "tags": [
+      "espoir",
+      "tunnel"
+     ]
+    },
+    {
+     "label": "Recopier les dessins",
+     "effects": "unlockArc(\"secret_famille\"); set(\"dessins_anciens\"); morale += 4",
+     "text": "Les dessins montrent une créature et un homme, côte à côte, devant la porte du bunker. Avec une date : 1987.",
+     "expr": "surpris",
+     "tags": [
+      "secret",
+      "mystere"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mon_vengeance",
+   "title": "Il est revenu",
+   "cat": "main",
+   "arc": "monstre",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "generateur",
+   "sfx": "growl",
+   "expire": "setSt(monstre, \"hostile\")",
+   "roles": {
+    "monstre": {
+     "id": "monstre",
+     "states": [
+      "chasse",
+      "cache",
+      "hostile"
+     ]
+    },
+    "fixer": {
+     "cond": "stat(x,'bricolage') >= 6",
+     "pick": "max:bricolage",
+     "optional": true
+    }
+   },
+   "speaker": "monstre",
+   "expr": "furieux",
+   "tags": [
+    "monstre",
+    "panne",
+    "danger"
+   ],
+   "text": [
+    "Le générateur s'arrête net. Des câbles arrachés, des griffures partout. La créature chassée est revenue.",
+    "Ses yeux brillent dans le noir du conduit. Elle grogne. Elle n'a pas oublié."
+   ],
+   "choices": [
+    {
+     "label": "Lui offrir une trêve (et de la soupe)",
+     "req": "food >= 6",
+     "reqText": "Pas assez de nourriture",
+     "effects": "food -= 6; counter(\"mon_colere\") -= 2; counter(\"mon_ami\") += 1; setSt(monstre, \"cache\"); energy -= 5; schedule(\"mon_apprivoiser\", 3)",
+     "text": "Une grande gamelle posée devant le conduit. La créature hésite, mange, et repart sans casser autre chose. Trêve signée.",
+     "expr": "triste",
+     "tags": [
+      "diplomatie",
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "La combattre",
+     "check": {
+      "who": "hero",
+      "stat": "physique",
+      "dc": 8
+     },
+     "success": {
+      "text": "Lampes braquées, casseroles, courage : elle fuit pour de bon dans les profondeurs. On ne la reverra plus.",
+      "effects": "setSt(monstre, \"parti\"); arc(\"monstre\") = 5; energy -= 8",
+      "expr": "furieux"
+     },
+     "fail": {
+      "text": "Elle te renverse et fuit avec le dernier sac de croquettes d'Abou. Elle reviendra. Elle est hostile, désormais.",
+      "effects": "setSt(monstre, \"hostile\"); injure(hero, 2); energy -= 10",
+      "expr": "panique"
+     },
+     "tags": [
+      "force",
+      "danger"
+     ]
+    },
+    {
+     "label": "Réparer en silence et l'ignorer",
+     "effects": "setSt(monstre, \"hostile\"); energy -= 10; set(\"panne_active\")",
+     "text": "{fixer?Quelqu'un} répare comme il peut. La créature observe depuis l'ombre. Le bunker a désormais un ennemi dans les murs.",
+     "expr": "mefiant",
+     "tags": [
+      "passif"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mon_sabotage",
+   "title": "Sabotage nocturne",
+   "cat": "crisis",
+   "arc": "monstre",
+   "prio": 3,
+   "cooldown": 5,
+   "dayMin": 10,
+   "bg": "generateur",
+   "sfx": "growl",
+   "cond": "st(monstre) == \"hostile\"",
+   "roles": {
+    "monstre": {
+     "id": "monstre",
+     "states": [
+      "hostile"
+     ]
+    }
+   },
+   "speaker": "monstre",
+   "expr": "furieux",
+   "tags": [
+    "monstre",
+    "panne",
+    "crise"
+   ],
+   "text": [
+    [
+     "La créature hostile a encore frappé : des tuyaux tordus, des réserves éventrées.",
+     "Cette nuit, des câbles arrachés et une odeur de bête mouillée. Le monstre se venge.",
+     "Les conserves ont été ouvertes une par une, et posées en pyramide. C'est un message."
+    ]
+   ],
+   "choices": [
+    {
+     "label": "Tenter la réconciliation",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 7
+     },
+     "success": {
+      "text": "Tu t'assois devant la grille avec un biscuit et beaucoup de patience. Une patte griffue le prend. Le conflit est terminé.",
+      "effects": "setSt(monstre, \"cache\"); counter(\"mon_ami\") += 2; counter(\"mon_colere\") = 0; morale += 5",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "La patte griffue prend le biscuit… et ta lampe torche. La guerre continue.",
+      "effects": "energy -= 5",
+      "expr": "triste"
+     },
+     "tags": [
+      "diplomatie"
+     ]
+    },
+    {
+     "label": "Renforcer toutes les grilles",
+     "effects": "security += 8; energy -= 6; food -= 4",
+     "text": "Grilles soudées, réserves en hauteur. On tient. Mais on dort mal.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Demander à Léonie de l'étudier",
+     "cond": "st(leonie) == \"invite\"",
+     "effects": "schedule(\"leo_monstre\", 1)",
+     "text": "Léonie sort un filet, un carnet et une lampe UV. « Une créature hostile, c'est une créature incomprise. »",
+     "expr": "surpris",
+     "tags": [
+      "science"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mon_revelation",
+   "title": "Le gardien du bunker",
+   "cat": "main",
+   "arc": "monstre",
+   "prio": 2,
+   "once": true,
+   "dayMin": 20,
+   "bg": "piece",
+   "sfx": "secret",
+   "cond": "st(monstre) == \"present\" && counter(\"mon_ami\") >= 3",
+   "roles": {
+    "monstre": {
+     "id": "monstre"
+    },
+    "papi": {
+     "any": [
+      "jean_pierre",
+      "martine"
+     ],
+     "optional": true
+    }
+   },
+   "speaker": "papi",
+   "expr": "surpris",
+   "tags": [
+    "monstre",
+    "secret",
+    "famille"
+   ],
+   "text": [
+    "Gros Grrr s'arrête devant {papi?la famille} et pose sa grosse tête sur ses genoux. {papi?Quelqu'un} murmure : « Je te reconnais… »",
+    "{papi?Le vieux carnet} le confirme : en 1987, une jeune créature blessée avait été recueillie pendant la construction. On l'appelait « le gardien ». On la croyait partie."
+   ],
+   "choices": [
+    {
+     "label": "Lui rendre son titre de gardien",
+     "effects": "arc(\"monstre\") = 5; secret(\"gardien_bunker\"); morale += 10; set(\"monstre_gardien\"); security += 10",
+     "text": "Gros Grrr redevient le gardien du bunker. Il veillera sur la porte quand la famille sera partie. Il a même une médaille en capsule.",
+     "speaker": "monstre",
+     "expr": "heureux",
+     "tags": [
+      "famille",
+      "secret"
+     ]
+    },
+    {
+     "label": "L'emmener à la surface avec la famille",
+     "effects": "arc(\"monstre\") = 5; secret(\"gardien_bunker\"); morale += 8; set(\"monstre_famille\")",
+     "text": "Il viendra avec vous. Le monde d'après aura un monstre de compagnie. Abou a l'air partagé.",
+     "speaker": "monstre",
+     "expr": "hilare",
+     "tags": [
+      "famille"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mon_conclusion_hostile",
+   "title": "Le dernier face-à-face",
+   "cat": "main",
+   "arc": "monstre",
+   "prio": 2,
+   "once": true,
+   "dayMin": 22,
+   "bg": "couloir",
+   "sfx": "growl",
+   "cond": "st(monstre) == \"hostile\"",
+   "roles": {
+    "monstre": {
+     "id": "monstre",
+     "states": [
+      "hostile"
+     ]
+    },
+    "costaud": {
+     "cond": "stat(x,'physique') >= 7",
+     "pick": "max:physique",
+     "optional": true
+    }
+   },
+   "speaker": "monstre",
+   "expr": "furieux",
+   "tags": [
+    "monstre",
+    "danger"
+   ],
+   "text": [
+    "La créature bloque le couloir, plus grande que jamais. Toute la famille est réunie derrière {hero}.",
+    "Il faut en finir. D'une manière ou d'une autre."
+   ],
+   "choices": [
+    {
+     "label": "Poser les armes et tendre la main",
+     "check": {
+      "who": "hero",
+      "stat": "sang_froid",
+      "dc": 7
+     },
+     "success": {
+      "text": "Un long silence. Puis la créature baisse la tête, et vient se blottir contre toi. Elle avait juste peur. Comme vous.",
+      "effects": "setSt(monstre, \"present\"); counter(\"mon_ami\") += 3; arc(\"monstre\") = 5; morale += 10; set(\"monstre_apprivoise\")",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Elle rugit et charge. Tout le monde s'écarte. Elle disparaît dans les profondeurs. Pour toujours, espérons.",
+      "effects": "setSt(monstre, \"parti\"); arc(\"monstre\") = 5; security -= 6",
+      "expr": "panique"
+     },
+     "tags": [
+      "courage",
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Tous ensemble, la repousser",
+     "effects": "setSt(monstre, \"parti\"); arc(\"monstre\") = 5; security += 8; injure(costaud, 2)",
+     "text": "Une charge collective, casseroles en avant. La créature fuit dans le tunnel le plus profond. Le bunker est à vous. Plus personne n'ose descendre au sous-sol.",
+     "expr": "furieux",
+     "tags": [
+      "force",
+      "collectif"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abou_saucisson",
+   "title": "Le dernier saucisson",
+   "cat": "main",
+   "once": true,
+   "dayMin": 3,
+   "weight": 9,
+   "bg": "cuisine",
+   "roles": {
+    "abou": {
+     "id": "abou"
+    },
+    "accuse": {
+     "cond": "tag(x,'fetard') || tag(x,'apero') || tag(x,'rapide')",
+     "pick": "random"
+    },
+    "defenseur": {
+     "any": [
+      "maelle",
+      "clement"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "accuse",
+   "expr": "furieux",
+   "tags": [
+    "vol",
+    "accusation",
+    "humour",
+    "animal"
+   ],
+   "text": [
+    [
+     "Le dernier saucisson a disparu. Le saucisson de Noël. Celui qu'on gardait « pour une grande occasion ».",
+     "Le saucisson qu'on gardait pour une grande occasion a disparu de l'étagère. Seule reste la ficelle.",
+     "Où est passé le saucisson ? Celui réservé au réveillon. Les accusations commencent à fuser."
+    ],
+    "Tout le monde accuse {accuse}. Jusqu'à ce qu'Abou entre dans la pièce avec l'emballage autour du cou comme une écharpe."
+   ],
+   "choices": [
+    {
+     "label": "Gronder Abou",
+     "effects": "attr(abou, \"confiance\") -= 2; mood(abou) -= 2; rel(defenseur, hero) -= 1; rel(accuse, hero) += 1",
+     "text": "Abou baisse les oreilles, très digne. Il boude sous la table pendant une heure. Puis vient réclamer des caresses comme si de rien n'était.",
+     "speaker": "abou",
+     "expr": "triste",
+     "tags": [
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "S'excuser auprès de {accuse}",
+     "effects": "rel(accuse, hero) += 3; morale += 3",
+     "text": "{accuse} accepte les excuses. Et décide de garder l'emballage comme preuve de son innocence. Encadré.",
+     "expr": "hilare",
+     "tags": [
+      "justice",
+      "humour"
+     ]
+    },
+    {
+     "label": "« Il est innocent, regardez ces yeux ! »",
+     "cond": "bound(defenseur)",
+     "effects": "rel(defenseur, hero) += 3; attr(abou, \"confiance\") += 2; morale += 2",
+     "text": "{defenseur} prend Abou dans ses bras : « Il a été piégé. » Abou rote. L'odeur de saucisson emplit la pièce. Personne n'est dupe.",
+     "speaker": "abou",
+     "expr": "hilare",
+     "tags": [
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abou_trouvaille",
+   "title": "Abou a trouvé quelque chose",
+   "cat": "main",
+   "once": true,
+   "dayMin": 6,
+   "weight": 9,
+   "bg": "couloir",
+   "roles": {
+    "abou": {
+     "id": "abou"
+    }
+   },
+   "speaker": "abou",
+   "expr": "heureux",
+   "tags": [
+    "mystere",
+    "animal",
+    "secret"
+   ],
+   "text": [
+    "Abou revient d'une pièce condamnée en remuant la queue, un objet étrange dans la gueule.",
+    "C'est un vieux boîtier métallique couvert de symboles. Il le dépose à tes pieds, très fier."
+   ],
+   "choices": [
+    {
+     "label": "Suivre Abou là d'où il vient",
+     "check": {
+      "who": "hero",
+      "stat": "chance",
+      "dc": 5
+     },
+     "success": {
+      "text": "Abou te mène à une grille descellée… et à une clé rouillée gravée « P.I. » ! Bon chien.",
+      "effects": "item(\"cle_rouillee\") += 1; attr(abou, \"confiance\") += 2; arc(\"piece\") = max(arc(\"piece\"), 1)",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Abou te mène… à sa gamelle vide. Il te regarde. Le message est clair.",
+      "effects": "attr(abou, \"faim\") -= 3",
+      "expr": "triste"
+     },
+     "tags": [
+      "enquete"
+     ]
+    },
+    {
+     "label": "Garder le boîtier mystérieux",
+     "effects": "item(\"boitier\") += 1; set(\"boitier_trouve\")",
+     "text": "Le boîtier ne s'ouvre pas. Il bourdonne doucement quand on le secoue. Quelqu'un de savant saurait peut-être ce que c'est.",
+     "expr": "mefiant",
+     "tags": [
+      "mystere"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abou_aboie",
+   "title": "Le chien qui criait au monstre",
+   "cat": "main",
+   "once": true,
+   "dayMin": 5,
+   "weight": 10,
+   "bg": "dortoir",
+   "sfx": "bark",
+   "cond": "st(monstre) == \"cache\" && arc(\"monstre\") <= 1",
+   "roles": {
+    "abou": {
+     "id": "abou"
+    },
+    "monstre": {
+     "id": "monstre",
+     "states": [
+      "cache"
+     ]
+    },
+    "fatigue": {
+     "cond": "true",
+     "pick": "lowmood"
+    }
+   },
+   "speaker": "abou",
+   "expr": "furieux",
+   "tags": [
+    "monstre",
+    "animal",
+    "bruit"
+   ],
+   "text": [
+    "Toutes les nuits, Abou aboie devant la même grille d'aération. Toujours la même. À 3 h du matin.",
+    "{fatigue} n'a pas dormi depuis trois nuits : « Faites-le taire. Il aboie contre une grille. UNE GRILLE. »"
+   ],
+   "choices": [
+    {
+     "label": "Prendre Abou au sérieux",
+     "effects": "arc(\"monstre\") = max(arc(\"monstre\"), 1); attr(abou, \"confiance\") += 2; schedule(\"mon_traces\", 1)",
+     "text": "Tu colles ton oreille contre la grille. Une respiration lente et lourde, de l'autre côté. Abou avait raison.",
+     "expr": "panique",
+     "tags": [
+      "enquete",
+      "courage"
+     ]
+    },
+    {
+     "label": "Lui mettre une muselière en chaussette",
+     "effects": "mood(abou) -= 2; attr(abou, \"confiance\") -= 2; rel(fatigue, hero) += 2",
+     "text": "Silence. Tout le monde dort. Au matin, des traces de griffes géantes devant la grille. Abou te regarde : « Je te l'avais dit. »",
+     "expr": "triste",
+     "tags": [
+      "autoritaire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abou_dressage",
+   "title": "Abou apprend des tours",
+   "cat": "main",
+   "once": true,
+   "dayMin": 7,
+   "weight": 8,
+   "bg": "commune",
+   "roles": {
+    "abou": {
+     "id": "abou"
+    },
+    "dresseur": {
+     "any": [
+      "clement",
+      "maelle",
+      "louis"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "dresseur",
+   "expr": "heureux",
+   "tags": [
+    "animal",
+    "organisation",
+    "humour"
+   ],
+   "text": [
+    "{dresseur} veut apprendre à Abou des commandes « utiles à la survie » : chercher, garder, alerter.",
+    "Abou ne connaît qu'une commande : « croquette ». Il la connaît parfaitement."
+   ],
+   "choices": [
+    {
+     "label": "Entraîner Abou avec patience",
+     "check": {
+      "who": "dresseur",
+      "stat": "intelligence",
+      "dc": 5
+     },
+     "success": {
+      "text": "Abou rapporte une lampe, une conserve et… les clés de Caroline. Il est officiellement « chien de recherche ».",
+      "effects": "set(\"abou_dresse\"); attr(abou, \"confiance\") += 3; rel(dresseur, hero) += 2",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Abou a appris une nouvelle commande : « fais le mort ». Il la fait chaque fois qu'on lui demande quelque chose.",
+      "effects": "morale += 4",
+      "expr": "hilare"
+     },
+     "tags": [
+      "organisation"
+     ]
+    },
+    {
+     "label": "Le laisser être un chien",
+     "effects": "mood(abou) += 2; attr(abou, \"confiance\") += 1",
+     "text": "Abou retourne dormir dans le fauteuil. C'est sa vraie compétence, et il y excelle.",
+     "expr": "heureux"
+    }
+   ]
+  },
+  {
+   "id": "jadis_chocolat",
+   "title": "Qui a volé le chocolat ?",
+   "cat": "main",
+   "once": true,
+   "dayMin": 4,
+   "weight": 9,
+   "bg": "cuisine",
+   "sfx": "chirp",
+   "roles": {
+    "jadis": {
+     "id": "jadis"
+    },
+    "nomme": {
+     "cond": "true",
+     "pick": "random"
+    },
+    "vrai": {
+     "cond": "x != nomme && (tag(x,'fetard') || tag(x,'ado') || tag(x,'confort'))",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "jadis",
+   "expr": "hilare",
+   "tags": [
+    "vol",
+    "accusation",
+    "humour",
+    "animal"
+   ],
+   "text": [
+    [
+     "Les chocolats de secours ont disparu. Au dîner, silence lourd. Soudain, Jadis bat des ailes et crie : « {nomme} ! {nomme} ! Cuicui ! »",
+     "Les chocolats de réserve ont disparu. En plein dîner, Jadis lâche un nom : « {nomme} ! {nomme} ! »",
+     "Il manque tout le chocolat. Au milieu du silence, Jadis piaille : « {nomme} ! » Tous les regards se tournent."
+    ],
+    "{nomme} devient tout rouge. Preuve accablante, ou phrase répétée au hasard ? Jadis a aussi dit « patate » vingt fois aujourd'hui."
+   ],
+   "choices": [
+    {
+     "label": "Croire la perruche",
+     "effects": "rel(nomme, hero) -= 3; memory(nomme, hero, \"accusation\")",
+     "text": "{nomme} jure son innocence. Le lendemain, {vrai?quelqu'un d'autre} est surpris{vrai||e} avec du chocolat sur le menton. Jadis avait juste entendu {nomme} dire bonjour.",
+     "expr": "furieux",
+     "tags": [
+      "accusation",
+      "injustice"
+     ]
+    },
+    {
+     "label": "Enquêter discrètement",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 5
+     },
+     "success": {
+      "text": "Papiers de chocolat sous le matelas de {vrai?quelqu'un}. Jadis avait simplement répété le dernier prénom entendu. Affaire classée, perruche relaxée.",
+      "effects": "rel(nomme, hero) += 2; morale += 3",
+      "expr": "mefiant"
+     },
+     "fail": {
+      "text": "L'enquête n'aboutit pas. Jadis continue de crier « {nomme} ! » à chaque repas. C'est devenu une blague. Pas pour {nomme}.",
+      "effects": "mood(nomme) -= 2; morale += 2",
+      "expr": "triste"
+     },
+     "tags": [
+      "enquete"
+     ]
+    },
+    {
+     "label": "Rire et partager ce qui reste",
+     "effects": "morale += 4",
+     "text": "Il restait une tablette cachée. Chacun a un carré. Jadis a une miette. Elle crie « MY BOY ». On ne sait pas d'où ça vient.",
+     "expr": "hilare",
+     "tags": [
+      "partage",
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jadis_cri",
+   "title": "Le cri dans la nuit",
+   "cat": "main",
+   "once": true,
+   "dayMin": 6,
+   "weight": 9,
+   "bg": "dortoir",
+   "sfx": "growl",
+   "roles": {
+    "jadis": {
+     "id": "jadis"
+    },
+    "peureux": {
+     "cond": "tag(x,'horreur') || tag(x,'dramatique') || tag(x,'confiante') || tag(x,'bruyant')",
+     "pick": "random"
+    }
+   },
+   "speaker": "peureux",
+   "expr": "panique",
+   "tags": [
+    "mystere",
+    "bruit",
+    "animal",
+    "humour"
+   ],
+   "text": [
+    "3 h du matin. Une voix inconnue résonne dans le dortoir : un grognement rauque, puis « Grrr…? ».",
+    "{peureux} hurle, réveille tout le monde, et se barricade derrière un matelas. Dix-huit personnes en pyjama, lampes braquées… sur la cage de Jadis."
+   ],
+   "choices": [
+    {
+     "label": "« Où as-tu entendu ça, Jadis ? »",
+     "cond": "st(monstre) == \"cache\"",
+     "effects": "arc(\"monstre\") = max(arc(\"monstre\"), 1); schedule(\"mon_traces\", 2)",
+     "text": "Jadis tourne la tête vers la grille d'aération et répète le grognement. Elle l'a entendu là. Plusieurs fois. Frisson général.",
+     "speaker": "jadis",
+     "expr": "mefiant",
+     "tags": [
+      "enquete",
+      "monstre"
+     ]
+    },
+    {
+     "label": "Couvrir la cage et tout le monde au lit",
+     "effects": "morale += 2; mood(peureux) -= 1",
+     "text": "Jadis proteste : « MY BOY ! » sous sa couverture. Le dortoir finit par rire. Puis par dormir.",
+     "expr": "hilare",
+     "tags": [
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jadis_temoin",
+   "title": "La perruche sait tout",
+   "cat": "main",
+   "prio": 1,
+   "once": true,
+   "dayMin": 8,
+   "weight": 10,
+   "bg": "commune",
+   "sfx": "chirp",
+   "cond": "counter(\"clans\") >= 1 || counter(\"opposition\") >= 1",
+   "roles": {
+    "jadis": {
+     "id": "jadis"
+    },
+    "comploteur": {
+     "cond": "tag(x,'clans') || tag(x,'persuasive') || tag(x,'insolente') || tag(x,'tetu') || tag(x,'vendeur')",
+     "pick": "minrel"
+    },
+    "complice": {
+     "cond": "x != comploteur && rel(x, comploteur) >= 3",
+     "pick": "maxrel:comploteur",
+     "optional": true
+    }
+   },
+   "speaker": "jadis",
+   "expr": "hilare",
+   "tags": [
+    "rumeur",
+    "secret",
+    "conflit",
+    "animal"
+   ],
+   "text": [
+    "Au petit-déjeuner, Jadis gonfle ses plumes et déclame, avec la voix exacte de {comploteur} : « Ce soir, on vote contre {hero}. {complice?Toi} et moi, on a la majorité. »",
+    "Silence total. {comploteur} lâche sa cuillère : « Je n'ai JAMAIS dit ça ! Enfin… pas comme ça. »"
+   ],
+   "choices": [
+    {
+     "label": "Enquêter avant d'accuser",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 6
+     },
+     "success": {
+      "text": "Tu retrouves les notes du complot dans la poche de {comploteur}. Mais tu choisis de lui parler en privé. {comploteur|Il|Elle} abandonne, gêné{comploteur||e}, et te doit une fière chandelle.",
+      "effects": "rel(comploteur, hero) += 3; counter(\"opposition\") -= 1; counter(\"clans\") -= 1; secret(\"jadis_balance\")",
+      "expr": "mefiant"
+     },
+     "fail": {
+      "text": "Aucune preuve. Le doute empoisonne le bunker pendant des jours.",
+      "effects": "morale -= 4; counter(\"clans\") += 1",
+      "expr": "triste"
+     },
+     "tags": [
+      "enquete"
+     ]
+    },
+    {
+     "label": "Humilier {comploteur} devant tous",
+     "effects": "rel(comploteur, hero) -= 5; memory(comploteur, hero, \"humiliation\"); relAll(comploteur, -1); counter(\"opposition\") += 1",
+     "text": "Tout le monde se tourne contre {comploteur}. Victoire… mais une rancune profonde vient de naître. Jadis répète « humiliation » toute la journée.",
+     "expr": "furieux",
+     "tags": [
+      "humiliation",
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "En rire et réconcilier tout le monde",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 6
+     },
+     "success": {
+      "text": "« Si une perruche peut révéler nos complots, autant arrêter de comploter. » Éclat de rire général, poignées de main. Jadis applaudit avec ses ailes.",
+      "effects": "relm(comploteur, hero) += 3; morale += 6; counter(\"clans\") = 0",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Personne ne rit. La tension monte. On parle de mutinerie à voix basse.",
+      "effects": "morale -= 8",
+      "expr": "panique"
+     },
+     "tags": [
+      "diplomatie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jadis_myboy",
+   "title": "MY BOY à plumes",
+   "cat": "main",
+   "once": true,
+   "dayMin": 5,
+   "weight": 8,
+   "bg": "commune",
+   "roles": {
+    "jadis": {
+     "id": "jadis"
+    },
+    "hatim": {
+     "id": "hatim"
+    }
+   },
+   "speaker": "hatim",
+   "expr": "hilare",
+   "tags": [
+    "humour",
+    "animal",
+    "bruit"
+   ],
+   "text": [
+    [
+     "Hatim passe une heure devant la cage de Jadis : « Répète après moi, MY BOY : MY BOOOY ! »",
+     "Hatim donne des cours de langue à Jadis. Une seule leçon : « MY BOY ».",
+     "Hatim a décidé que Jadis dirait « MY BOY ». Il répète depuis une heure. Jadis le fixe."
+    ],
+    "Jadis le regarde, penche la tête… et lâche un « MY BOOOOY ! » parfait, à un volume qu'on ne pensait pas possible pour un si petit oiseau."
+   ],
+   "choices": [
+    {
+     "label": "Applaudir le duo",
+     "effects": "morale += 6; security -= 2; set(\"jadis_myboy\")",
+     "text": "Désormais, chaque matin, Hatim et Jadis se saluent par un double « MY BOY ». Le bunker a deux réveils. Aucun ne se règle.",
+     "expr": "hilare",
+     "tags": [
+      "humour",
+      "fete"
+     ]
+    },
+    {
+     "label": "« Pas ça, pitié ! »",
+     "effects": "morale += 2; rel(hatim, hero) -= 1",
+     "text": "Trop tard. Jadis a appris. Elle le dira au pire moment, c'est certain.",
+     "speaker": "jadis",
+     "expr": "hilare",
+     "tags": [
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abou_jadis_poursuite",
+   "title": "La grande poursuite",
+   "cat": "main",
+   "once": true,
+   "dayMin": 6,
+   "weight": 8,
+   "bg": "couloir",
+   "roles": {
+    "abou": {
+     "id": "abou"
+    },
+    "jadis": {
+     "id": "jadis"
+    },
+    "meme": {
+     "any": [
+      "martine",
+      "jean_pierre"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "jadis",
+   "expr": "panique",
+   "tags": [
+    "humour",
+    "animal",
+    "chaos"
+   ],
+   "text": [
+    "Jadis s'est échappée de sa cage. Abou l'a vue. Abou court. Jadis vole. Tout le bunker est traversé en dix secondes.",
+    "Une étagère tombe, une soupe se renverse, Jean-Pierre se réveille. {meme?Quelqu'un} crie : « Mon oiseau ! »"
+   ],
+   "choices": [
+    {
+     "label": "Plonger pour attraper Jadis",
+     "check": {
+      "who": "hero",
+      "stat": "physique",
+      "dc": 5
+     },
+     "success": {
+      "text": "Rattrapage parfait en plein vol. Jadis te pince le doigt pour te remercier. Abou s'assoit, déçu.",
+      "effects": "rel(meme, hero) += 3; morale += 3",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Tu plonges. Tu rates. Tu atterris dans la soupe. Jadis se pose sur ta tête. Abou lèche ta soupe.",
+      "effects": "morale += 5; food -= 2",
+      "expr": "panique"
+     },
+     "tags": [
+      "humour"
+     ]
+    },
+    {
+     "label": "Ouvrir une boîte de croquettes",
+     "effects": "food -= 1; attr(abou, \"faim\") -= 4; mood(abou) += 2",
+     "text": "Le bruit des croquettes arrête net la poursuite. Abou oublie la perruche. Jadis rentre dans sa cage en grommelant « MY BOY ».",
+     "expr": "heureux",
+     "tags": [
+      "animal"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "_doc": "Variantes d'épilogue ajoutées à TOUTES les fins (jusqu'à 3, par priorité). Conditions évaluées sur l'état final. Rôles : ami (meilleure relation du héros), rival (pire), leader (chef). text = chaîne ou variantes.",
+ "epilogues": [
+  {
+   "key": "chef_martine",
+   "prio": 5,
+   "cond": "(leader == char(\"martine\")) && leader != hero",
+   "text": "Martine reste cheffe du bunker jusqu'au bout. Plus personne n'ose saler son assiette sans autorisation écrite."
+  },
+  {
+   "key": "chef_clement",
+   "prio": 5,
+   "cond": "(leader == char(\"clement\")) && leader != hero",
+   "text": "Clément, chef jusqu'au dernier jour, termine son mandat par une réunion de bilan. Elle dure quatre heures. Avec diapositives dessinées à la main."
+  },
+  {
+   "key": "chef_caroline",
+   "prio": 5,
+   "cond": "(leader == char(\"caroline\")) && leader != hero",
+   "text": "Sous la direction de Caroline, pas une conserve n'a disparu. Son registre final fait 212 pages. Elle en est très fière."
+  },
+  {
+   "key": "chef_vendeur",
+   "prio": 5,
+   "cond": "(leader == char(\"sacha\") || leader == char(\"maelle\") || leader == char(\"pierre\")) && leader != hero",
+   "text": "{leader} quitte la présidence avec un bénéfice net de quarante biscuits et une réputation discutable."
+  },
+  {
+   "key": "chef_hero",
+   "prio": 6,
+   "cond": "leader == hero",
+   "text": [
+    "Tu as été chef du bunker. On se souviendra de ton mandat. En bien, surtout. Un peu en mal. Beaucoup en anecdotes.",
+    "Ton règne sur le bunker restera dans les mémoires : on parle déjà de « l'ère {hero} »."
+   ]
+  },
+  {
+   "key": "chef_aucun",
+   "prio": 2,
+   "cond": "leader < 0 && arc(\"pouvoir\") >= 1",
+   "text": "Le bunker n'a jamais vraiment eu de chef. Tout le monde décidait, personne n'obéissait. Étrangement, ça a fonctionné."
+  },
+  {
+   "key": "rival_grave",
+   "prio": 4,
+   "cond": "rel(rival, hero) <= -6",
+   "text": [
+    "{rival} et toi ne vous parlez toujours pas. On dit qu'il faudra un autre apocalypse pour vous réconcilier.",
+    "{rival} te tend la main en sortant. Tu hésites. {rival|Il|Elle} la retire. Rendez-vous au prochain repas de famille."
+   ]
+  },
+  {
+   "key": "ami_fort",
+   "prio": 3,
+   "cond": "rel(ami, hero) >= 9",
+   "text": [
+    "{ami} et toi êtes devenus inséparables. Il paraît que c'est ça, la vraie survie.",
+    "{ami} garde précieusement le souvenir de ces trente jours avec toi. Et un biscuit, au cas où."
+   ]
+  },
+  {
+   "key": "chat",
+   "prio": 5,
+   "cond": "flag(\"chat_adopte\")",
+   "text": "Générateur le chat sort du bunker le premier, la queue dressée, comme s'il avait tout organisé."
+  },
+  {
+   "key": "capsule",
+   "prio": 3,
+   "cond": "flag(\"capsule_temporelle\")",
+   "text": "La boîte de lettres est ouverte le jour de la sortie. Tout le monde pleure. Même Caroline. Surtout Caroline."
+  },
+  {
+   "key": "cave",
+   "prio": 3,
+   "cond": "secret(\"cave_1987\") && !flag(\"cave_secrete_cachee\")",
+   "text": "La cave de 1987 devient un lieu de pèlerinage familial. Jean-Pierre y organise un apéro chaque année."
+  },
+  {
+   "key": "cafe",
+   "prio": 2,
+   "cond": "flag(\"cafe_retrouve\")",
+   "text": "Le dernier paquet de café, retrouvé, a été bu jusqu'à la dernière goutte. On en parle comme d'une relique."
+  },
+  {
+   "key": "potager",
+   "prio": 3,
+   "cond": "flag(\"potager_recolte\")",
+   "text": "Nathalie emporte ses plants de tomates à la surface. Gérard (la tomate) a une descendance."
+  },
+  {
+   "key": "reveillon",
+   "prio": 3,
+   "cond": "flag(\"reveillon_reussi\")",
+   "text": "Chaque 31 décembre, la famille refera le réveillon du bunker. Avec des conserves, par tradition."
+  },
+  {
+   "key": "ordi_off",
+   "prio": 2,
+   "cond": "secret(\"algo_moral\")",
+   "text": "L'ordinateur du bunker, débranché, trône dans un coin. Quelqu'un a collé dessus : « Le moral n'est pas une variable »."
+  },
+  {
+   "key": "secrets_nombreux",
+   "prio": 2,
+   "cond": "1 == 1",
+   "text": [
+    "Le bunker garde encore bien des secrets. La prochaine fois, peut-être…",
+    "Certains mystères du bunker n'ont pas été résolus. Ils attendront la prochaine partie."
+   ]
+  },
+  {
+   "key": "bouton",
+   "prio": 2,
+   "cond": "secret(\"bouton_rouge\")",
+   "text": "Le bouton rouge d'Éric est démonté et offert à un musée imaginaire. Personne n'a jamais su à quoi il servait vraiment."
+  },
+  {
+   "key": "marche_noir",
+   "prio": 2,
+   "cond": "counter(\"influence_mn\") >= 3",
+   "text": "La boutique de luxe de Sacha a survécu à l'apocalypse. Elle ouvrira bientôt une succursale à la surface."
+  },
+  {
+   "key": "faim",
+   "prio": 2,
+   "cond": "food < 15",
+   "text": "Les derniers jours ont été maigres. Le premier repas à la surface est englouti en quatre minutes."
+  },
+  {
+   "key": "moral_top",
+   "prio": 2,
+   "cond": "morale >= 85",
+   "text": "Le moral n'a jamais été aussi haut. On entend encore rire Nathalie depuis l'autre bout de la vallée."
+  },
+  {
+   "key": "blesses",
+   "prio": 1,
+   "cond": "status(hero, 'blesse') == 1",
+   "text": "Tu sors du bunker avec un bandage et une histoire à raconter. Elle sera de plus en plus héroïque au fil des années."
+  },
+  {
+   "key": "lise_resistance",
+   "prio": 2,
+   "cond": "seen(\"pouvoir_resistance\")",
+   "text": "Lise garde le drapeau de la résistance des couvertures. Une chaussette. Elle compte l'encadrer."
+  },
+  {
+   "key": "photo",
+   "prio": 4,
+   "cond": "flag(\"photo_famille\")",
+   "text": [
+    "La photo de famille prise devant le générateur est développée des mois plus tard. Elle trône dans le salon de chacun.",
+    "Sur la photo de famille, Hatim a les yeux fermés et Martine fait semblant de ne pas sourire. Elle est parfaite."
+   ]
+  },
+  {
+   "key": "noms",
+   "prio": 4,
+   "cond": "flag(\"noms_graves\")",
+   "text": "Les dix-huit noms gravés sur la porte du bunker y sont toujours. Quelqu'un a ajouté, plus tard : « Et un chat. »"
+  },
+  {
+   "key": "ciel",
+   "prio": 3,
+   "cond": "flag(\"vu_le_ciel\")",
+   "text": "Personne n'a oublié le premier bout de ciel aperçu par la porte entrouverte. Ni l'oiseau."
+  },
+  {
+   "key": "tournesol",
+   "prio": 3,
+   "cond": "flag(\"tournesol\")",
+   "text": "Le tournesol du bunker est replanté à la surface. Il fait maintenant deux mètres. Il s'appelle Gérard III."
+  },
+  {
+   "key": "repas_final",
+   "prio": 3,
+   "cond": "flag(\"repas_final\")",
+   "text": "Le grand repas du dernier jour reste dans les mémoires : raviolis, petits pois, et un discours de Jean-Pierre qui a duré plus longtemps que le repas."
+  },
+  {
+   "key": "reserve_laissee",
+   "prio": 3,
+   "cond": "flag(\"reserve_laissee\")",
+   "text": "Des mois plus tard, d'autres survivants trouvent la caisse laissée dans le bunker. Et le mot sur le bouton rouge. Ils n'y ont pas touché. Enfin, presque."
+  },
+  {
+   "key": "monstre_gardien",
+   "prio": 6,
+   "cond": "flag(\"monstre_gardien\") && !flag(\"monstre_famille\")",
+   "text": "Gros Grrr, le gardien de 1987, est resté veiller sur le bunker. On dit qu'il garde encore la porte, une gamelle de biscuits à ses pieds."
+  },
+  {
+   "key": "monstre_famille",
+   "prio": 6,
+   "cond": "flag(\"monstre_famille\")",
+   "text": "Gros Grrr est sorti avec la famille. Les voisins ont eu peur la première semaine. Maintenant, il garde les poules."
+  },
+  {
+   "key": "monstre_apprivoise",
+   "prio": 5,
+   "cond": "st(monstre) == \"present\" && !flag(\"monstre_gardien\") && !flag(\"monstre_famille\")",
+   "text": "La créature des murs, apprivoisée, a suivi la famille jusqu'à la sortie. Elle a choisi de rester à l'entrée du bunker. C'est chez elle."
+  },
+  {
+   "key": "monstre_hostile",
+   "prio": 5,
+   "cond": "st(monstre) == \"hostile\"",
+   "text": "La nuit, on entend encore gronder sous le bunker abandonné. Personne n'y retournera jamais."
+  },
+  {
+   "key": "monstre_inconnu",
+   "prio": 2,
+   "cond": "!flag(\"connu_monstre\") && arc(\"monstre\") >= 1",
+   "text": "Personne n'a jamais su ce qui grattait dans les murs. En partant, quelqu'un a laissé un biscuit devant la grille. Par politesse."
+  },
+  {
+   "key": "abou",
+   "prio": 4,
+   "cond": "attr(abou, \"confiance\") >= 8",
+   "text": [
+    "Abou est sorti le premier, a reniflé l'air libre, et s'est roulé dans la première flaque venue. Il n'a jamais été aussi heureux.",
+    "Abou a gardé de l'apocalypse une seule habitude : réclamer une ration à dix-huit personnes différentes."
+   ]
+  },
+  {
+   "key": "jadis",
+   "prio": 3,
+   "cond": "flag(\"jadis_myboy\")",
+   "text": "Jadis crie toujours « MY BOY ! » chaque matin. Hatim lui répond. Les voisins ont déménagé."
+  },
+  {
+   "key": "contamine_famille",
+   "prio": 5,
+   "cond": "flag(\"contamine_famille\")",
+   "text": "Le Contaminé fait désormais partie de la famille. Ses traces vertes n'ont jamais disparu. Il raconte qu'elles brillent quand il est heureux. Elles brillent tout le temps."
+  },
+  {
+   "key": "leonie_alliee",
+   "prio": 4,
+   "cond": "flag(\"leonie_alliee\")",
+   "text": "Dr Léonie Rivière a publié « Survivre à sa famille : étude de terrain ». Martine exige des droits d'auteur."
+  },
+  {
+   "key": "bunker_autonome",
+   "prio": 4,
+   "cond": "flag(\"bunker_autonome\")",
+   "text": "Grâce à l'invention de Léonie, le bunker produit son énergie tout seul. Il éclaire encore la vallée la nuit."
+  },
+  {
+   "key": "broc_ami",
+   "prio": 3,
+   "cond": "flag(\"broc_ami\") || flag(\"carte_region\")",
+   "text": "Le Brocanteur passe parfois voir la famille. Il apporte toujours « une affaire exceptionnelle ». Personne n'achète. Tout le monde l'attend."
+  }
+ ]
+}

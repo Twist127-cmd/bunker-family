@@ -1,0 +1,9 @@
+CONFIG_IDF_TARGET="esp32c6"
+# Flash 16 Mo (W25Q128, confirmée par esptool le 01/12/2026)
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_FREERTOS_HZ=1000
+# esp_codec_dev : utiliser le nouveau pilote I2C maître (comme le firmware d'usine Waveshare)
+CONFIG_CODEC_I2C_BACKWARD_COMPATIBLE=n

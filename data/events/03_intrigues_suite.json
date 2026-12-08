@@ -1,0 +1,1487 @@
+{
+ "events": [
+  {
+   "id": "exp_toit",
+   "title": "Un objet brille sur le toit",
+   "cat": "main",
+   "arc": "expedition",
+   "prio": 1,
+   "once": true,
+   "dayMin": 5,
+   "bg": "toit",
+   "roles": {
+    "casse_cou": {
+     "any": [
+      "xavier",
+      "louis",
+      "antonin",
+      "lise"
+     ],
+     "pick": "random"
+    },
+    "prudent": {
+     "any": [
+      "caroline",
+      "martine",
+      "clement"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "casse_cou",
+   "expr": "heureux",
+   "tags": [
+    "sortie",
+    "risque"
+   ],
+   "text": [
+    "Par le périscope : quelque chose brille sur le toit irradié.",
+    "{casse_cou} a déjà mis ses chaussures : « Petite excursion sans danger ! » {prudent?Quelqu'un} se masse les tempes."
+   ],
+   "choices": [
+    {
+     "label": "Laisser {casse_cou} y aller",
+     "check": {
+      "who": "casse_cou",
+      "stat": "physique",
+      "dc": 6
+     },
+     "effects": "arc(\"expedition\") = 1",
+     "success": {
+      "text": "{casse_cou} revient en héros, avec un carton de pièces détachées !",
+      "effects": "item(\"pieces\") += 1; morale += 4; rel(casse_cou, hero) += 2",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "{casse_cou} revient avec une cheville tordue… et un enjoliveur. Ce qui brillait.",
+      "effects": "injure(casse_cou, 3); item(\"bibelot\") += 1",
+      "expr": "triste"
+     },
+     "tags": [
+      "sortie",
+      "confiance"
+     ]
+    },
+    {
+     "label": "L'accompagner",
+     "check": {
+      "who": "hero",
+      "stat": "physique",
+      "dc": 6,
+      "bonus": 10
+     },
+     "effects": "arc(\"expedition\") = 1; relm(casse_cou, hero) += 2",
+     "success": {
+      "text": "À deux, c'est facile : des pièces détachées et des piles !",
+      "effects": "item(\"pieces\") += 1; item(\"piles\") += 1",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Tu glisses sur une tôle. {casse_cou} te rattrape de justesse. Mal au dos.",
+      "effects": "hp(hero) -= 3",
+      "expr": "panique"
+     },
+     "tags": [
+      "sortie"
+     ]
+    },
+    {
+     "label": "Sauver le coup",
+     "skill": "rescue",
+     "effects": "arc(\"expedition\") = 1; item(\"pieces\") += 1; item(\"piles\") += 1; morale += 4",
+     "text": "« Je m'en occupe ! » Aller-retour éclair, butin complet, zéro égratignure. Pour une fois.",
+     "expr": "hilare",
+     "tags": [
+      "sortie"
+     ]
+    },
+    {
+     "label": "Interdire la sortie",
+     "effects": "arc(\"expedition\") = 1; rel(casse_cou, hero) -= 2; rel(prudent, hero) += 2; schedule(\"exp_fugue\", 2)",
+     "text": "{casse_cou} retire ses chaussures. Très lentement. En te fixant.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence",
+      "autoritaire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exp_fugue",
+   "title": "Partie sans prévenir",
+   "cat": "main",
+   "arc": "expedition",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "sas",
+   "cond": "rel(casse_cou, hero) < 5",
+   "roles": {
+    "casse_cou": {
+     "any": [
+      "xavier",
+      "louis",
+      "antonin",
+      "lise"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "casse_cou",
+   "expr": "heureux",
+   "tags": [
+    "sortie"
+   ],
+   "text": [
+    "Le lit de {casse_cou} est vide. Un mot : « Partie chercher le truc qui brille. Bisous. »",
+    "Deux heures plus tard, on frappe."
+   ],
+   "choices": [
+    {
+     "label": "Ouvrir",
+     "check": {
+      "who": "casse_cou",
+      "stat": "chance",
+      "dc": 5
+     },
+     "success": {
+      "text": "{casse_cou} revient avec des pièces et un immense sourire.",
+      "effects": "item(\"pieces\") += 1; morale += 2",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "{casse_cou} revient boitant, les mains vides. « Ça valait le coup. » Non.",
+      "effects": "injure(casse_cou, 2); morale -= 3",
+      "expr": "triste"
+     }
+    }
+   ]
+  },
+  {
+   "id": "exp_derniere_chance",
+   "title": "L'expédition de la dernière chance",
+   "cat": "crisis",
+   "arc": "expedition",
+   "prio": 3,
+   "once": true,
+   "dayMin": 7,
+   "bg": "dehors",
+   "cond": "food < 18 || water < 18",
+   "roles": {
+    "coureur": {
+     "cond": "stat(x,'physique') >= 7",
+     "pick": "max:physique"
+    },
+    "cerveau": {
+     "cond": "x != coureur && stat(x,'intelligence') >= 6",
+     "pick": "max:intelligence",
+     "optional": true
+    }
+   },
+   "speaker": "coureur",
+   "expr": "mefiant",
+   "tags": [
+    "sortie",
+    "crise",
+    "risque"
+   ],
+   "text": [
+    "Les réserves sont au plus bas. Il faut sortir. Vraiment sortir.",
+    "{coureur} se porte volontaire. {cerveau?Quelqu'un} trace un itinéraire sur un ticket de caisse."
+   ],
+   "choices": [
+    {
+     "label": "Envoyer {coureur} et {cerveau}",
+     "cond": "bound(cerveau)",
+     "check": {
+      "who": "coureur",
+      "stat": "physique",
+      "dc": 5,
+      "bonus": 10
+     },
+     "effects": "arc(\"expedition\") = 2",
+     "success": {
+      "text": "Ils reviennent chargés : eau, conserves, et une histoire incroyable.",
+      "effects": "food += 28; water += 28; morale += 6",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Ils reviennent avec la moitié du butin. Et {coureur} boite.",
+      "effects": "food += 14; water += 14; injure(coureur, 3)",
+      "expr": "triste"
+     },
+     "tags": [
+      "sortie"
+     ]
+    },
+    {
+     "label": "Y aller toi-même",
+     "check": {
+      "who": "hero",
+      "stat": "physique",
+      "dc": 6
+     },
+     "effects": "arc(\"expedition\") = 2",
+     "success": {
+      "text": "Tu reviens en héros, les bras pleins.",
+      "effects": "food += 24; water += 24; relAll(hero, 2)",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Tu reviens avec une belle entaille, mais pas les mains vides.",
+      "effects": "food += 10; water += 10; injure(hero, 4)",
+      "expr": "panique"
+     },
+     "tags": [
+      "sortie",
+      "courage"
+     ]
+    },
+    {
+     "label": "Course éclair",
+     "skill": "scavenge",
+     "effects": "food += 22; water += 22",
+     "text": "« Deux minutes, je reviens ! » Et pour une fois, tout est sur la liste.",
+     "expr": "hilare",
+     "tags": [
+      "sortie"
+     ]
+    },
+    {
+     "label": "Rationner encore plus",
+     "effects": "food += 6; water += 6; morale -= 10",
+     "text": "Demi-rations pour tous. Le bunker devient très, très grognon.",
+     "expr": "triste",
+     "tags": [
+      "autoritaire",
+      "economie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tunnel_bruits",
+   "title": "Des bruits sous le plancher",
+   "cat": "main",
+   "arc": "tunnel",
+   "prio": 2,
+   "once": true,
+   "bg": "couloir",
+   "cond": "flag(\"piece_ouverte\") || flag(\"indice_tunnel\")",
+   "roles": {
+    "peureuse": {
+     "any": [
+      "marie",
+      "lise",
+      "valerie",
+      "maelle"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "explorateur": {
+     "cond": "stat(x,'physique') >= 7 || tag(x,'casse_cou')",
+     "pick": "max:physique",
+     "optional": true
+    }
+   },
+   "speaker": "peureuse",
+   "expr": "panique",
+   "tags": [
+    "mystere",
+    "tunnel"
+   ],
+   "text": [
+    "Une trappe sous le tapis du couloir. Dessous, un tunnel qui file vers le nord.",
+    "{peureuse?Quelqu'un} : « Dans les films, ils meurent TOUS ici. » {explorateur?Quelqu'un} allume déjà une lampe."
+   ],
+   "choices": [
+    {
+     "label": "Explorer avec {explorateur}",
+     "cond": "bound(explorateur)",
+     "check": {
+      "who": "explorateur",
+      "stat": "physique",
+      "dc": 6
+     },
+     "effects": "arc(\"tunnel\") = 1",
+     "success": {
+      "text": "Le tunnel mène à un second abri, rempli de bidons d'eau !",
+      "effects": "arc(\"tunnel\") = 2; water += 20; set(\"second_refuge\")",
+      "expr": "heureux",
+      "speaker": "explorateur"
+     },
+     "fail": {
+      "text": "Éboulement ! {explorateur} s'en sort, couvert de poussière et d'égratignures.",
+      "effects": "injure(explorateur, 2); schedule(\"tunnel_retour\", 3)",
+      "expr": "panique",
+      "speaker": "explorateur"
+     },
+     "tags": [
+      "sortie",
+      "risque"
+     ]
+    },
+    {
+     "label": "Sceller la trappe",
+     "effects": "arc(\"tunnel\") = 9; security += 8",
+     "text": "Une plaque soudée, trois verrous. Si quelque chose vient d'en bas, il frappera.",
+     "expr": "neutre",
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Envoyer Marie filmer",
+     "cond": "present(marie) && !heroIs('marie')",
+     "effects": "arc(\"tunnel\") = 1; schedule(\"tunnel_retour\", 2); rel(marie, hero) += 1",
+     "text": "Marie part avec une lampe et un téléphone sans réseau « pour la preuve ». Elle revient en courant.",
+     "expr": "hilare",
+     "tags": [
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tunnel_retour",
+   "title": "Le tunnel, deuxième essai",
+   "cat": "main",
+   "arc": "tunnel",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "couloir",
+   "roles": {},
+   "tags": [
+    "tunnel"
+   ],
+   "text": [
+    "La poussière est retombée. Le tunnel semble plus sûr, maintenant.",
+    "Au bout, une faible lumière."
+   ],
+   "choices": [
+    {
+     "label": "Y aller prudemment",
+     "check": {
+      "who": "hero",
+      "stat": "sang_froid",
+      "dc": 5
+     },
+     "success": {
+      "text": "Un second refuge ! Des bidons d'eau et des couvertures.",
+      "effects": "arc(\"tunnel\") = 2; water += 18; set(\"second_refuge\")",
+      "expr": "surpris"
+     },
+     "fail": {
+      "text": "Tu fais demi-tour au premier bruit. Ce n'était qu'un rat. Un gros rat.",
+      "effects": "morale -= 2",
+      "expr": "panique"
+     }
+    },
+    {
+     "label": "Abandonner",
+     "effects": "arc(\"tunnel\") = 9",
+     "text": "Le tunnel restera un mystère.",
+     "expr": "neutre"
+    }
+   ]
+  },
+  {
+   "id": "tunnel_fuite",
+   "title": "Partir par le tunnel ?",
+   "cat": "main",
+   "arc": "tunnel",
+   "prio": 2,
+   "once": true,
+   "dayMin": 18,
+   "bg": "couloir",
+   "cond": "flag(\"second_refuge\")",
+   "roles": {
+    "aventurier": {
+     "cond": "tag(x,'casse_cou') || tag(x,'independante') || tag(x,'rapide')",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "aventurier",
+   "expr": "heureux",
+   "tags": [
+    "tunnel",
+    "espoir"
+   ],
+   "text": [
+    "Le second refuge débouche sur une vallée épargnée. On voit des arbres. Des vrais.",
+    "{aventurier?Quelqu'un} : « On part tous. Maintenant. Avant que le bunker nous rende fous. »"
+   ],
+   "choices": [
+    {
+     "label": "Partir tous par le tunnel",
+     "req": "morale >= 35 && food >= 15",
+     "reqText": "Moral (35) ou vivres (15) insuffisants",
+     "effects": "endGame(\"fuite_tunnel\")",
+     "text": "La famille s'engouffre dans le tunnel, en file indienne, Martine en tête avec sa casserole.",
+     "expr": "hilare",
+     "tags": [
+      "espoir"
+     ]
+    },
+    {
+     "label": "Garder le tunnel comme route de ravitaillement",
+     "effects": "food += 15; water += 15; set(\"route_tunnel\")",
+     "text": "Le tunnel devient la route des courses. Moins romantique, plus pratique.",
+     "expr": "heureux",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ordi_demarre",
+   "title": "L'ordinateur du bunker",
+   "cat": "main",
+   "arc": "ordinateur",
+   "prio": 1,
+   "once": true,
+   "dayMin": 8,
+   "bg": "radio",
+   "sfx": "computer",
+   "roles": {
+    "geek": {
+     "any": [
+      "hatim",
+      "clement",
+      "eric",
+      "caroline"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "geek",
+   "expr": "hilare",
+   "tags": [
+    "technique",
+    "ordinateur"
+   ],
+   "text": [
+    "{geek} a rallumé un vieil ordinateur militaire. L'écran vert affiche : « GESTIONNAIRE DE SURVIE OPTIMAL. »",
+    "Il promet de réduire la consommation. « Les émotions sont une perte d'énergie », ajoute-t-il."
+   ],
+   "choices": [
+    {
+     "label": "Lui confier la gestion",
+     "effects": "arc(\"ordinateur\") = 1; set(\"ordinateur_actif\"); rel(geek, hero) += 2",
+     "text": "Rations calculées au gramme. Douches minutées. Le moral, lui, n'est pas une variable prise en compte.",
+     "expr": "heureux",
+     "tags": [
+      "technique",
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Juste les conseils, pas le pouvoir",
+     "effects": "arc(\"ordinateur\") = 1; food += 6; water += 6",
+     "text": "L'ordinateur trouve 6 rations perdues dans les calculs. Puis on l'éteint.",
+     "expr": "neutre",
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Débrancher immédiatement",
+     "effects": "arc(\"ordinateur\") = 9; rel(geek, hero) -= 2",
+     "text": "Tu as vu des films. Tu sais comment ça finit.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ordi_controle",
+   "title": "L'algorithme est formel",
+   "cat": "main",
+   "arc": "ordinateur",
+   "prio": 2,
+   "once": true,
+   "bg": "radio",
+   "sfx": "computer",
+   "cond": "flag(\"ordinateur_actif\") && counter(\"ordinateur\") >= 4",
+   "roles": {
+    "geek": {
+     "any": [
+      "hatim",
+      "clement",
+      "eric",
+      "caroline"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "victime": {
+     "cond": "tag(x,'fetard') || tag(x,'bavard') || tag(x,'confort')",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "victime",
+   "expr": "furieux",
+   "tags": [
+    "ordinateur",
+    "autoritaire"
+   ],
+   "text": [
+    "L'ordinateur a supprimé l'apéro, les blagues et les câlins : « Inefficaces. »",
+    "Il propose d'attribuer les lits par ordre d'utilité. {victime?Quelqu'un} finit tout en bas du classement."
+   ],
+   "choices": [
+    {
+     "label": "Le débrancher (au bon moment)",
+     "effects": "arc(\"ordinateur\") = 2; unset(\"ordinateur_actif\"); morale += 10; secret(\"algo_moral\")",
+     "text": "Écran noir. Le bunker respire. L'apéro est rétabli dans la minute.",
+     "expr": "hilare",
+     "tags": [
+      "liberte"
+     ]
+    },
+    {
+     "label": "Le laisser faire, c'est efficace",
+     "effects": "arc(\"ordinateur\") = 2; food += 8; water += 8; morale -= 8; counter(\"ordinateur\") += 2",
+     "text": "Efficace. Glacial. On n'entend plus rire personne.",
+     "expr": "triste",
+     "tags": [
+      "autoritaire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "air_odeur",
+   "title": "L'air devient irrespirable",
+   "cat": "main",
+   "arc": "air",
+   "prio": 1,
+   "once": true,
+   "dayMin": 6,
+   "bg": "couloir",
+   "roles": {
+    "soudeur": {
+     "any": [
+      "antonin",
+      "didier",
+      "pierre",
+      "eric"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "soudeur",
+   "expr": "panique",
+   "tags": [
+    "panne",
+    "air"
+   ],
+   "text": [
+    "Une odeur étrange envahit le bunker. Mélange de chou, de chaussette et de catastrophe.",
+    "La ventilation est bouchée. {soudeur} doit ramper dans le conduit… en retenant son repas."
+   ],
+   "choices": [
+    {
+     "label": "Envoyer {soudeur} réparer",
+     "check": {
+      "who": "soudeur",
+      "stat": "bricolage",
+      "dc": 6
+     },
+     "effects": "arc(\"air\") = 1",
+     "success": {
+      "text": "{soudeur} débouche le conduit (un nid de chaussettes). L'air revient. {soudeur} vomit, mais héroïquement.",
+      "effects": "morale += 5; sicken(soudeur); rel(soudeur, hero) += 2; arc(\"air\") = 2",
+      "expr": "triste"
+     },
+     "fail": {
+      "text": "{soudeur} ressort vert. Le conduit est toujours bouché.",
+      "effects": "sicken(soudeur); morale -= 4; schedule(\"air_crise\", 2)",
+      "expr": "panique"
+     },
+     "tags": [
+      "reparation"
+     ]
+    },
+    {
+     "label": "Fabriquer des masques",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 5
+     },
+     "effects": "arc(\"air\") = 1",
+     "success": {
+      "text": "Masques en t-shirts et huile essentielle. On ressemble à des ninjas parfumés.",
+      "effects": "morale += 3; schedule(\"air_crise\", 4)",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Les masques sentent pire que l'air.",
+      "effects": "morale -= 3; schedule(\"air_crise\", 2)",
+      "expr": "triste"
+     }
+    },
+    {
+     "label": "Ouvrir la trappe d'aération extérieure",
+     "effects": "arc(\"air\") = 2; security -= 10; morale += 4",
+     "text": "L'air frais entre. Avec lui, la poussière… et peut-être des oreilles indiscrètes.",
+     "expr": "surpris",
+     "tags": [
+      "risque"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "air_crise",
+   "title": "On étouffe",
+   "cat": "crisis",
+   "arc": "air",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 3,
+   "bg": "couloir",
+   "sfx": "alarm",
+   "roles": {
+    "costaud": {
+     "cond": "stat(x,'physique') >= 6",
+     "pick": "max:physique",
+     "optional": true
+    }
+   },
+   "speaker": "costaud",
+   "expr": "panique",
+   "tags": [
+    "air",
+    "crise"
+   ],
+   "text": [
+    "L'air est épais. Les lampes semblent faiblir. Il faut agir maintenant."
+   ],
+   "choices": [
+    {
+     "label": "Tout le monde au conduit !",
+     "effects": "arc(\"air\") = 2; energy -= 6; morale += 4; allMood(-1)",
+     "text": "Chaîne humaine, seaux de chaussettes : l'air revient. Plus jamais de chou.",
+     "expr": "heureux",
+     "tags": [
+      "collectif"
+     ]
+    },
+    {
+     "label": "Ouvrir la trappe extérieure",
+     "effects": "arc(\"air\") = 2; security -= 12",
+     "text": "Respirer d'abord, s'inquiéter ensuite.",
+     "expr": "triste",
+     "tags": [
+      "risque"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "surv_camera",
+   "title": "Le bunker est surveillé",
+   "cat": "main",
+   "arc": "surveille",
+   "prio": 1,
+   "once": true,
+   "dayMin": 9,
+   "bg": "couloir",
+   "roles": {
+    "geek": {
+     "cond": "tag(x,'informaticien') || tag(x,'techno') || tag(x,'maligne') || tag(x,'curieuse')",
+     "pick": "max:intelligence"
+    }
+   },
+   "speaker": "geek",
+   "expr": "surpris",
+   "tags": [
+    "mystere",
+    "surveillance"
+   ],
+   "text": [
+    "{geek} découvre une caméra oubliée dans un coin du plafond. Son voyant rouge clignote.",
+    "Elle est reliée à un enregistreur. Il y a des heures et des heures d'archives."
+   ],
+   "choices": [
+    {
+     "label": "Regarder les archives",
+     "effects": "arc(\"surveille\") = 1; secret(\"camera_archives\"); schedule(\"surv_chantage\", 3); set(\"archives_vues\")",
+     "text": "On y voit qui vole les biscuits, qui ronfle, qui danse seul la nuit. Dynamite.",
+     "expr": "hilare",
+     "tags": [
+      "curiosite"
+     ]
+    },
+    {
+     "label": "Détruire l'enregistreur",
+     "effects": "arc(\"surveille\") = 9; morale += 3; security += 3",
+     "text": "Certains secrets doivent rester enfouis. Comme cet enregistreur.",
+     "expr": "neutre",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "surv_chantage",
+   "title": "Le maître-chanteur",
+   "cat": "main",
+   "arc": "surveille",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "dortoir",
+   "roles": {
+    "manipulateur": {
+     "cond": "tag(x,'maligne') || tag(x,'clans') || tag(x,'vendeur') || tag(x,'persuasive')",
+     "pick": "random"
+    }
+   },
+   "speaker": "manipulateur",
+   "expr": "mefiant",
+   "tags": [
+    "chantage",
+    "conflit"
+   ],
+   "text": [
+    "{manipulateur} a copié une cassette. « Je sais qui a mangé le dessert de Martine. Ça vaut combien ? »",
+    "Le bunker retient son souffle. Surtout le coupable."
+   ],
+   "choices": [
+    {
+     "label": "Payer en conserves",
+     "effects": "food -= 8; rel(manipulateur, hero) += 1; counter(\"influence_mn\") += 1",
+     "text": "Le silence a un prix. Huit boîtes.",
+     "expr": "triste",
+     "tags": [
+      "egoiste"
+     ]
+    },
+    {
+     "label": "Tout révéler publiquement",
+     "effects": "morale -= 4; relAll(manipulateur, -3); arc(\"surveille\") = 2",
+     "text": "Toutes les cassettes en projection publique. Gêne collective, puis fou rire. Le chantage tombe à l'eau.",
+     "expr": "hilare",
+     "tags": [
+      "honnete"
+     ]
+    },
+    {
+     "label": "Rumeur contre rumeur",
+     "skill": "rumor",
+     "effects": "arc(\"surveille\") = 2; rel(manipulateur, hero) -= 2",
+     "text": "« On m'a dit que la cassette était truquée… » Le chantage s'effondre.",
+     "expr": "mefiant",
+     "tags": [
+      "rumeur"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chambres_repartition",
+   "title": "La guerre des chambres",
+   "cat": "main",
+   "arc": "chambres",
+   "prio": 1,
+   "once": true,
+   "dayMin": 2,
+   "bg": "dortoir",
+   "roles": {
+    "ronfleur": {
+     "any": [
+      "jean_pierre",
+      "didier",
+      "eric",
+      "hatim"
+     ],
+     "pick": "random"
+    },
+    "sensible": {
+     "cond": "tag(x,'batterie_sociale') || tag(x,'ado') || tag(x,'confort') || tag(x,'ordre')",
+     "pick": "random"
+    }
+   },
+   "speaker": "sensible",
+   "expr": "furieux",
+   "tags": [
+    "conflit",
+    "chambres"
+   ],
+   "text": [
+    "Il faut répartir les lits. {ronfleur} ronfle comme un générateur diesel.",
+    "{sensible} refuse catégoriquement de dormir à moins de dix mètres."
+   ],
+   "choices": [
+    {
+     "label": "{sensible} près de {ronfleur} (formation de caractère)",
+     "effects": "arc(\"chambres\") = 1; rel(sensible, hero) -= 3; mood(sensible) -= 2; schedule(\"chambres_amitie\", 4)",
+     "text": "Première nuit : cauchemar. Deuxième nuit : bouchons d'oreilles en mie de pain.",
+     "expr": "furieux",
+     "tags": [
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Isoler {ronfleur} dans la réserve",
+     "effects": "arc(\"chambres\") = 1; rel(ronfleur, hero) -= 2; rel(sensible, hero) += 2; morale += 2",
+     "text": "{ronfleur} dort avec les conserves. Les conserves ne se plaignent pas.",
+     "expr": "heureux",
+     "tags": [
+      "choix_camp"
+     ]
+    },
+    {
+     "label": "Tirage au sort pour tout le monde",
+     "effects": "arc(\"chambres\") = 1; morale += 1; schedule(\"chambres_amitie\", 3)",
+     "text": "Le hasard crée des couples improbables. On verra.",
+     "expr": "surpris",
+     "tags": [
+      "hasard"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chambres_amitie",
+   "title": "Amitié inattendue",
+   "cat": "main",
+   "arc": "chambres",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "dortoir",
+   "roles": {
+    "a": {
+     "cond": "true",
+     "pick": "random"
+    },
+    "b": {
+     "cond": "x != a && rel(x, a) <= 2",
+     "pick": "minrel:a"
+    }
+   },
+   "speaker": "a",
+   "expr": "hilare",
+   "tags": [
+    "amitie",
+    "chambres"
+   ],
+   "text": [
+    "Surprise : {a} et {b}, voisins de lit forcés, ont passé la nuit à rire sous les couvertures.",
+    "Ils ont même inventé un langage secret."
+   ],
+   "choices": [
+    {
+     "label": "Les laisser tranquilles",
+     "effects": "relm(a, b) += 4; morale += 3",
+     "text": "Une amitié est née. Le bunker a ses miracles.",
+     "expr": "hilare",
+     "tags": [
+      "amitie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frigo_cadenas",
+   "title": "Le réfrigérateur interdit",
+   "cat": "main",
+   "arc": "frigo",
+   "prio": 1,
+   "once": true,
+   "dayMin": 4,
+   "bg": "cuisine",
+   "roles": {
+    "gardienne": {
+     "any": [
+      "martine",
+      "caroline",
+      "valerie"
+     ],
+     "pick": "random"
+    },
+    "gourmand": {
+     "cond": "tag(x,'fetard') || tag(x,'ado') || tag(x,'confort')",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "gardienne",
+   "expr": "mefiant",
+   "tags": [
+    "mystere",
+    "nourriture"
+   ],
+   "text": [
+    "Un petit frigo cadenassé trône dans la cuisine. {gardienne} en garde la clé autour du cou.",
+    "« Ce qu'il y a dedans ? Ça ne te regarde pas. » {gourmand?Quelqu'un} rôde autour depuis trois jours."
+   ],
+   "choices": [
+    {
+     "label": "Respecter le mystère",
+     "effects": "arc(\"frigo\") = 1; rel(gardienne, hero) += 2; schedule(\"frigo_ouvert\", 6)",
+     "text": "Le frigo garde son secret. Le bunker garde sa curiosité.",
+     "expr": "heureux",
+     "tags": [
+      "respect"
+     ]
+    },
+    {
+     "label": "Chercher le code",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 6
+     },
+     "effects": "arc(\"frigo\") = 1",
+     "success": {
+      "text": "Le code est la date de naissance du premier chat de la famille. Logique.",
+      "effects": "schedule(\"frigo_ouvert\", 1)",
+      "expr": "mefiant"
+     },
+     "fail": {
+      "text": "La gardienne te surprend accroupi devant le frigo. Gêne.",
+      "effects": "rel(gardienne, hero) -= 3",
+      "expr": "panique"
+     },
+     "tags": [
+      "curiosite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frigo_ouvert",
+   "title": "Ce qu'il y avait dans le frigo",
+   "cat": "main",
+   "arc": "frigo",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "cuisine",
+   "sfx": "secret",
+   "roles": {
+    "gardienne": {
+     "any": [
+      "martine",
+      "caroline",
+      "valerie"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "gardienne",
+   "expr": "hilare",
+   "tags": [
+    "nourriture",
+    "fete"
+   ],
+   "text": [
+    "Le frigo s'ouvre enfin. Dedans : une bûche de Noël. Intacte. Sauvée du monde d'avant.",
+    "{gardienne} : « C'était pour un jour où on en aurait vraiment besoin. »"
+   ],
+   "choices": [
+    {
+     "label": "La manger maintenant, tous ensemble",
+     "effects": "arc(\"frigo\") = 2; morale += 14; secret(\"frigo_dessert\"); allMood(2)",
+     "text": "Une part fine comme une feuille. La meilleure bûche de l'histoire.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "partage"
+     ]
+    },
+    {
+     "label": "La garder pour le réveillon ou un coup dur",
+     "effects": "arc(\"frigo\") = 2; item(\"buche\") += 1; secret(\"frigo_dessert\")",
+     "text": "Le frigo se referme. Mais maintenant, tout le monde sait.",
+     "expr": "heureux",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "secret_dictaphone",
+   "title": "Le secret de famille",
+   "cat": "main",
+   "arc": "secret_famille",
+   "prio": 2,
+   "once": true,
+   "bg": "piece",
+   "cond": "secret(\"cave_1987\") || secret(\"dictaphone\")",
+   "roles": {
+    "papi": {
+     "any": [
+      "jean_pierre",
+      "martine"
+     ],
+     "optional": true
+    }
+   },
+   "speaker": "papi",
+   "expr": "triste",
+   "tags": [
+    "secret",
+    "famille"
+   ],
+   "text": [
+    "Dans le carnet de 1987, une dernière page : « Si un jour la famille doit vivre ici, qu'elle sache que nous l'avons préparé pour elle. Et pour l'apéro. »",
+    "{papi?Quelqu'un} essuie une larme. Ou une poussière. Ou les deux."
+   ],
+   "choices": [
+    {
+     "label": "Lire la page à voix haute",
+     "effects": "arc(\"secret_famille\") = 2; morale += 10; allMood(2); relAll(papi, 2)",
+     "text": "Le bunker n'est plus une prison. C'est un cadeau de famille. Bizarre, mais un cadeau.",
+     "expr": "heureux",
+     "tags": [
+      "famille"
+     ]
+    },
+    {
+     "label": "Garder la page pour toi",
+     "effects": "arc(\"secret_famille\") = 1; item(\"page_carnet\") += 1",
+     "text": "Certains mots sont trop précieux pour un bunker bruyant.",
+     "expr": "triste"
+    }
+   ]
+  },
+  {
+   "id": "crise_faim",
+   "title": "La faim",
+   "cat": "crisis",
+   "prio": 3,
+   "cooldown": 5,
+   "dayMin": 4,
+   "bg": "cuisine",
+   "cond": "food <= 15",
+   "roles": {
+    "cheffe": {
+     "any": [
+      "martine",
+      "nathalie",
+      "valerie"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "affame": {
+     "cond": "tag(x,'fetard') || tag(x,'impulsif') || tag(x,'presse')",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "affame",
+   "expr": "panique",
+   "tags": [
+    "faim",
+    "crise",
+    "nourriture"
+   ],
+   "text": [
+    [
+     "Les étagères sont presque vides. Les estomacs grondent plus fort que le générateur.",
+     "Il reste trois boîtes, un demi-paquet de riz et une olive. Une seule olive.",
+     "Le dîner d'hier : une soupe d'eau tiède « parfumée au souvenir de légumes ».",
+     "On a vu quelqu'un lécher le couvercle d'une conserve. On ne dira pas qui."
+    ],
+    [
+     "{affame?Quelqu'un} lorgne sur la nourriture du chat imaginaire.",
+     "{affame?Quelqu'un} demande, très sérieusement, si le carton se cuisine.",
+     "{affame?Quelqu'un} rêve à voix haute de raclette. C'est cruel pour tout le monde."
+    ]
+   ],
+   "choices": [
+    {
+     "label": "Soupe de survie",
+     "cond": "bound(cheffe)",
+     "effects": "food += 6; morale += 6; rel(cheffe, hero) += 1",
+     "text": "{cheffe} fait une soupe avec trois croûtons et un souvenir. Miracle.",
+     "expr": "heureux",
+     "speaker": "cheffe",
+     "tags": [
+      "nourriture"
+     ]
+    },
+    {
+     "label": "Soupe miracle",
+     "skill": "cook",
+     "effects": "food += 4; morale += 12",
+     "text": "« Mange d'abord, discute après ! » Et tout le monde mange.",
+     "expr": "hilare",
+     "tags": [
+      "nourriture"
+     ]
+    },
+    {
+     "label": "Ouvrir ta réserve secrète",
+     "cond": "item(\"reserve_secrete\") > 0",
+     "effects": "item(\"reserve_secrete\") -= 1; food += 14; morale += 2",
+     "text": "Tu « trouves » des conserves. Quelle chance incroyable. Hum.",
+     "expr": "mefiant",
+     "tags": [
+      "mensonge"
+     ]
+    },
+    {
+     "label": "Demi-rations pour tous",
+     "effects": "food += 5; morale -= 6; allMood(-1)",
+     "text": "On serre les ceintures. Certains découvrent qu'ils n'ont pas de ceinture.",
+     "expr": "triste",
+     "tags": [
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Échanger un objet inutile",
+     "skill": "trade",
+     "effects": "food += 14",
+     "text": "« C'est vintage, ça vaut cher. » Un bibelot contre un carton de conserves. Le commerce sauve des vies.",
+     "expr": "heureux",
+     "tags": [
+      "commerce"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crise_soif",
+   "title": "La soif",
+   "cat": "crisis",
+   "prio": 3,
+   "cooldown": 5,
+   "dayMin": 4,
+   "bg": "reserve",
+   "cond": "water <= 15",
+   "roles": {
+    "bricoleur": {
+     "cond": "stat(x,'bricolage') >= 7",
+     "pick": "max:bricolage",
+     "optional": true
+    }
+   },
+   "speaker": "bricoleur",
+   "expr": "mefiant",
+   "tags": [
+    "soif",
+    "crise",
+    "fuite"
+   ],
+   "text": [
+    [
+     "Le réservoir sonne creux. Il reste de quoi tenir deux jours.",
+     "Le robinet crachote une eau marron, puis plus rien du tout.",
+     "Les bouteilles sont alignées sur l'étagère. Elles sont toutes vides. Quelqu'un les a alignées quand même, par principe."
+    ],
+    [
+     "{bricoleur?Quelqu'un} parle d'un récupérateur de condensation « avec trois tuyaux et de la foi ».",
+     "{bricoleur?Quelqu'un} tapote les tuyaux en écoutant : « Il reste de l'eau quelque part. Je la sens. »"
+    ]
+   ],
+   "choices": [
+    {
+     "label": "Construire le récupérateur",
+     "cond": "bound(bricoleur)",
+     "check": {
+      "who": "bricoleur",
+      "stat": "bricolage",
+      "dc": 6
+     },
+     "success": {
+      "text": "Goutte à goutte, ça marche ! Eau +18.",
+      "effects": "water += 18; rel(bricoleur, hero) += 2",
+      "expr": "heureux",
+      "speaker": "bricoleur"
+     },
+     "fail": {
+      "text": "Le récupérateur récupère surtout la poussière. Eau +5.",
+      "effects": "water += 5; energy -= 4",
+      "expr": "triste",
+      "speaker": "bricoleur"
+     },
+     "tags": [
+      "reparation"
+     ]
+    },
+    {
+     "label": "Réparer la grosse fuite",
+     "skill": "repair_big",
+     "effects": "water += 22",
+     "text": "Le tuyau qui fuyait depuis le début ? Réglé. Scotch et clé de 13.",
+     "expr": "hilare",
+     "tags": [
+      "reparation"
+     ]
+    },
+    {
+     "label": "Rationner l'eau",
+     "effects": "water += 6; morale -= 6",
+     "text": "Une gorgée chacun, matin et soir. Les dents ne seront plus brossées. Jamais.",
+     "expr": "triste",
+     "tags": [
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Troquer contre de l'eau",
+     "skill": "trade",
+     "effects": "water += 14",
+     "text": "Un vieux pull « collection 2019 » contre six bouteilles. Les vendeurs d'eau ont du goût.",
+     "expr": "heureux",
+     "tags": [
+      "commerce"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crise_mutinerie",
+   "title": "Ça gronde",
+   "cat": "crisis",
+   "prio": 3,
+   "cooldown": 6,
+   "dayMin": 5,
+   "bg": "commune",
+   "cond": "morale <= 32",
+   "roles": {
+    "meneur": {
+     "cond": "tag(x,'insolente') || tag(x,'clans') || tag(x,'persuasive') || tag(x,'tetu')",
+     "pick": "minrel",
+     "optional": true
+    },
+    "clown": {
+     "any": [
+      "pierre",
+      "nathalie",
+      "hatim",
+      "didier"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "meneur",
+   "expr": "furieux",
+   "tags": [
+    "moral_bas",
+    "crise",
+    "rebellion"
+   ],
+   "text": [
+    [
+     "Le moral est au fond du bunker. Des clans se forment. On parle de « changer de direction ».",
+     "Plus personne ne se parle au dîner. Les fourchettes raclent les assiettes dans un silence lourd.",
+     "Une pétition circule. Elle demande « que tout change ». Personne ne sait quoi, mais tout le monde a signé."
+    ],
+    [
+     "{meneur?Quelqu'un} a fabriqué une pancarte. Elle dit juste : « NON. »",
+     "{meneur?Quelqu'un} monte sur une caisse : « On en a assez ! » De quoi ? « De tout ! »"
+    ]
+   ],
+   "choices": [
+    {
+     "label": "Laisser {clown} détendre l'atmosphère",
+     "cond": "bound(clown)",
+     "check": {
+      "who": "clown",
+      "stat": "social",
+      "dc": 5
+     },
+     "success": {
+      "text": "Une blague nulle. Puis une autre. Puis tout le monde craque de rire. Ouf.",
+      "effects": "morale += 14",
+      "expr": "hilare",
+      "speaker": "clown"
+     },
+     "fail": {
+      "text": "La blague tombe à plat. Le silence est assourdissant.",
+      "effects": "morale += 3",
+      "expr": "triste",
+      "speaker": "clown"
+     },
+     "tags": [
+      "humour"
+     ]
+    },
+    {
+     "label": "Écouter les doléances",
+     "effects": "morale += 8; rel(meneur, hero) += 3; counter(\"efficacite\") -= 1",
+     "text": "Tu écoutes deux heures de reproches. Ça fait du bien à tout le monde. Sauf à toi.",
+     "expr": "triste",
+     "tags": [
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Discours MY BOY",
+     "skill": [
+      "morale_loud",
+      "morale_laugh"
+     ],
+     "effects": "morale += 16; security -= 6",
+     "text": "Un discours énorme, un rire énorme. Le bunker revit. La surface aussi a entendu.",
+     "expr": "hilare",
+     "tags": [
+      "bruit"
+     ]
+    },
+    {
+     "label": "Fête improvisée",
+     "req": "food >= 10",
+     "reqText": "Pas assez de vivres",
+     "effects": "food -= 8; morale += 12",
+     "text": "Pas d'occasion ? On en invente une : l'anniversaire du générateur.",
+     "expr": "hilare",
+     "tags": [
+      "fete"
+     ]
+    },
+    {
+     "label": "Câlins et massages pour tous",
+     "skill": "comfort",
+     "effects": "morale += 9; allMood(2)",
+     "text": "« Laisse-moi essayer, tu vas voir ! » Personne n'y croit. Tout le monde se sent mieux quand même.",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crise_intrusion",
+   "title": "Intrusion !",
+   "cat": "crisis",
+   "prio": 3,
+   "cooldown": 5,
+   "dayMin": 5,
+   "bg": "sas",
+   "sfx": "alarm",
+   "cond": "security <= 18",
+   "roles": {
+    "costaud": {
+     "cond": "stat(x,'physique') >= 7",
+     "pick": "max:physique",
+     "optional": true
+    },
+    "bavard": {
+     "cond": "tag(x,'bruyant') || tag(x,'rire_fort')",
+     "pick": "random",
+     "optional": true
+    },
+    "monstre": {
+     "id": "monstre",
+     "optional": true
+    }
+   },
+   "speaker": "costaud",
+   "expr": "furieux",
+   "tags": [
+    "intrusion",
+    "crise",
+    "danger",
+    "silence"
+   ],
+   "text": [
+    [
+     "La porte mal surveillée cède à moitié. Des pillards tentent d'entrer !",
+     "Des coups sourds contre la porte blindée. Puis le grincement d'un pied-de-biche.",
+     "Une main gantée passe par la trappe d'aération. Elle cherche le verrou."
+    ],
+    [
+     "Il faut réagir. Et surtout, {bavard?personne} ne doit faire de bruit.",
+     "Tout le monde retient son souffle. {bavard?Personne} ne doit parler. Surtout pas maintenant."
+    ]
+   ],
+   "choices": [
+    {
+     "label": "Repousser l'attaque",
+     "check": {
+      "who": "costaud",
+      "stat": "physique",
+      "dc": 6
+     },
+     "success": {
+      "text": "{costaud?Quelqu'un} bloque la porte. Les pillards s'enfuient.",
+      "effects": "security += 16; morale += 4",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Ils repartent, mais avec des provisions. {costaud?Quelqu'un} est blessé.",
+      "effects": "food -= 10; water -= 8; security += 8; injure(costaud, 3)",
+      "expr": "panique"
+     },
+     "tags": [
+      "force"
+     ]
+    },
+    {
+     "label": "Se cacher en silence",
+     "check": {
+      "who": "hero",
+      "stat": "sang_froid",
+      "dc": 6
+     },
+     "success": {
+      "text": "Pas un bruit. Ils croient l'abri vide et repartent.",
+      "effects": "security += 10",
+      "expr": "mefiant"
+     },
+     "fail": {
+      "text": "« MY BO— » trop tard. Ils pillent la réserve avant de fuir.",
+      "effects": "food -= 12; water -= 8; security += 6; secret(\"my_boy_record\")",
+      "expr": "panique"
+     },
+     "tags": [
+      "silence"
+     ]
+    },
+    {
+     "label": "Soudure express",
+     "skill": "fortify",
+     "effects": "security += 22",
+     "text": "Étincelles, fumée : la porte devient un coffre-fort.",
+     "expr": "heureux",
+     "tags": [
+      "technique"
+     ]
+    },
+    {
+     "label": "Soigner les blessés pendant l'attaque",
+     "skill": "heal",
+     "effects": "security += 6; morale += 6",
+     "text": "« Bobo, pas zombie ! » Tu panses tout le monde pendant que les autres tiennent la porte. Personne ne flanche.",
+     "expr": "heureux",
+     "tags": [
+      "soin",
+      "courage"
+     ]
+    },
+    {
+     "label": "Lâcher Gros Grrr",
+     "cond": "bound(monstre)",
+     "effects": "security += 25; morale += 6; counter(\"mon_ami\") += 1",
+     "text": "Un rugissement monte des profondeurs. Les pillards voient deux yeux jaunes, des dents, et courent encore. Gros Grrr revient réclamer sa récompense : un biscuit.",
+     "speaker": "monstre",
+     "expr": "furieux",
+     "tags": [
+      "monstre",
+      "courage"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1516 @@
+{
+ "_doc": "Visiteurs extérieurs (jamais présents au départ, apparition conditionnelle, intrigue tirée au sort) : le Contaminé, Dr Léonie Rivière, le Brocanteur. Chaînes 2 « Le visiteur radioactif », 3 « L'affaire du siècle », 5 « L'expérience de trop ». États : dehors → invite → parti / chasse.",
+ "events": [
+  {
+   "id": "cont_porte",
+   "title": "Un homme frappe à la porte",
+   "cat": "main",
+   "arc": "contamine",
+   "prio": 1,
+   "once": true,
+   "dayMin": 5,
+   "bg": "sas",
+   "sfx": "knock",
+   "roles": {
+    "cont": {
+     "id": "contamine",
+     "states": [
+      "dehors"
+     ]
+    },
+    "gentil": {
+     "any": [
+      "jean_pierre",
+      "valerie",
+      "salome",
+      "hatim"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "prudent": {
+     "any": [
+      "caroline",
+      "martine",
+      "xavier"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "cont",
+   "expr": "panique",
+   "tags": [
+    "inconnu",
+    "danger",
+    "solidarite"
+   ],
+   "text": [
+    "Par la fente du sas : un homme couvert de poussière et de traces verdâtres, de vieilles lunettes sur le front. « Je suis le dernier de mon quartier. De l'eau. S'il vous plaît. »",
+    "{gentil?Quelqu'un} veut ouvrir immédiatement. {prudent?Quelqu'un d'autre} recule : « Il brille. Un peu. Il brille un peu, non ? »"
+   ],
+   "choices": [
+    {
+     "label": "L'accueillir",
+     "effects": "arc(\"contamine\") = 3; setSt(cont, \"invite\"); set(\"connu_contamine\"); water -= 5; rel(gentil, hero) += 2; rel(prudent, hero) -= 2; security -= 4; schedule(\"cont_rumeur\", 2)",
+     "text": "Il entre en tremblant, boit trois verres d'eau d'affilée et s'effondre sur un matelas. « Merci. Vous ne le regretterez pas. Probablement. »",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant",
+      "risque",
+      "solidarite"
+     ]
+    },
+    {
+     "label": "Quarantaine dans le sas",
+     "effects": "arc(\"contamine\") = 2; set(\"connu_contamine\"); water -= 3; schedule(\"cont_quarantaine\", 2)",
+     "text": "Une couverture, une bouteille et une chaise dans le sas. Il accepte : « Trois jours ? J'ai connu pire. Une fois, j'ai passé une semaine dans un frigo. »",
+     "expr": "mefiant",
+     "tags": [
+      "prudence",
+      "solidarite"
+     ]
+    },
+    {
+     "label": "Refuser l'entrée",
+     "effects": "arc(\"contamine\") = 9; setSt(cont, \"parti\"); morale -= 5; rel(gentil, hero) -= 3; set(\"connu_contamine\")",
+     "text": "Tu lui passes une bouteille par la trappe. Il hoche la tête, sans rancune : « Je comprends. Je ne m'ouvrirais pas non plus. » Il disparaît dans la poussière.",
+     "expr": "triste",
+     "tags": [
+      "prudence",
+      "egoiste"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cont_quarantaine",
+   "title": "La quarantaine",
+   "cat": "main",
+   "arc": "contamine",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "sas",
+   "roles": {
+    "cont": {
+     "id": "contamine",
+     "states": [
+      "dehors"
+     ]
+    },
+    "marie": {
+     "any": [
+      "marie",
+      "valerie"
+     ],
+     "optional": true
+    }
+   },
+   "speaker": "marie",
+   "expr": "mefiant",
+   "tags": [
+    "soin",
+    "inconnu"
+   ],
+   "text": [
+    "Fin de la quarantaine. {marie?Quelqu'un} examine le visiteur : température, pupilles, et ces drôles de traces vertes.",
+    "« C'est… de la peinture phosphorescente. Il a dormi dans une usine de jouets. Il n'est pas contaminé. Juste très sale. »"
+   ],
+   "choices": [
+    {
+     "label": "Le laisser entrer",
+     "effects": "arc(\"contamine\") = 3; setSt(cont, \"invite\"); rel(cont, hero) += 3; schedule(\"cont_rumeur\", 2)",
+     "text": "Une douche (très longue), des vêtements propres, et le Contaminé a l'air de quelqu'un de neuf. Les traces vertes, elles, ne partent pas. Il garde son surnom.",
+     "speaker": "cont",
+     "expr": "hilare",
+     "tags": [
+      "bienveillant",
+      "solidarite"
+     ]
+    },
+    {
+     "label": "Lui donner des vivres et le laisser partir",
+     "effects": "arc(\"contamine\") = 9; setSt(cont, \"parti\"); food -= 4; water -= 4",
+     "text": "Il remercie, sac sur l'épaule. « Si un jour vous cherchez l'entrepôt de la rue Pasteur… il est encore plein. » Puis il part.",
+     "speaker": "cont",
+     "expr": "triste",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cont_rumeur",
+   "title": "Il est dangereux ?",
+   "cat": "main",
+   "arc": "contamine",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "dortoir",
+   "roles": {
+    "cont": {
+     "id": "contamine"
+    },
+    "rumeur": {
+     "any": [
+      "maelle",
+      "caroline",
+      "lise"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "hatim": {
+     "id": "hatim",
+     "optional": true
+    }
+   },
+   "speaker": "rumeur",
+   "expr": "mefiant",
+   "tags": [
+    "rumeur",
+    "inconnu",
+    "conflit"
+   ],
+   "text": [
+    "Une rumeur court : « Le Contaminé brille la nuit. Il va tous nous irradier. » {rumeur?Quelqu'un} jure l'avoir vu luire dans le noir.",
+    "{?hatim:Pendant ce temps, Hatim est devenu son meilleur ami en cinq minutes : « MY BOY ! Raconte encore l'histoire du frigo ! »|Le Contaminé, lui, raconte à qui veut l'entendre comment il a survécu dans un frigo.}"
+   ],
+   "choices": [
+    {
+     "label": "Démentir publiquement",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 5
+     },
+     "success": {
+      "text": "Tu éteins la lumière : il ne brille pas. C'était la montre fluorescente de Clément. La rumeur meurt de rire.",
+      "effects": "rel(cont, hero) += 3; morale += 4; counter(\"clans\") -= 1",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Personne ne te croit. Le Contaminé dort désormais seul dans le couloir.",
+      "effects": "rel(cont, hero) -= 1; mood(cont) -= 3",
+      "expr": "triste"
+     },
+     "tags": [
+      "justice",
+      "rumeur"
+     ]
+    },
+    {
+     "label": "Lui demander de faire ses preuves",
+     "effects": "schedule(\"cont_carte\", 1); rel(cont, hero) -= 1",
+     "text": "Il se redresse : « Des preuves ? Je connais un entrepôt plein de provisions. Je peux vous y conduire. »",
+     "speaker": "cont",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cont_carte",
+   "title": "La carte du monde détruit",
+   "cat": "main",
+   "arc": "contamine",
+   "prio": 2,
+   "once": true,
+   "dayMin": 8,
+   "bg": "commune",
+   "cond": "st(contamine) == \"invite\"",
+   "roles": {
+    "cont": {
+     "id": "contamine"
+    },
+    "xavier": {
+     "any": [
+      "xavier",
+      "louis",
+      "antonin"
+     ],
+     "optional": true
+    }
+   },
+   "speaker": "cont",
+   "expr": "heureux",
+   "tags": [
+    "sortie",
+    "espoir",
+    "risque"
+   ],
+   "text": [
+    "Le Contaminé déplie une carte griffonnée au charbon : « L'entrepôt de la rue Pasteur. Des palettes de conserves. Et de l'eau en bouteille. Je l'ai vu de mes yeux. »",
+    "{xavier?Quelqu'un} a déjà ses chaussures. La question : peut-on lui faire confiance ?"
+   ],
+   "choices": [
+    {
+     "label": "Organiser l'expédition avec lui",
+     "check": {
+      "who": "hero",
+      "stat": "chance",
+      "dc": 6,
+      "bonus": 0
+     },
+     "effects": "arc(\"contamine\") = 4; unlockArc(\"expedition\")",
+     "success": {
+      "text": "L'entrepôt existe ! Pillé à moitié, mais il reste de quoi tenir des semaines. Le Contaminé est porté en triomphe.",
+      "effects": "food += 25; water += 20; rel(cont, hero) += 4; morale += 8",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "L'entrepôt a brûlé. Sur le retour, {xavier?l'équipe} tombe dans un trou. Le Contaminé jure qu'il était plein « la semaine dernière ».",
+      "effects": "injure(xavier, 2); food += 5; rel(cont, hero) -= 2; morale -= 4; schedule(\"cont_mensonge\", 2)",
+      "expr": "panique"
+     },
+     "tags": [
+      "sortie",
+      "risque",
+      "confiance"
+     ]
+    },
+    {
+     "label": "Envoyer un éclaireur d'abord",
+     "effects": "arc(\"contamine\") = 4; schedule(\"cont_mensonge\", 3); food += 4",
+     "text": "{xavier?Un éclaireur} revient : l'entrepôt existe… mais pas à l'adresse indiquée. Étrange.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Refuser, trop risqué",
+     "effects": "rel(cont, hero) -= 2",
+     "text": "Le Contaminé range sa carte, vexé : « Vous verrez. Un jour, vous regretterez cette palette de cassoulet. »",
+     "speaker": "cont",
+     "expr": "triste",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cont_mensonge",
+   "title": "Le mensonge du survivant",
+   "cat": "main",
+   "arc": "contamine",
+   "prio": 2,
+   "once": true,
+   "dayMin": 11,
+   "bg": "commune",
+   "cond": "st(contamine) == \"invite\"",
+   "roles": {
+    "cont": {
+     "id": "contamine"
+    },
+    "caroline": {
+     "any": [
+      "caroline",
+      "clement",
+      "maelle"
+     ],
+     "optional": true
+    },
+    "leonie": {
+     "id": "leonie",
+     "optional": true
+    }
+   },
+   "speaker": "caroline",
+   "expr": "mefiant",
+   "tags": [
+    "mensonge",
+    "enquete",
+    "inconnu"
+   ],
+   "text": [
+    "{caroline?Quelqu'un} a tout noté : lundi, le Contaminé venait du nord, avait trois enfants et était plombier. Jeudi, il venait du sud, était célibataire et ancien astronaute.",
+    "Menteur ? Traumatisé ? Ou cache-t-il quelque chose d'important ?"
+   ],
+   "choices": [
+    {
+     "label": "Il ment : l'expulser",
+     "effects": "arc(\"contamine\") = 5; setSt(cont, \"chasse\"); security += 4; morale -= 3",
+     "text": "Il part sans un mot. Sur le pas de la porte, il murmure : « Je ne mentais pas. Je ne me souviens plus, c'est tout. » Silence gêné.",
+     "expr": "triste",
+     "tags": [
+      "autoritaire",
+      "prudence"
+     ]
+    },
+    {
+     "label": "Il est traumatisé : le soutenir",
+     "effects": "arc(\"contamine\") = 5; rel(cont, hero) += 4; mood(cont) += 4; morale += 3",
+     "text": "Tu t'assois avec lui. Les histoires se mélangent parce que les souvenirs se mélangent. Il pleure, puis rit. Il restera.",
+     "speaker": "cont",
+     "expr": "triste",
+     "tags": [
+      "bienveillant",
+      "solidarite"
+     ]
+    },
+    {
+     "label": "Il cache un secret : le confronter",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 6
+     },
+     "success": {
+      "text": "Il avoue : il était l'assistant d'un laboratoire avant la catastrophe. Celui du Dr Léonie Rivière. Elle est peut-être encore en vie.",
+      "effects": "arc(\"contamine\") = 5; secret(\"contamine_secret\"); unlockArc(\"leonie\"); set(\"piste_leonie\")",
+      "expr": "surpris"
+     },
+     "fail": {
+      "text": "Il se referme comme une huître. Tu n'en sauras pas plus.",
+      "effects": "arc(\"contamine\") = 5; rel(cont, hero) -= 2",
+      "expr": "mefiant"
+     },
+     "tags": [
+      "enquete"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cont_alarme",
+   "title": "Panique à l'alarme",
+   "cat": "main",
+   "arc": "contamine",
+   "once": true,
+   "dayMin": 9,
+   "bg": "commune",
+   "sfx": "alarm",
+   "cond": "st(contamine) == \"invite\"",
+   "roles": {
+    "cont": {
+     "id": "contamine"
+    }
+   },
+   "speaker": "cont",
+   "expr": "panique",
+   "tags": [
+    "inconnu",
+    "humour",
+    "crise"
+   ],
+   "text": [
+    "L'alarme du générateur sonne une seconde. Le Contaminé plonge sous la table, enfile ses lunettes et crie : « ILS ARRIVENT ! TOUT LE MONDE AUX ABRIS ! »",
+    "On est déjà dans un abri. Il ne s'en souvient plus."
+   ],
+   "choices": [
+    {
+     "label": "Le rassurer doucement",
+     "effects": "rel(cont, hero) += 3; mood(cont) += 2",
+     "text": "Tu lui expliques que c'est juste le générateur qui tousse. Il ressort, gêné : « Désolé. Réflexe de survie. »",
+     "expr": "triste",
+     "tags": [
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Lui confier la sécurité du bunker",
+     "effects": "security += 8; rel(cont, hero) += 2",
+     "text": "Sa paranoïa devient un atout : il connaît toutes les ruses des pillards. La porte n'a jamais été aussi bien gardée.",
+     "expr": "heureux",
+     "tags": [
+      "confiance"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cont_conclusion",
+   "title": "Rester ou repartir",
+   "cat": "main",
+   "arc": "contamine",
+   "prio": 1,
+   "once": true,
+   "dayMin": 24,
+   "bg": "sas",
+   "cond": "st(contamine) == \"invite\"",
+   "roles": {
+    "cont": {
+     "id": "contamine"
+    }
+   },
+   "speaker": "cont",
+   "expr": "triste",
+   "tags": [
+    "inconnu",
+    "famille",
+    "souvenir"
+   ],
+   "text": [
+    "La sortie approche. Le Contaminé fait son sac : « Vous avez été bons avec moi. Mais vous êtes une famille. Moi, je suis… le type qui brille. »"
+   ],
+   "choices": [
+    {
+     "label": "« Tu fais partie de la famille. »",
+     "effects": "rel(cont, hero) += 5; morale += 8; set(\"contamine_famille\"); relAll(hero, 1)",
+     "text": "Il pose son sac. Il ne dit rien. Il pleure. Martine lui sert une double ration. C'est la façon officielle de dire « bienvenue ».",
+     "expr": "heureux",
+     "tags": [
+      "famille",
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Le laisser partir avec des provisions",
+     "effects": "food -= 6; water -= 6; setSt(cont, \"parti\"); morale += 2",
+     "text": "Il part chercher d'autres survivants, la carte à la main. Il promet de revenir. Il reviendra peut-être. Il oubliera peut-être.",
+     "expr": "triste",
+     "tags": [
+      "solidarite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leo_arrivee",
+   "title": "La scientifique à la porte",
+   "cat": "main",
+   "arc": "leonie",
+   "prio": 1,
+   "once": true,
+   "dayMin": 7,
+   "bg": "sas",
+   "sfx": "knock",
+   "cond": "flag(\"piste_leonie\") || arc(\"radio\") >= 2 || arc(\"expedition\") >= 2 || flag(\"connu_monstre\") || day >= 12",
+   "roles": {
+    "leonie": {
+     "id": "leonie",
+     "states": [
+      "dehors"
+     ]
+    },
+    "geek": {
+     "any": [
+      "eric",
+      "clement",
+      "hatim"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "sceptique": {
+     "any": [
+      "marie",
+      "martine",
+      "caroline"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "leonie",
+   "expr": "heureux",
+   "tags": [
+    "inconnu",
+    "science"
+   ],
+   "text": [
+    "Une femme en blouse sale, lunettes rafistolées, frappe au sas : « Dr Léonie Rivière, exobiologiste. Je capte d'étranges signaux biologiques venant de votre bunker. Je peux entrer ? J'ai des théories. »",
+    "{geek?Quelqu'un} trépigne d'excitation. {sceptique?Quelqu'un d'autre} craint qu'elle transforme le bunker en laboratoire."
+   ],
+   "choices": [
+    {
+     "label": "L'accueillir",
+     "effects": "arc(\"leonie\") = 2; setSt(leonie, \"invite\"); set(\"connu_leonie\"); rel(geek, hero) += 2; rel(sceptique, hero) -= 1; schedule(\"leo_traces\", 2)",
+     "text": "Elle entre, sort un carnet et commence à noter. « Fascinant. Vous êtes dix-huit, dans un espace confiné, sans café ? Fascinant. »",
+     "expr": "hilare",
+     "tags": [
+      "science",
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Accueillir, à condition : pas d'expériences",
+     "effects": "arc(\"leonie\") = 2; setSt(leonie, \"invite\"); set(\"connu_leonie\"); set(\"leonie_regle\"); rel(sceptique, hero) += 1",
+     "text": "« Pas d'expériences ? » Elle a l'air sincèrement blessée. « Pas même une petite ? » Non. Elle accepte, en croisant les doigts dans son dos.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Refuser",
+     "effects": "arc(\"leonie\") = 9; setSt(leonie, \"parti\"); set(\"connu_leonie\")",
+     "text": "Elle hausse les épaules : « Dommage. Vous avez une signature biologique très inhabituelle dans vos murs. » Et elle repart. Tout le monde regarde les murs.",
+     "expr": "triste",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leo_traces",
+   "title": "Des traces fascinantes",
+   "cat": "main",
+   "arc": "leonie",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "couloir",
+   "sfx": "beep",
+   "roles": {
+    "leonie": {
+     "id": "leonie"
+    },
+    "eric": {
+     "any": [
+      "eric",
+      "didier",
+      "hatim"
+     ],
+     "optional": true
+    }
+   },
+   "speaker": "leonie",
+   "expr": "surpris",
+   "tags": [
+    "science",
+    "monstre",
+    "mystere"
+   ],
+   "text": [
+    "Léonie s'agenouille dans le couloir avec une loupe : « Griffes. Poils. Mucus. Il y a quelque chose de vivant dans vos conduits. Quelque chose de GRAND. »",
+    "Elle se tourne vers {eric?quelqu'un} : « J'ai besoin d'un détecteur, de câbles, d'une batterie et de votre plus grande casserole. »"
+   ],
+   "choices": [
+    {
+     "label": "Lui fournir le matériel",
+     "effects": "arc(\"leonie\") = 3; energy -= 6; arc(\"monstre\") = max(arc(\"monstre\"), 2); rel(leonie, hero) += 3; rel(eric, hero) += 1",
+     "text": "Léonie et {eric?l'équipe technique} montent un « bio-détecteur » en une nuit. Il bipe doucement vers la grille du dortoir.",
+     "expr": "hilare",
+     "tags": [
+      "science",
+      "technique"
+     ]
+    },
+    {
+     "label": "« Il n'y a rien dans les murs. »",
+     "effects": "arc(\"leonie\") = 3; rel(leonie, hero) -= 1",
+     "text": "Léonie te regarde par-dessus ses lunettes : « Statistiquement, vous avez tort. » Elle continue ses recherches, discrètement.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leo_monstre",
+   "title": "Le monstre est-il dangereux ?",
+   "cat": "main",
+   "arc": "leonie",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "dortoir",
+   "roles": {
+    "leonie": {
+     "id": "leonie"
+    },
+    "monstre": {
+     "id": "monstre",
+     "states": [
+      "cache",
+      "present",
+      "hostile"
+     ]
+    },
+    "marie": {
+     "any": [
+      "marie",
+      "salome"
+     ],
+     "optional": true
+    }
+   },
+   "speaker": "leonie",
+   "expr": "hilare",
+   "tags": [
+    "science",
+    "monstre"
+   ],
+   "text": [
+    "Léonie observe la créature à distance, fascinée : « Mammifère des profondeurs, régime omnivore, très intelligent. Je veux un échantillon. Ou deux. Ou trois. »",
+    "{marie?Quelqu'un} s'interpose : « Ce n'est pas un rat de laboratoire. C'est… un habitant. »"
+   ],
+   "choices": [
+    {
+     "label": "Collaborer : l'observer sans lui nuire",
+     "effects": "arc(\"leonie\") = 4; counter(\"mon_ami\") += 2; secret(\"leonie_decouverte\"); set(\"monstre_compris\")",
+     "text": "Léonie découvre que la créature a peur du bruit et adore les biscuits au beurre. Elle n'est pas dangereuse : elle est timide. Révolution scientifique.",
+     "speaker": "monstre",
+     "expr": "heureux",
+     "tags": [
+      "science",
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Refuser toute expérience",
+     "effects": "arc(\"leonie\") = 4; rel(leonie, hero) -= 3; rel(marie, hero) += 2; counter(\"mon_ami\") += 1",
+     "text": "Léonie range ses éprouvettes en soupirant. « La science vous le reprochera. » La créature, elle, semble soulagée.",
+     "expr": "triste",
+     "tags": [
+      "justice"
+     ]
+    },
+    {
+     "label": "La laisser faire ses recherches",
+     "effects": "arc(\"leonie\") = 4; counter(\"mon_colere\") += 2; schedule(\"leo_experience\", 2)",
+     "text": "Léonie installe des capteurs partout. La créature est stressée. Léonie, ravie. Ça va mal finir.",
+     "expr": "mefiant",
+     "tags": [
+      "science",
+      "risque"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leo_experience",
+   "title": "L'expérience de trop",
+   "cat": "main",
+   "arc": "leonie",
+   "prio": 3,
+   "once": true,
+   "dayMin": 12,
+   "bg": "generateur",
+   "sfx": "alarm",
+   "cond": "st(leonie) == \"invite\" && arc(\"leonie\") >= 3",
+   "roles": {
+    "leonie": {
+     "id": "leonie"
+    },
+    "eric": {
+     "any": [
+      "eric",
+      "didier"
+     ],
+     "optional": true
+    },
+    "broc": {
+     "id": "brocanteur",
+     "states": [
+      "invite",
+      "dehors"
+     ],
+     "optional": true,
+     "cond": "flag(\"connu_brocanteur\")"
+    },
+    "monstre": {
+     "id": "monstre",
+     "states": [
+      "cache",
+      "present",
+      "hostile"
+     ],
+     "optional": true
+    }
+   },
+   "speaker": "leonie",
+   "expr": "hilare",
+   "tags": [
+    "science",
+    "panne",
+    "risque",
+    "crise"
+   ],
+   "text": [
+    "Léonie annonce : « Avec une pièce rare, je peux rendre le bunker autonome en énergie. Il me faut juste un condensateur militaire. »",
+    "{?broc:Le Brocanteur, comme par hasard, en a un dans son sac. Pour un prix « d'ami ».|Éric démonte le grille-pain pour en fabriquer un.} L'expérience commence. Les lumières vacillent."
+   ],
+   "choices": [
+    {
+     "label": "Laisser l'expérience aller jusqu'au bout",
+     "check": {
+      "who": "leonie",
+      "stat": "intelligence",
+      "dc": 8
+     },
+     "effects": "arc(\"leonie\") = 5; food -= 4",
+     "success": {
+      "text": "Un éclair bleu, un silence… puis le générateur ronronne comme jamais. L'énergie est quasi gratuite désormais. Léonie danse avec Éric.",
+      "effects": "energy += 30; set(\"bunker_autonome\"); secret(\"leonie_decouverte\"); morale += 8",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "BOUM. Panne générale. Dans le noir, un rugissement : la créature, paniquée, s'échappe de sa cachette et traverse le bunker en tout renversant !",
+      "effects": "energy -= 20; set(\"panne_active\"); morale -= 6; counter(\"mon_colere\") += 2; schedule(\"crise_monstre_libre\", 1)",
+      "expr": "panique"
+     },
+     "tags": [
+      "science",
+      "risque"
+     ]
+    },
+    {
+     "label": "Tout arrêter avant qu'il soit trop tard",
+     "effects": "arc(\"leonie\") = 5; energy -= 4; rel(leonie, hero) -= 2",
+     "text": "Tu débranches tout. Léonie proteste : « J'étais à 3 % de la gloire ! » Le bunker, lui, est encore entier.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crise_monstre_libre",
+   "title": "Le monstre s'échappe !",
+   "cat": "crisis",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 4,
+   "bg": "couloir",
+   "sfx": "growl",
+   "speaker": "monstre",
+   "expr": "panique",
+   "tags": [
+    "monstre",
+    "crise",
+    "danger"
+   ],
+   "text": [
+    "La créature, terrorisée par l'expérience, court partout dans le bunker. Elle renverse la réserve, tord une porte, grogne sur tout le monde.",
+    "Elle n'attaque pas. Elle a peur. {?abou:Abou aboie comme un fou.|Le bunker entier retient son souffle.}"
+   ],
+   "choices": [
+    {
+     "label": "La calmer avec de la nourriture",
+     "cond": "bound(cheffe)",
+     "effects": "food -= 6; counter(\"mon_ami\") += 2; setSt(monstre, \"present\"); set(\"connu_monstre\")",
+     "text": "{cheffe} s'avance avec une casserole de soupe : « Mange d'abord, discute après. » La créature s'arrête, mange, et se couche à ses pieds.",
+     "speaker": "cheffe",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant",
+      "nourriture"
+     ]
+    },
+    {
+     "label": "Ouvrir le sas pour la laisser partir",
+     "effects": "setSt(monstre, \"parti\"); arc(\"monstre\") = 5; security -= 6; set(\"connu_monstre\")",
+     "text": "La créature fonce vers la sortie et disparaît dans la nuit. Le bunker est calme. Un peu trop calme.",
+     "expr": "triste",
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Tous à l'abri, attendre",
+     "effects": "food -= 10; energy -= 6; counter(\"mon_colere\") += 1; set(\"connu_monstre\")",
+     "text": "Elle finit par se calmer seule, dans un coin, au milieu des conserves éventrées. Il y aura du ménage.",
+     "expr": "panique",
+     "tags": [
+      "passif"
+     ]
+    }
+   ],
+   "roles": {
+    "monstre": {
+     "id": "monstre",
+     "states": [
+      "cache",
+      "present",
+      "hostile"
+     ]
+    },
+    "cheffe": {
+     "any": [
+      "martine",
+      "nathalie"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "abou": {
+     "id": "abou",
+     "optional": true
+    }
+   }
+  },
+  {
+   "id": "leo_analyse",
+   "title": "« J'ai une théorie »",
+   "cat": "main",
+   "arc": "leonie",
+   "once": true,
+   "dayMin": 9,
+   "bg": "radio",
+   "sfx": "beep",
+   "cond": "st(leonie) == \"invite\" && (item(\"boitier\") > 0 || flag(\"champi_vu\") || arc(\"champignons\") >= 1 || item(\"objet_mysterieux\") > 0)",
+   "roles": {
+    "leonie": {
+     "id": "leonie"
+    }
+   },
+   "speaker": "leonie",
+   "expr": "surpris",
+   "tags": [
+    "science",
+    "mystere"
+   ],
+   "text": [
+    "Léonie a étalé sur la table tous les objets mystérieux du bunker. Elle ajuste ses lunettes : « J'ai une théorie. Elle va vous plaire. Ou vous terrifier. »"
+   ],
+   "choices": [
+    {
+     "label": "Analyser le boîtier d'Abou",
+     "cond": "item(\"boitier\") > 0",
+     "effects": "item(\"boitier\") -= 1; unlockArc(\"tunnel\"); set(\"indice_tunnel\"); secret(\"carte_tunnel\")",
+     "text": "Le boîtier est une balise militaire. Elle indique un tunnel sous le bunker, vers un second refuge. Abou, en héros, reçoit trois croquettes.",
+     "expr": "hilare",
+     "tags": [
+      "science",
+      "tunnel"
+     ]
+    },
+    {
+     "label": "Analyser les champignons",
+     "cond": "arc(\"champignons\") >= 1",
+     "effects": "set(\"lampes_vivantes\"); energy += 8; secret(\"champignon_lumineux\")",
+     "text": "« Bioluminescence stable ! » Elle propose de les cultiver comme éclairage. Et rappelle, en majuscules : NE PAS LES MANGER.",
+     "expr": "heureux",
+     "tags": [
+      "science"
+     ]
+    },
+    {
+     "label": "Lui demander une théorie générale",
+     "effects": "rel(leonie, hero) += 2; morale += 3",
+     "text": "Elle parle deux heures de « biologie post-apocalyptique ». Personne ne comprend. Tout le monde est impressionné.",
+     "expr": "hilare",
+     "tags": [
+      "science",
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leo_conclusion",
+   "title": "Le rapport de Léonie",
+   "cat": "main",
+   "arc": "leonie",
+   "prio": 1,
+   "once": true,
+   "dayMin": 23,
+   "bg": "commune",
+   "cond": "st(leonie) == \"invite\"",
+   "roles": {
+    "leonie": {
+     "id": "leonie"
+    }
+   },
+   "speaker": "leonie",
+   "expr": "heureux",
+   "tags": [
+    "science",
+    "souvenir"
+   ],
+   "text": [
+    "Léonie a rédigé un rapport de 200 pages : « Étude comportementale d'une famille en milieu confiné ». Vous êtes tous dedans. Avec des graphiques.",
+    "Elle propose de le publier « quand il y aura de nouveau des revues scientifiques »."
+   ],
+   "choices": [
+    {
+     "label": "Accepter d'être des cobayes célèbres",
+     "effects": "morale += 6; rel(leonie, hero) += 3; set(\"leonie_alliee\")",
+     "text": "Chapitre 7 : « Martine, ou la gouvernance par la soupe ». Chapitre 12 : « Le phénomène MY BOY ». Un best-seller annoncé.",
+     "expr": "hilare",
+     "tags": [
+      "humour",
+      "famille"
+     ]
+    },
+    {
+     "label": "Lui demander de rester avec la famille",
+     "effects": "set(\"leonie_alliee\"); rel(leonie, hero) += 4; morale += 4",
+     "text": "Elle hésite, ôte ses lunettes : « Vous savez quoi ? Vous êtes le phénomène le plus fascinant que j'aie étudié. Je reste. »",
+     "expr": "heureux",
+     "tags": [
+      "famille",
+      "bienveillant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "broc_arrivee",
+   "title": "Le marchand frappe à la porte",
+   "cat": "main",
+   "arc": "brocanteur",
+   "prio": 1,
+   "once": true,
+   "dayMin": 4,
+   "bg": "sas",
+   "sfx": "coins",
+   "roles": {
+    "broc": {
+     "id": "brocanteur",
+     "states": [
+      "dehors"
+     ]
+    },
+    "valerie": {
+     "any": [
+      "valerie",
+      "sacha",
+      "maelle"
+     ],
+     "optional": true
+    }
+   },
+   "speaker": "broc",
+   "expr": "heureux",
+   "tags": [
+    "commerce",
+    "inconnu"
+   ],
+   "text": [
+    "« Bonjour, bonjour ! » Un homme à casquette et barbe grise déballe son sac devant la trappe : piles, conserves, une lampe, et un « ouvre-boîte révolutionnaire ».",
+    "« La fin du monde, d'accord. Mais pas la fin du commerce ! Tout est négociable. Surtout ce qui ne l'est pas. »"
+   ],
+   "choices": [
+    {
+     "label": "Acheter des piles et une lampe",
+     "req": "water >= 8",
+     "reqText": "Pas assez d'eau à échanger",
+     "effects": "arc(\"brocanteur\") = 1; set(\"connu_brocanteur\"); water -= 6; item(\"piles\") += 2; security += 3; counter(\"broc_confiance\") += 1",
+     "text": "Échange honnête. Les piles marchent, la lampe aussi. « À la prochaine ! » Il y aura une prochaine.",
+     "expr": "heureux",
+     "tags": [
+      "commerce"
+     ]
+    },
+    {
+     "label": "Acheter l'ouvre-boîte révolutionnaire",
+     "effects": "arc(\"brocanteur\") = 1; set(\"connu_brocanteur\"); food -= 6; item(\"ouvre_boite\") += 1; schedule(\"broc_arnaque\", 2)",
+     "text": "« Il ouvre les boîtes, les bouteilles, et les cœurs ! » Tu l'achètes. Tu ne sais pas pourquoi.",
+     "expr": "hilare",
+     "tags": [
+      "commerce",
+      "humour"
+     ]
+    },
+    {
+     "label": "Laisser {valerie?quelqu'un} négocier",
+     "cond": "bound(valerie)",
+     "check": {
+      "who": "valerie",
+      "stat": "social",
+      "dc": 6
+     },
+     "effects": "arc(\"brocanteur\") = 1; set(\"connu_brocanteur\")",
+     "success": {
+      "text": "Négociation magistrale : des piles, une lampe ET des médicaments pour trois bouteilles d'eau. Le Brocanteur est presque impressionné.",
+      "effects": "water -= 3; item(\"piles\") += 1; item(\"medicaments\") += 1; counter(\"broc_confiance\") += 2",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "{valerie} repart avec trois bibelots inutiles et l'impression d'avoir fait une affaire.",
+      "effects": "water -= 4; item(\"bibelot\") += 2",
+      "expr": "triste"
+     },
+     "tags": [
+      "commerce",
+      "diplomatie"
+     ]
+    },
+    {
+     "label": "Refuser poliment",
+     "effects": "arc(\"brocanteur\") = 1; set(\"connu_brocanteur\")",
+     "text": "« Pas de souci ! Je repasserai. Je repasse toujours. » Il disparaît en sifflotant.",
+     "expr": "neutre",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "broc_machine",
+   "title": "L'affaire du siècle",
+   "cat": "main",
+   "arc": "brocanteur",
+   "prio": 2,
+   "once": true,
+   "dayMin": 8,
+   "bg": "sas",
+   "sfx": "coins",
+   "cond": "arc(\"brocanteur\") >= 1",
+   "roles": {
+    "broc": {
+     "id": "brocanteur",
+     "states": [
+      "dehors",
+      "invite"
+     ]
+    },
+    "eric": {
+     "any": [
+      "eric",
+      "didier",
+      "pierre"
+     ]
+    },
+    "valerie": {
+     "any": [
+      "valerie",
+      "sacha"
+     ],
+     "optional": true
+    },
+    "caroline": {
+     "any": [
+      "caroline",
+      "clement"
+     ],
+     "optional": true
+    }
+   },
+   "speaker": "broc",
+   "expr": "heureux",
+   "tags": [
+    "commerce",
+    "technique"
+   ],
+   "text": [
+    "Le Brocanteur revient avec une machine mystérieuse couverte de boutons et de cadrans : « Le Régénérateur Universel. Il répare tout. Ou presque. Prix d'ami : vingt conserves. »",
+    "{eric} a les yeux qui brillent. {caroline?Quelqu'un} fronce les sourcils : « Les cadrans ne sont pas branchés. »"
+   ],
+   "choices": [
+    {
+     "label": "Acheter la machine (20 conserves)",
+     "req": "food >= 20",
+     "reqText": "Pas assez de nourriture",
+     "effects": "arc(\"brocanteur\") = 2; food -= 20; item(\"regenerateur\") += 1; rel(eric, hero) += 3; schedule(\"broc_machine_effet\", 2)",
+     "text": "{eric} serre la machine dans ses bras. Le Brocanteur compte les conserves deux fois, en souriant.",
+     "expr": "hilare",
+     "tags": [
+      "commerce"
+     ]
+    },
+    {
+     "label": "Laisser {valerie?quelqu'un} négocier",
+     "cond": "bound(valerie)",
+     "check": {
+      "who": "valerie",
+      "stat": "social",
+      "dc": 6
+     },
+     "success": {
+      "text": "Dix conserves au lieu de vingt, garantie « à vie ». La vie de qui ? On ne sait pas.",
+      "effects": "arc(\"brocanteur\") = 2; food -= 10; item(\"regenerateur\") += 1; schedule(\"broc_machine_effet\", 2); counter(\"broc_confiance\") += 1",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "La négociation tourne mal : le prix monte à vingt-cinq. Vous refusez. {eric} boude.",
+      "effects": "arc(\"brocanteur\") = 2; rel(eric, hero) -= 1",
+      "expr": "triste"
+     },
+     "tags": [
+      "diplomatie"
+     ]
+    },
+    {
+     "label": "Écouter {caroline?les sceptiques}",
+     "effects": "arc(\"brocanteur\") = 2; rel(eric, hero) -= 2; rel(caroline, hero) += 2; counter(\"broc_confiance\") -= 1",
+     "text": "« Pas d'achat. » {eric} regarde la machine partir comme on regarde partir un amour de vacances.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "broc_machine_effet",
+   "title": "Le Régénérateur Universel",
+   "cat": "main",
+   "arc": "brocanteur",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "generateur",
+   "roles": {
+    "eric": {
+     "any": [
+      "eric",
+      "didier",
+      "pierre"
+     ]
+    }
+   },
+   "speaker": "eric",
+   "expr": "surpris",
+   "tags": [
+    "technique",
+    "commerce"
+   ],
+   "text": [
+    "{eric} branche le Régénérateur Universel sur le générateur. Les cadrans s'agitent. Une odeur de caramel brûlé envahit la pièce."
+   ],
+   "choices": [
+    {
+     "label": "Laisser la machine travailler",
+     "check": {
+      "who": "eric",
+      "stat": "bricolage",
+      "dc": 6
+     },
+     "success": {
+      "text": "Miracle : la machine contient un vrai régulateur militaire ! Le générateur tourne mieux que jamais. Et un tiroir secret contenait… une carte de la pièce interdite.",
+      "effects": "energy += 25; arc(\"piece\") = max(arc(\"piece\"), 2); schedule(\"piece_carnet\", 2); counter(\"broc_confiance\") += 2",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "BZZZT. Panne générale. Le Régénérateur Universel ne régénère rien. Il contient un réveil et des cailloux.",
+      "effects": "energy -= 15; set(\"panne_active\"); secret(\"broc_arnaque\"); counter(\"broc_confiance\") -= 2; schedule(\"broc_arnaque\", 2)",
+      "expr": "panique"
+     },
+     "tags": [
+      "technique",
+      "risque"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "broc_arnaque",
+   "title": "L'arnaque du siècle",
+   "cat": "main",
+   "arc": "brocanteur",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "sas",
+   "sfx": "knock",
+   "roles": {
+    "broc": {
+     "id": "brocanteur",
+     "states": [
+      "dehors",
+      "invite"
+     ]
+    },
+    "cont": {
+     "id": "contamine",
+     "optional": true
+    }
+   },
+   "speaker": "broc",
+   "expr": "mefiant",
+   "tags": [
+    "commerce",
+    "mensonge",
+    "conflit"
+   ],
+   "text": [
+    "L'objet acheté au Brocanteur est déjà cassé. Et le voilà justement qui frappe à la porte, tout sourire : « Un souci avec votre achat ? J'ai la solution ! Pour un petit supplément. »",
+    "{?cont:Le Contaminé s'approche et plisse les yeux : « Toi ! Tu m'as vendu une boussole qui indiquait le sud ! »|Son sourire est un peu trop large.}"
+   ],
+   "choices": [
+    {
+     "label": "Exiger un remboursement",
+     "check": {
+      "who": "hero",
+      "stat": "sang_froid",
+      "dc": 6
+     },
+     "success": {
+      "text": "Il rembourse, en marmonnant que « le commerce n'est plus ce qu'il était ». Il y ajoute même une boîte de pâtes, par fierté.",
+      "effects": "food += 10; arc(\"brocanteur\") = 3; counter(\"broc_confiance\") += 1",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Il s'esquive avec un clin d'œil : « Garantie expirée ! » La garantie durait deux jours.",
+      "effects": "arc(\"brocanteur\") = 3; counter(\"broc_confiance\") -= 2; morale -= 3",
+      "expr": "furieux"
+     },
+     "tags": [
+      "justice",
+      "commerce"
+     ]
+    },
+    {
+     "label": "Accepter une nouvelle transaction",
+     "effects": "arc(\"brocanteur\") = 3; water -= 5; item(\"pieces\") += 1",
+     "text": "Pour cinq bouteilles d'eau, il fournit une vraie pièce détachée. Elle marche ! Qui l'eût cru ?",
+     "expr": "surpris",
+     "tags": [
+      "commerce"
+     ]
+    },
+    {
+     "label": "Lui interdire de revenir",
+     "effects": "arc(\"brocanteur\") = 4; setSt(brocanteur, \"chasse\"); security += 3",
+     "text": "« Interdit de séjour ? Moi ? » Il part, vexé. On ne le reverra plus. Ou alors déguisé.",
+     "expr": "furieux",
+     "tags": [
+      "autoritaire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "broc_cle",
+   "title": "La clé ancienne",
+   "cat": "main",
+   "arc": "brocanteur",
+   "once": true,
+   "dayMin": 7,
+   "bg": "sas",
+   "sfx": "coins",
+   "cond": "arc(\"brocanteur\") >= 1 && st(brocanteur) != \"chasse\" && arc(\"piece\") < 3",
+   "roles": {
+    "broc": {
+     "id": "brocanteur",
+     "states": [
+      "dehors",
+      "invite"
+     ]
+    }
+   },
+   "speaker": "broc",
+   "expr": "mefiant",
+   "tags": [
+    "commerce",
+    "mystere",
+    "piece"
+   ],
+   "text": [
+    "Le Brocanteur sort une clé rouillée d'une poche secrète : « Trouvée juste à côté de votre bunker. Elle ouvre une porte secrète. Ou rien. C'est ça, le frisson. »",
+    "Elle est gravée de deux lettres à moitié effacées : « P. I. »"
+   ],
+   "choices": [
+    {
+     "label": "L'acheter (6 conserves)",
+     "req": "food >= 6",
+     "reqText": "Pas assez de nourriture",
+     "effects": "food -= 6; item(\"cle_rouillee\") += 1; arc(\"piece\") = max(arc(\"piece\"), 1)",
+     "text": "Tu l'achètes. Elle ressemble étrangement à la serrure de la pièce interdite.",
+     "expr": "heureux",
+     "tags": [
+      "commerce",
+      "mystere"
+     ]
+    },
+    {
+     "label": "Négocier en échange d'un bibelot",
+     "cond": "item(\"bibelot\") > 0 || item(\"trophee\") > 0 || item(\"nain_jardin\") > 0",
+     "effects": "item(\"bibelot\") -= 1; item(\"cle_rouillee\") += 1; counter(\"broc_confiance\") += 1",
+     "text": "« Un chat qui salue ? Une pièce de collection ! » Il repart ravi. Toi aussi.",
+     "expr": "hilare",
+     "tags": [
+      "commerce"
+     ]
+    },
+    {
+     "label": "Refuser",
+     "effects": "counter(\"broc_confiance\") -= 1",
+     "text": "« Comme vous voudrez. Je la vendrai au prochain bunker. Ils seront peut-être plus curieux. »",
+     "expr": "neutre",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "broc_marche_noir",
+   "title": "Concurrence déloyale",
+   "cat": "main",
+   "arc": "brocanteur",
+   "once": true,
+   "dayMin": 9,
+   "bg": "dortoir",
+   "cond": "flag(\"marche_noir\") && arc(\"brocanteur\") >= 1 && st(brocanteur) != \"chasse\"",
+   "roles": {
+    "broc": {
+     "id": "brocanteur",
+     "states": [
+      "dehors",
+      "invite"
+     ]
+    },
+    "vendeur": {
+     "any": [
+      "sacha",
+      "maelle",
+      "pierre"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "vendeur",
+   "expr": "furieux",
+   "tags": [
+    "commerce",
+    "marche_noir",
+    "conflit"
+   ],
+   "text": [
+    "Le Brocanteur a appris l'existence de la boutique de {vendeur}. Il propose : s'associer, la racheter, ou la faire couler.",
+    "{vendeur} fulmine : « Ce bunker a déjà un commerçant de génie. MOI. »"
+   ],
+   "choices": [
+    {
+     "label": "Associer les deux commerces",
+     "effects": "counter(\"influence_mn\") += 2; food += 8; rel(vendeur, hero) += 1",
+     "text": "La « Brocante du Bunker » ouvre : produits de l'extérieur, style de l'intérieur. Les prix sont scandaleux, mais la qualité aussi.",
+     "expr": "hilare",
+     "tags": [
+      "commerce"
+     ]
+    },
+    {
+     "label": "Protéger la boutique familiale",
+     "effects": "rel(vendeur, hero) += 3; counter(\"broc_confiance\") -= 1",
+     "text": "{vendeur} garde son monopole. Le Brocanteur hausse les épaules : « Le marché a toujours raison. Sauf quand il a tort. »",
+     "expr": "heureux",
+     "tags": [
+      "famille"
+     ]
+    },
+    {
+     "label": "Laisser le Brocanteur contrôler le marché",
+     "effects": "counter(\"influence_mn\") += 3; rel(vendeur, hero) -= 3; set(\"broc_monopole\")",
+     "text": "Le Brocanteur devient le maître du commerce du bunker. {vendeur} entre en résistance commerciale.",
+     "expr": "furieux",
+     "tags": [
+      "commerce",
+      "pouvoir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "broc_retour",
+   "title": "Le Brocanteur repasse",
+   "cat": "main",
+   "arc": "brocanteur",
+   "cooldown": 6,
+   "dayMin": 11,
+   "weight": 8,
+   "bg": "sas",
+   "sfx": "coins",
+   "cond": "arc(\"brocanteur\") >= 1 && arc(\"brocanteur\") < 4 && st(brocanteur) != \"chasse\"",
+   "roles": {
+    "broc": {
+     "id": "brocanteur",
+     "states": [
+      "dehors",
+      "invite"
+     ]
+    }
+   },
+   "speaker": "broc",
+   "expr": "heureux",
+   "tags": [
+    "commerce"
+   ],
+   "text": [
+    [
+     "« Toc toc ! C'est votre fournisseur préféré ! » Le Brocanteur est de retour, le sac plus plein que jamais.",
+     "Un sifflement familier derrière la porte. Le Brocanteur, une nouvelle fois, avec « une offre qui ne se refusera pas ».",
+     "Le Brocanteur frappe trois coups. Il porte un chapeau neuf. Il a dû faire de bonnes affaires ailleurs."
+    ]
+   ],
+   "choices": [
+    {
+     "label": "Acheter de l'eau",
+     "req": "food >= 8",
+     "reqText": "Pas assez de nourriture",
+     "effects": "food -= 8; water += 14; counter(\"broc_confiance\") += 1",
+     "text": "Des bouteilles scellées, de vraies. « Prix spécial client fidèle ! » Le prix était le même la dernière fois.",
+     "expr": "heureux",
+     "tags": [
+      "commerce"
+     ]
+    },
+    {
+     "label": "Acheter des médicaments",
+     "req": "water >= 8",
+     "reqText": "Pas assez d'eau",
+     "effects": "water -= 8; item(\"medicaments\") += 1",
+     "text": "Une boîte de pansements et de comprimés. La date de péremption est « une suggestion », dit-il.",
+     "expr": "mefiant",
+     "tags": [
+      "commerce"
+     ]
+    },
+    {
+     "label": "Juste discuter des nouvelles",
+     "effects": "morale += 3; counter(\"broc_confiance\") += 1",
+     "text": "Il raconte le monde dehors : des marchés qui renaissent, des gens qui se regroupent. Il n'a rien vendu, mais il repart content.",
+     "expr": "heureux",
+     "tags": [
+      "espoir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "broc_conclusion",
+   "title": "La dernière affaire",
+   "cat": "main",
+   "arc": "brocanteur",
+   "prio": 1,
+   "once": true,
+   "dayMin": 24,
+   "bg": "sas",
+   "sfx": "coins",
+   "cond": "arc(\"brocanteur\") >= 1 && st(brocanteur) != \"chasse\"",
+   "roles": {
+    "broc": {
+     "id": "brocanteur",
+     "states": [
+      "dehors",
+      "invite"
+     ]
+    }
+   },
+   "speaker": "broc",
+   "expr": "triste",
+   "tags": [
+    "commerce",
+    "souvenir"
+   ],
+   "text": [
+    "Le Brocanteur passe une dernière fois. Il ôte sa casquette : « Vous sortez bientôt, hein ? Alors j'ai une dernière offre. Gratuite. »",
+    "Il sort une carte détaillée de la région, avec tous les points d'eau et les marchés. « Pour vos premiers pas dehors. »"
+   ],
+   "choices": [
+    {
+     "label": "Accepter, et l'inviter au dernier repas",
+     "effects": "arc(\"brocanteur\") = 4; set(\"carte_region\"); morale += 6; set(\"broc_ami\")",
+     "text": "Il reste dîner. Il raconte ses meilleures arnaques. Tout le monde rit, même ceux qu'il a arnaqués.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Accepter, mais vérifier qu'il n'y a pas de piège",
+     "effects": "arc(\"brocanteur\") = 4; set(\"carte_region\"); security += 3",
+     "text": "Aucun piège. Juste une carte, un clin d'œil, et un « bonne chance » sincère. Le Brocanteur avait un cœur, finalement.",
+     "expr": "heureux",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  }
+ ]
+}

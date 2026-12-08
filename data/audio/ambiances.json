@@ -1,0 +1,16 @@
+{
+  "_doc": "Ambiances sonores ORIGINALES par lieu (décor de la scène). type : hum (bourdonnement grave), static (grésillement filtré), drip (gouttes irrégulières), wind (souffle), room (léger bruit de pièce). freq = fréquence principale (Hz), vol = volume relatif (très bas). Données partagées web / ESP32.",
+  "lieux": {
+    "commune":    { "type": "room",   "freq": 400,  "vol": 0.25 },
+    "generateur": { "type": "hum",    "freq": 55,   "vol": 0.6 },
+    "reserve":    { "type": "drip",   "freq": 1400, "vol": 0.35 },
+    "dortoir":    { "type": "room",   "freq": 250,  "vol": 0.2 },
+    "sas":        { "type": "hum",    "freq": 40,   "vol": 0.35 },
+    "radio":      { "type": "static", "freq": 2500, "vol": 0.35 },
+    "cuisine":    { "type": "drip",   "freq": 900,  "vol": 0.25 },
+    "couloir":    { "type": "wind",   "freq": 300,  "vol": 0.3 },
+    "piece":      { "type": "wind",   "freq": 180,  "vol": 0.3 },
+    "dehors":     { "type": "wind",   "freq": 500,  "vol": 0.5 },
+    "toit":       { "type": "wind",   "freq": 700,  "vol": 0.55 }
+  }
+}

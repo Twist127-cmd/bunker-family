@@ -1,0 +1,434 @@
+{
+ "_doc": "COMPORTEMENTS AUTOMATIQUES (fiches V3) : chaque PNJ agit seul en début de journée si sa condition est réunie. Conditionnels, jamais purement aléatoires. x = le PNJ. text = chaîne ou tableau de variantes.",
+ "initiatives": [
+  {
+   "key": "eric_outils",
+   "who": "eric",
+   "prio": 3,
+   "cooldown": 4,
+   "cond": "energy < 40 || flag(\"panne_active\")",
+   "effects": "energy += 6; counter(\"cables_eric\") += 1",
+   "expr": "heureux",
+   "text": [
+    "Éric est parti chercher ses outils sans demander l'avis de personne. Énergie +6, et trois câbles de plus au sol.",
+    "Pendant la nuit, Éric a « juste vérifié un truc » sur le générateur. Énergie +6. Il reste une vis en trop.",
+    "Éric a bricolé un régulateur avec un grille-pain. Énergie +6. Le grille-pain ne fera plus jamais de toasts.",
+    "À 5 h du matin, Éric tapote le générateur en chantonnant. Énergie +6. Il appelle ça « un réglage fin ».",
+    "Éric a passé la nuit à « optimiser » le câblage. Énergie +6. Il y a désormais un câble qui traverse la cuisine."
+   ]
+  },
+  {
+   "key": "valerie_calin",
+   "who": "valerie",
+   "prio": 2,
+   "cooldown": 3,
+   "cond": "morale < 55",
+   "effects": "morale += 3",
+   "expr": "heureux",
+   "text": [
+    "Valérie distribue câlins, massages et une « mystérieuse technique ». Moral +3.",
+    "Valérie a fait le tour des lits pour souhaiter bonne journée à chacun. Personnellement. Moral +3.",
+    "Valérie propose un « cercle d'énergie positive » au petit-déjeuner. Tout le monde lève les yeux au ciel, puis participe. Moral +3.",
+    "Valérie a laissé un petit mot gentil sous chaque oreiller. Moral +3. Celui de Lise disait « souris un peu »."
+   ]
+  },
+  {
+   "key": "clement_plan",
+   "who": "clement",
+   "prio": 2,
+   "cooldown": 3,
+   "cond": "morale < 45 || food < 30 || energy < 30",
+   "effects": "counter(\"plans_clement\") += 1; morale += 1",
+   "expr": "heureux",
+   "text": [
+    "Clément affiche un nouveau plan au mur. Personne n'a demandé. Le plan précédent date d'hier.",
+    "Clément a réorganisé les étagères par « ordre d'urgence logistique ». Personne ne retrouve plus rien.",
+    "Clément propose un « point rapide de cinq minutes ». Il dure quarante minutes. Moral +1, quand même.",
+    "Clément a calculé l'itinéraire optimal pour aller aux toilettes. Il est affiché. Il y a des flèches."
+   ]
+  },
+  {
+   "key": "marie_enquete",
+   "who": "marie",
+   "prio": 2,
+   "cooldown": 4,
+   "cond": "flag(\"bruit\") || flag(\"panne_active\")",
+   "effects": "unset(\"bruit\"); security += 3",
+   "expr": "panique",
+   "text": [
+    "Au moindre bruit bizarre, Marie lance une enquête digne d'un film d'horreur. Elle vérifie toutes les portes. Sécurité +3.",
+    "Marie a fait une ronde nocturne avec sa lampe torche, en commentant à voix basse comme un documentaire. Sécurité +3.",
+    "Marie a tendu des fils avec des casseroles devant la porte « comme dans les films ». Sécurité +3. Didier s'est pris les pieds dedans.",
+    "Marie a passé la nuit à écouter les murs avec un verre. Elle a entendu « des choses ». Sécurité +3."
+   ]
+  },
+  {
+   "key": "pierre_blague",
+   "who": "pierre",
+   "prio": 1,
+   "cooldown": 3,
+   "cond": "morale < 45",
+   "effects": "morale += 2",
+   "expr": "hilare",
+   "text": [
+    "Le moral baisse, Pierre tente une blague. La moitié du bunker rit. L'autre moitié soupire. Moral +2.",
+    "Pierre a organisé un concours de grimaces au petit-déjeuner. Il a triché en faisant la sienne au naturel. Moral +2.",
+    "Pierre a fait le tour du bunker en portant Jean-Pierre sur son dos « pour l'entraînement ». Moral +2.",
+    "Pierre a imité tout le monde pendant le dîner. Même Martine a ri. Une seconde. Moral +2."
+   ]
+  },
+  {
+   "key": "hatim_commente",
+   "who": "hatim",
+   "prio": 1,
+   "cooldown": 4,
+   "cond": "security < 60",
+   "effects": "security -= 2; morale += 2",
+   "expr": "hilare",
+   "text": [
+    "Hatim commente tout à voix haute. « MY BOY, CETTE CONSERVE EST INCROYABLE ! » Moral +2, discrétion −2.",
+    "Hatim a fait son échauffement matinal en criant les chiffres. Tous les chiffres. Moral +2, discrétion −2.",
+    "Hatim raconte son rêve de la nuit à tout le bunker. En entier. Très fort. Moral +2, discrétion −2.",
+    "Hatim chante sous la douche. La surface aussi profite du concert. Moral +2, discrétion −2.",
+    "Hatim a commenté le petit-déjeuner comme un match de foot : « ET MARTINE SERT LA SOUPE ! INCROYABLE ! » Moral +2, discrétion −2.",
+    "Hatim a appris à Jadis à dire « MY BOY ». Puis il a appris à tout le monde à le dire. Moral +2, discrétion −2.",
+    "Hatim a fait une conférence sur l'informatique à des gens qui dormaient. Très fort. Moral +2, discrétion −2."
+   ]
+  },
+  {
+   "key": "maelle_allies",
+   "who": "maelle",
+   "prio": 2,
+   "cooldown": 3,
+   "cond": "mood(x) <= 4",
+   "effects": "counter(\"clans\") += 1",
+   "expr": "mefiant",
+   "text": [
+    "Sa batterie sociale est vide : Maëlle s'isole et chuchote avec ses alliés. Un clan se dessine.",
+    "Maëlle a passé la journée seule dans un coin. En ressortant, elle a deux nouveaux alliés. Personne ne sait comment.",
+    "Maëlle a lancé une petite rumeur « pour voir ». Ça marche très bien. Trop bien.",
+    "Maëlle a construit un fort en cartons « pour être tranquille ». Il a maintenant une liste d'invités."
+   ]
+  },
+  {
+   "key": "xavier_volontaire",
+   "who": "xavier",
+   "prio": 2,
+   "cooldown": 4,
+   "cond": "food < 35 || water < 35",
+   "effects": "food += 4; water += 4",
+   "expr": "heureux",
+   "text": [
+    "Xavier s'est porté volontaire pour une petite sortie « sans danger ». Il revient avec quelques vivres. Et une écorchure.",
+    "Xavier est sorti à l'aube sans prévenir. Il revient avec des bouteilles et un grand sourire. Nourriture et eau +4.",
+    "Xavier a escaladé une bouche d'aération « juste pour voir ». Il en rapporte un sac de provisions. +4 partout.",
+    "Mot sur la table : « Parti chercher des trucs. Pas risqué. » Xavier revient deux heures plus tard, chargé. +4 partout."
+   ]
+  },
+  {
+   "key": "caroline_recompte",
+   "who": "caroline",
+   "prio": 3,
+   "cooldown": 5,
+   "cond": "food < 50 || flag(\"raviolis_secret\")",
+   "effects": "food += 2; set(\"stocks_audites\")",
+   "expr": "mefiant",
+   "text": [
+    "Un chiffre lui semblait suspect : Caroline a tout recompté. Elle retrouve deux boîtes oubliées.",
+    "Caroline a refait l'inventaire à 6 h du matin. Résultat : deux boîtes de plus et une liste de suspects.",
+    "Caroline a étiqueté chaque conserve avec une date et un numéro. Nourriture +2. Le bunker a peur.",
+    "Caroline a croisé l'inventaire avec le planning des repas. Elle a trouvé une erreur. Elle la corrige avec satisfaction.",
+    "Caroline a retrouvé deux boîtes coincées derrière le chauffe-eau. Elle les a ajoutées au registre avec une note sévère.",
+    "Caroline a vérifié les dates de péremption. Deux boîtes sont encore bonnes « jusqu'en 2031 ». Nourriture +2."
+   ]
+  },
+  {
+   "key": "louis_porte",
+   "who": "louis",
+   "prio": 1,
+   "cooldown": 3,
+   "cond": "security < 50",
+   "effects": "security += 3",
+   "expr": "heureux",
+   "text": [
+    "Louis a porté tous les sacs de sable devant la porte. En courant. Sécurité +3.",
+    "Louis a fait cinquante allers-retours avec des caisses pour barricader le sas. Il n'est même pas essoufflé. Sécurité +3.",
+    "Louis a déplacé l'armoire devant la trappe. Tout seul. Avec les vêtements dedans. Sécurité +3.",
+    "Louis s'est proposé comme « garde du corps de la porte ». Il a fait des pompes devant toute la nuit. Sécurité +3."
+   ]
+  },
+  {
+   "key": "sacha_relooke",
+   "who": "sacha",
+   "prio": 1,
+   "cooldown": 4,
+   "cond": "morale < 60",
+   "effects": "morale += 2",
+   "expr": "heureux",
+   "text": [
+    "Sacha a transformé de vieux rideaux en ponchos « collection apocalypse ». Moral +2.",
+    "Sacha a improvisé un défilé de mode avec des sacs de couchage. Jean-Pierre a gagné. Moral +2.",
+    "Sacha a recousu les chaussettes trouées de tout le monde. Avec des motifs. Moral +2.",
+    "Sacha a créé des badges « Survivant de l'année » en capsules de bouteille. Moral +2."
+   ]
+  },
+  {
+   "key": "salome_isole",
+   "who": "salome",
+   "prio": 3,
+   "cooldown": 3,
+   "cond": "relAvg(hero) < 0 || morale < 40",
+   "effects": "allMood(1)",
+   "expr": "heureux",
+   "text": [
+    "Salomé passe voir chaque personne isolée, avec une tisane et un sourire. Humeur générale +1.",
+    "Salomé a écouté les plaintes de tout le monde pendant une heure, sans interrompre. Humeur générale +1.",
+    "Salomé a réconcilié deux personnes avant le petit-déjeuner. Elle ne dira pas lesquelles. Humeur +1.",
+    "Salomé a préparé une tisane pour chacun, avec le prénom écrit sur la tasse. Humeur générale +1."
+   ]
+  },
+  {
+   "key": "didier_fuite",
+   "who": "didier",
+   "prio": 3,
+   "cooldown": 4,
+   "cond": "water < 40",
+   "effects": "water += 5",
+   "expr": "hilare",
+   "text": [
+    "Didier s'est jeté sur une fuite avant même de lire le problème. Eau +5. Puis il raconte sa blague.",
+    "Didier a resserré tous les raccords du bunker « par principe ». Eau +5. Il en a démonté deux pour voir.",
+    "Didier a récupéré l'eau de condensation avec une bassine et beaucoup de fierté. Eau +5.",
+    "Didier a colmaté une fuite avec du scotch, de la ficelle et une chaussette. Eau +5. La chaussette était à quelqu'un.",
+    "Didier a entendu « goutter » pendant la nuit. Il s'est levé, a réparé, s'est recouché. Eau +5. Il ronflait déjà en revenant.",
+    "Didier a fabriqué un récupérateur d'eau avec un parapluie retourné. Eau +5. C'est moche, mais ça marche."
+   ]
+  },
+  {
+   "key": "nathalie_pousse",
+   "who": "nathalie",
+   "prio": 1,
+   "cooldown": 4,
+   "cond": "flag(\"potager\") || day >= 6",
+   "effects": "food += 2",
+   "expr": "hilare",
+   "text": [
+    "Nathalie a trouvé un pot et un peu de terre. Quelque chose pousse déjà. Nourriture +2.",
+    "Nathalie a fait germer des lentilles dans un gobelet. Elle les présente à tout le monde comme ses enfants. Nourriture +2.",
+    "Nathalie a planté des graines dans une vieille botte. Ça pousse. Personne ne veut savoir comment. Nourriture +2.",
+    "Nathalie parle à ses plantes tous les matins. Elles ont l'air d'apprécier. Nourriture +2."
+   ]
+  },
+  {
+   "key": "antonin_suit",
+   "who": "antonin",
+   "prio": 1,
+   "cooldown": 4,
+   "cond": "security < 45",
+   "effects": "security += 4",
+   "expr": "hilare",
+   "text": [
+    "Antonin a suivi la mission la plus drôle du jour : souder des casseroles sur la porte. Sécurité +4.",
+    "Antonin a renforcé les gonds du sas « parce que c'était marrant ». Sécurité +4.",
+    "Antonin a soudé des grilles sur les aérations. Il a vomi deux fois, mais c'est solide. Sécurité +4.",
+    "Antonin a fabriqué une alarme avec des boîtes de conserve et du fil de fer. Sécurité +4."
+   ]
+  },
+  {
+   "key": "lise_autrement",
+   "who": "lise",
+   "prio": 2,
+   "cooldown": 3,
+   "cond": "leader >= 0 && !isHero(leader)",
+   "effects": "rel(x, leader) -= 1; water += 2",
+   "expr": "mefiant",
+   "text": [
+    "Plus on donne d'ordres à Lise, plus elle trouve une autre façon de faire. Elle a économisé l'eau de la vaisselle « à sa manière ».",
+    "Lise a ignoré le planning du chef et réorganisé la réserve. C'est mieux. C'est insupportable, mais c'est mieux. Eau +2.",
+    "Lise a refusé de faire la corvée imposée, mais a réparé le robinet qui fuyait. « Pas parce qu'on me l'a demandé. » Eau +2.",
+    "Lise a affiché sur le mur du chef : « Contre-propositions ». La liste est longue. L'une d'elles économise l'eau. +2."
+   ]
+  },
+  {
+   "key": "jp_inconnus",
+   "who": "jean_pierre",
+   "prio": 1,
+   "cooldown": 3,
+   "cond": "morale < 65",
+   "effects": "morale += 2; food -= 1",
+   "expr": "hilare",
+   "text": [
+    "Jean-Pierre a sympathisé avec tout le monde autour d'un petit verre imaginaire. Moral +2.",
+    "Jean-Pierre a peint une fresque sur le mur de la salle commune : un apéritif sur une plage. Moral +2.",
+    "Jean-Pierre a raconté la même histoire à cinq personnes. Elle était meilleure à chaque fois. Moral +2.",
+    "Jean-Pierre a organisé une « dégustation » de conserves avec commentaires de sommelier. Moral +2."
+   ]
+  },
+  {
+   "key": "martine_nourrit",
+   "who": "martine",
+   "prio": 3,
+   "cooldown": 4,
+   "cond": "food < 40 && food >= 5",
+   "effects": "morale += 3; food -= 1",
+   "expr": "heureux",
+   "text": [
+    "Quelqu'un avait faim : Martine a nourri tout le monde avec presque rien. Moral +3.",
+    "Martine a fait des crêpes. Avec quoi ? Personne ne sait. Personne ne pose de question. Moral +3.",
+    "Martine a transformé trois restes en « plat du jour ». Elle a même fait une ardoise. Moral +3.",
+    "Martine a resservi tout le monde deux fois « parce que vous êtes tout maigres ». Moral +3.",
+    "Martine a cuisiné une « soupe de la dernière chance ». C'est la quatrième dernière chance de la semaine. Moral +3.",
+    "Martine a fait goûter sa sauce à tout le bunker, un par un, en guettant les réactions. Personne n'a osé dire « salé ». Moral +3."
+   ]
+  },
+  {
+   "key": "abou_vol",
+   "who": "abou",
+   "prio": 2,
+   "cooldown": 4,
+   "cond": "attr(x, \"faim\") >= 7 && food >= 3",
+   "effects": "food -= 1; attr(x, \"faim\") = 1; sfx(\"sniff\")",
+   "expr": "hilare",
+   "text": [
+    "Abou a ouvert le placard de la réserve avec son museau. Deux boîtes ont disparu. Il digère, satisfait.",
+    "Abou a volé un paquet de biscuits et l'a caché sous le lit de Maëlle. Les miettes l'ont trahi.",
+    "On retrouve Abou endormi dans la réserve, le ventre rond, au milieu des emballages. Il ronfle.",
+    "Abou a obtenu trois rations en faisant les yeux doux à trois personnes différentes. Stratège."
+   ]
+  },
+  {
+   "key": "abou_calin",
+   "who": "abou",
+   "prio": 1,
+   "cooldown": 4,
+   "cond": "morale < 50",
+   "effects": "allMood(1); morale += 1",
+   "expr": "heureux",
+   "text": [
+    "Abou a fait le tour du dortoir pour poser sa tête sur chaque genou. Le moral remonte un peu.",
+    "Abou a décidé que la personne la plus triste du bunker aurait droit à une séance de câlins. Elle a duré une heure.",
+    "Abou s'est roulé sur le dos au milieu de la salle commune. Impossible de rester grognon. Moral +2."
+   ]
+  },
+  {
+   "key": "abou_flair",
+   "who": "abou",
+   "prio": 2,
+   "cooldown": 5,
+   "cond": "attr(x, \"confiance\") >= 7",
+   "effects": "food += 4; sfx(\"bark\")",
+   "expr": "heureux",
+   "text": [
+    "Abou a gratté une plinthe pendant une heure. Derrière : deux boîtes de conserve oubliées. Bon chien !",
+    "Le flair d'Abou a mené jusqu'à un sac de riz caché derrière le chauffe-eau. Nourriture +4.",
+    "Abou aboie devant une caisse. Dedans : des biscuits militaires. Il en réclame sa part, légitimement."
+   ]
+  },
+  {
+   "key": "abou_monstre_flair",
+   "who": "abou",
+   "prio": 2,
+   "cooldown": 4,
+   "cond": "st(monstre) == \"cache\" && arc(\"monstre\") >= 1",
+   "effects": "sfx(\"bark\")",
+   "expr": "furieux",
+   "text": [
+    "Abou a grogné toute la nuit devant la grille du couloir. Le poil hérissé. Quelque chose était derrière.",
+    "Abou refuse de passer près de la grille d'aération. Il gémit et recule.",
+    "Abou a aboyé contre le mur pendant dix minutes. Puis le mur a grogné en retour. Tout le monde a entendu."
+   ]
+  },
+  {
+   "key": "jadis_repete",
+   "who": "jadis",
+   "prio": 1,
+   "cooldown": 3,
+   "cond": "true",
+   "effects": "morale += 1; sfx(\"chirp\")",
+   "expr": "hilare",
+   "text": [
+    "Au petit-déjeuner, Jadis répète {echo} avec la voix exacte de {echo_qui}. Tout le monde rit, sauf {echo_qui}.",
+    "Jadis a passé la matinée à imiter {echo_qui} : {echo} Encore, et encore, et encore.",
+    "Jadis a appris une nouvelle phrase : {echo} Elle la place au pire moment, évidemment."
+   ]
+  },
+  {
+   "key": "jadis_myboy",
+   "who": "jadis",
+   "prio": 2,
+   "cooldown": 4,
+   "cond": "flag(\"jadis_myboy\")",
+   "effects": "morale += 1; security -= 1",
+   "expr": "hilare",
+   "text": [
+    "6 h du matin : « MY BOOOOY ! » Jadis et Hatim se saluent. Le bunker entier se réveille.",
+    "Jadis a crié « MY BOY ! » pendant la sieste générale. Personne ne dort plus. Tout le monde rit."
+   ]
+  },
+  {
+   "key": "monstre_vol_nuit",
+   "who": "monstre",
+   "states": [
+    "cache"
+   ],
+   "anonymous": true,
+   "prio": 3,
+   "cooldown": 5,
+   "cond": "day >= 3 && counter(\"mon_ami\") < 2 && arc(\"monstre\") < 3",
+   "effects": "food -= 1; sfx(\"scratch\")",
+   "expr": "neutre",
+   "text": [
+    "Pendant la nuit, des boîtes ont disparu de la réserve. Les couvercles ont été retrouvés… mâchés.",
+    "Au matin, un sac de riz est éventré et des traces mènent vers une grille d'aération. Personne n'a rien entendu.",
+    "Quelqu'un a mangé tout le pain sec cette nuit. Il reste des griffures sur l'étagère.",
+    "Une boîte de sardines a été ouverte, vidée, puis remise à sa place. Vide. Avec le couvercle refermé. Qui fait ça ?",
+    "Les biscuits de secours ont disparu. À leur place, on a trouvé un caillou bien rond. Un échange ?",
+    "Au matin, la réserve sent la bête mouillée. Il manque deux conserves et une chaussette.",
+    "Le sac de pommes de terre a été traîné jusqu'à une grille. Il n'est pas passé. Il reste coincé là, à moitié mangé.",
+    "Une trace de patte boueuse sur l'étagère du haut. Énorme. Trois doigts. Et il manque le pot de confiture."
+   ]
+  },
+  {
+   "key": "monstre_garde",
+   "who": "monstre",
+   "prio": 2,
+   "cooldown": 3,
+   "cond": "counter(\"mon_ami\") >= 3",
+   "effects": "security += 4",
+   "expr": "heureux",
+   "text": [
+    "Gros Grrr a monté la garde devant le sas toute la nuit. Il a l'air très sérieux. Sécurité +4.",
+    "Gros Grrr a rapporté un pied-de-biche abandonné par des rôdeurs. Il le dépose devant la porte, fier.",
+    "Gros Grrr patrouille dans les conduits. Plus aucun rat dans le bunker. Sécurité +4."
+   ]
+  },
+  {
+   "key": "contamine_histoire",
+   "who": "contamine",
+   "prio": 1,
+   "cooldown": 3,
+   "cond": "true",
+   "effects": "morale += 2",
+   "expr": "hilare",
+   "text": [
+    "Le Contaminé a raconté comment il a échappé à une meute de chiens-robots. Personne n'y croit. Tout le monde adore.",
+    "Le Contaminé a passé la soirée à raconter ses aventures. Dans la version d'hier, il était pilote. Aujourd'hui, cuisinier.",
+    "Le Contaminé a réparé trois choses en racontant quatre mensonges. Le bilan est positif."
+   ]
+  },
+  {
+   "key": "leonie_observe",
+   "who": "leonie",
+   "prio": 1,
+   "cooldown": 4,
+   "cond": "true",
+   "effects": "energy += 2",
+   "expr": "mefiant",
+   "text": [
+    "Léonie a observé la famille pendant le dîner en prenant des notes. Elle a souligné « Martine » trois fois.",
+    "Léonie a optimisé le circuit électrique « pour la science ». Énergie +2. Elle a aussi étiqueté le grille-pain.",
+    "Léonie a passé la nuit à analyser un échantillon de soupe. Conclusion : « Fascinant. Et salé. »"
+   ]
+  }
+ ]
+}

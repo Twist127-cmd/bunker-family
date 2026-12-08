@@ -1,0 +1,2023 @@
+{
+ "_doc": "Chapitres croisés (liaisons entre intrigues), scènes de fin de partie (jours 12-30) et seconde graine personnelle de chaque survivant V3.",
+ "events": [
+  {
+   "id": "x_archives_election",
+   "title": "Les cassettes de la campagne",
+   "cat": "main",
+   "prio": 2,
+   "once": true,
+   "dayMin": 8,
+   "bg": "commune",
+   "cond": "flag(\"archives_vues\") && (pending(\"pouvoir_elections\") || leader >= 0)",
+   "roles": {
+    "manip": {
+     "cond": "tag(x,'maligne') || tag(x,'clans') || tag(x,'persuasive') || tag(x,'vendeur')",
+     "pick": "random"
+    },
+    "cible": {
+     "cond": "x != manip && (x == leader || tag(x,'autoritaire') || tag(x,'organisateur'))",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "manip",
+   "expr": "mefiant",
+   "tags": [
+    "pouvoir",
+    "chantage",
+    "surveillance"
+   ],
+   "text": [
+    "{manip} a extrait des archives de la caméra une cassette gênante : {cible?le chef} y danse seul en chaussettes, à 3 h du matin.",
+    "« Une diffusion publique, et sa carrière politique est terminée. Je dis ça, je dis rien. »"
+   ],
+   "choices": [
+    {
+     "label": "Diffuser la cassette",
+     "effects": "relAll(cible, -2); morale += 6; rel(cible, hero) -= 4; memory(cible, hero, \"humiliation\"); counter(\"opposition\") += 2",
+     "text": "Fou rire général. {cible?Le chef} devient « le danseur de minuit ». Son autorité ne s'en remettra jamais.",
+     "expr": "hilare",
+     "tags": [
+      "humiliation",
+      "pouvoir"
+     ]
+    },
+    {
+     "label": "Détruire la cassette",
+     "effects": "rel(cible, hero) += 3; rel(manip, hero) -= 2; secret(\"camera_archives\")",
+     "text": "La bande magnétique finit en guirlande de Noël. {cible?Le chef} ne saura jamais à quel point tu l'as sauvé{cible||e}.",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant",
+      "justice"
+     ]
+    },
+    {
+     "label": "Danser à ton tour en public",
+     "effects": "morale += 8; relAll(hero, 1)",
+     "text": "Tu lances une soirée « danse en chaussettes ». Plus personne ne peut se moquer de personne. Le chantage est mort.",
+     "expr": "hilare",
+     "tags": [
+      "humour",
+      "fete"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_ordi_candidat",
+   "title": "Le candidat numérique",
+   "cat": "main",
+   "prio": 2,
+   "once": true,
+   "dayMin": 10,
+   "bg": "radio",
+   "sfx": "computer",
+   "cond": "flag(\"ordinateur_actif\") && arc(\"pouvoir\") >= 1",
+   "roles": {
+    "geek": {
+     "any": [
+      "hatim",
+      "clement",
+      "eric",
+      "caroline"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "geek",
+   "expr": "surpris",
+   "tags": [
+    "ordinateur",
+    "vote",
+    "pouvoir"
+   ],
+   "text": [
+    "L'écran vert affiche : « CANDIDATURE DÉPOSÉE. PROGRAMME : EFFICACITÉ 100 %. ÉMOTIONS 0 %. »",
+    "L'ordinateur du bunker se présente aux élections. Et il a déjà calculé qu'il gagnerait."
+   ],
+   "choices": [
+    {
+     "label": "Le laisser se présenter",
+     "effects": "counter(\"ordinateur\") += 3; morale -= 4; food += 6",
+     "text": "Son discours dure 0,3 seconde : « JE SUIS OPTIMAL. » Trois personnes votent pour lui. Les autres ont peur.",
+     "expr": "panique",
+     "tags": [
+      "vote",
+      "ordinateur"
+     ]
+    },
+    {
+     "label": "Lui interdire de voter",
+     "effects": "counter(\"ordinateur\") -= 2; morale += 3",
+     "text": "« ERREUR : DÉMOCRATIE NON OPTIMISÉE. » Il boude en affichant des points de suspension pendant deux jours.",
+     "expr": "hilare",
+     "tags": [
+      "liberte"
+     ]
+    },
+    {
+     "label": "Débrancher pendant son discours",
+     "effects": "unset(\"ordinateur_actif\"); secret(\"algo_moral\"); morale += 8; rel(geek, hero) -= 1",
+     "text": "Écran noir en plein meeting. La salle applaudit. C'était le meilleur discours de la campagne.",
+     "expr": "hilare",
+     "tags": [
+      "rebellion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_champi_ventilation",
+   "title": "Champignons dans la ventilation",
+   "cat": "main",
+   "prio": 2,
+   "once": true,
+   "dayMin": 11,
+   "bg": "couloir",
+   "cond": "arc(\"champignons\") >= 1 && arc(\"champignons\") < 9",
+   "roles": {
+    "soudeur": {
+     "any": [
+      "antonin",
+      "didier",
+      "pierre",
+      "eric"
+     ],
+     "optional": true,
+     "pick": "random"
+    },
+    "savant": {
+     "cond": "stat(x,'intelligence') >= 7",
+     "pick": "max:intelligence",
+     "optional": true
+    }
+   },
+   "speaker": "savant",
+   "expr": "mefiant",
+   "tags": [
+    "champignons",
+    "air",
+    "panne"
+   ],
+   "text": [
+    "Les champignons mystérieux ont colonisé le conduit d'aération. L'air prend un goût de forêt humide.",
+    "{savant?Quelqu'un} : « Ils filtrent peut-être l'air. Ou ils nous préparent quelque chose. »"
+   ],
+   "choices": [
+    {
+     "label": "Nettoyer le conduit",
+     "effects": "unlockArc(\"air\"); arc(\"champignons\") = 9; energy -= 4; sicken(soudeur)",
+     "text": "{soudeur?Quelqu'un} rampe dans le conduit avec une spatule. Mission accomplie, estomac en vrac.",
+     "expr": "triste",
+     "tags": [
+      "reparation"
+     ]
+    },
+    {
+     "label": "Les garder comme filtre naturel",
+     "check": {
+      "who": "hero",
+      "stat": "chance",
+      "dc": 6
+     },
+     "success": {
+      "text": "L'air n'a jamais été aussi pur. Le bunker sent le sous-bois. Nathalie est aux anges.",
+      "effects": "morale += 6; security += 2; secret(\"champignon_lumineux\")",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Les champignons bouchent tout. Tout le monde tousse. On nettoie en urgence.",
+      "effects": "unlockArc(\"air\"); schedule(\"air_crise\", 1); morale -= 4",
+      "expr": "panique"
+     },
+     "tags": [
+      "risque",
+      "science"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_radio_porte",
+   "title": "Avertissement radio",
+   "cat": "main",
+   "prio": 2,
+   "once": true,
+   "dayMin": 7,
+   "bg": "radio",
+   "sfx": "radio",
+   "cond": "arc(\"radio\") >= 2 && arc(\"radio\") < 9 && arcOn(\"porte\") && arc(\"porte\") == 0",
+   "roles": {
+    "papi": {
+     "any": [
+      "jean_pierre",
+      "martine"
+     ],
+     "optional": true
+    }
+   },
+   "speaker": "papi",
+   "expr": "surpris",
+   "tags": [
+    "radio",
+    "inconnu",
+    "prudence"
+   ],
+   "text": [
+    "La radio grésille : « Attention, des groupes frappent aux portes en se faisant passer pour des blessés. N'ouvrez pas. »",
+    "{papi?Quelqu'un} : « HEIN ? On doit ouvrir aux blessés ? » Non. Justement non."
+   ],
+   "choices": [
+    {
+     "label": "Renforcer la porte et prévenir tout le monde",
+     "effects": "security += 8; set(\"alerte_porte\")",
+     "text": "Consigne affichée sur le sas : « ON N'OUVRE PAS. MÊME POUR UN APÉRO. » Jean-Pierre conteste la dernière partie.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Prévoir un « mot de passe » pour les vrais amis",
+     "effects": "security += 4; morale += 2; set(\"mot_de_passe\")",
+     "text": "Le mot de passe est « raviolis ». Tout le monde l'a déjà dit trois fois à voix haute. Il faudra en changer.",
+     "expr": "hilare",
+     "tags": [
+      "humour",
+      "organisation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_potager_vol",
+   "title": "Les tomates volées",
+   "cat": "main",
+   "prio": 2,
+   "once": true,
+   "dayMin": 8,
+   "bg": "reserve",
+   "cond": "flag(\"potager\") && arcOn(\"voleur\")",
+   "roles": {
+    "jardinier": {
+     "any": [
+      "nathalie",
+      "martine",
+      "valerie"
+     ],
+     "pick": "random"
+    },
+    "suspect": {
+     "cond": "tag(x,'fetard') || tag(x,'ado') || tag(x,'rapide') || tag(x,'impulsif')",
+     "pick": "minrel:jardinier"
+    }
+   },
+   "speaker": "jardinier",
+   "expr": "furieux",
+   "tags": [
+    "vol",
+    "jardin",
+    "accusation"
+   ],
+   "text": [
+    "Trois tomates ont disparu du potager pendant la nuit. {jardinier} est dévasté{jardinier||e} : « Gérard junior ! Ils ont pris Gérard junior ! »",
+    "Des traces de terre mènent… au lit de {suspect}."
+   ],
+   "choices": [
+    {
+     "label": "Confronter {suspect}",
+     "check": {
+      "who": "hero",
+      "stat": "sang_froid",
+      "dc": 5
+     },
+     "success": {
+      "text": "{suspect} avoue : « Je voulais juste goûter ! » {suspect|Il|Elle} replante trois graines en pénitence.",
+      "effects": "rel(jardinier, hero) += 2; food += 2; arc(\"voleur\") = max(arc(\"voleur\"), 2)",
+      "expr": "mefiant"
+     },
+     "fail": {
+      "text": "{suspect} nie tout, tu t'énerves, ça finit mal. Les traces de terre venaient de Louis, qui était juste passé par là en courant.",
+      "effects": "rel(suspect, hero) -= 3; memory(suspect, hero, \"accusation\")",
+      "expr": "furieux"
+     },
+     "tags": [
+      "enquete",
+      "accusation"
+     ]
+    },
+    {
+     "label": "Monter la garde au potager",
+     "effects": "security += 3; rel(jardinier, hero) += 3; set(\"potager_garde\")",
+     "text": "Tu passes la nuit à côté des seaux. Tu surprends… le chat imaginaire. Enfin, une souris. Les tomates sont sauves.",
+     "expr": "heureux",
+     "tags": [
+      "courage",
+      "jardin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_marche_voleur",
+   "title": "Les conserves de la boutique",
+   "cat": "main",
+   "prio": 2,
+   "once": true,
+   "dayMin": 9,
+   "bg": "dortoir",
+   "cond": "flag(\"marche_noir\") && arc(\"voleur\") >= 1",
+   "roles": {
+    "vendeur": {
+     "any": [
+      "sacha",
+      "maelle",
+      "pierre"
+     ],
+     "pick": "random"
+    },
+    "comptable": {
+     "any": [
+      "caroline",
+      "martine",
+      "clement"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "comptable",
+   "expr": "mefiant",
+   "tags": [
+    "commerce",
+    "vol",
+    "enquete"
+   ],
+   "text": [
+    "{comptable?Quelqu'un} a reconnu les étiquettes : les conserves vendues à la boutique de {vendeur} viennent de la réserve commune.",
+    "{vendeur} : « Je ne fais que du commerce. Je ne demande pas d'où viennent les produits. »"
+   ],
+   "choices": [
+    {
+     "label": "Saisir tout le stock de la boutique",
+     "effects": "food += 14; rel(vendeur, hero) -= 4; counter(\"influence_mn\") -= 2; memory(vendeur, hero, \"confiscation\")",
+     "text": "Saisie record. La boutique ferme « pour inventaire ». {comptable?Quelqu'un} jubile.",
+     "expr": "furieux",
+     "tags": [
+      "confiscation",
+      "justice"
+     ]
+    },
+    {
+     "label": "Exiger la moitié et le nom du fournisseur",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 6
+     },
+     "success": {
+      "text": "{vendeur} donne le nom du voleur nocturne et rend la moitié du stock. Affaire réglée sans drame.",
+      "effects": "food += 8; set(\"voleur_identifie\"); arc(\"voleur\") = 3",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "{vendeur} rend trois boîtes et un sourire. Le reste « a déjà été vendu ».",
+      "effects": "food += 3; counter(\"influence_mn\") += 1",
+      "expr": "mefiant"
+     },
+     "tags": [
+      "diplomatie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_tunnel_contrebande",
+   "title": "La route des contrebandiers",
+   "cat": "main",
+   "prio": 2,
+   "once": true,
+   "dayMin": 13,
+   "bg": "couloir",
+   "cond": "flag(\"route_tunnel\") || flag(\"second_refuge\")",
+   "roles": {
+    "vendeur": {
+     "any": [
+      "sacha",
+      "maelle",
+      "pierre"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "vendeur",
+   "expr": "heureux",
+   "tags": [
+    "tunnel",
+    "commerce"
+   ],
+   "text": [
+    "Le tunnel est devenu une véritable route commerciale. {vendeur?Quelqu'un} y croise des survivants d'autres abris.",
+    "On échange des conserves contre des piles, des chaussettes contre des nouvelles du dehors."
+   ],
+   "choices": [
+    {
+     "label": "Organiser un vrai marché",
+     "effects": "food += 10; water += 8; counter(\"influence_mn\") += 2; morale += 4",
+     "text": "Le marché du tunnel ouvre chaque mardi. On y trouve même du café. Du vrai.",
+     "expr": "hilare",
+     "tags": [
+      "commerce"
+     ]
+    },
+    {
+     "label": "Fermer la route (trop risqué)",
+     "effects": "security += 10; morale -= 3",
+     "text": "Une grille soudée au milieu du tunnel. Plus de commerce, plus d'inconnus. Plus de café non plus.",
+     "expr": "triste",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_secret_heritage",
+   "title": "Le bunker de famille",
+   "cat": "main",
+   "prio": 2,
+   "once": true,
+   "dayMin": 12,
+   "bg": "piece",
+   "cond": "secret(\"cave_1987\") && present(martine) && present(jean_pierre) && leader != char(\"martine\")",
+   "roles": {
+    "meme": {
+     "id": "martine"
+    },
+    "papi": {
+     "id": "jean_pierre"
+    }
+   },
+   "speaker": "meme",
+   "expr": "mefiant",
+   "tags": [
+    "secret",
+    "famille",
+    "pouvoir"
+   ],
+   "text": [
+    "Martine pose le carnet de 1987 sur la table : « Ce bunker, c'est le nôtre. Acheté avec nos économies. »",
+    "« Alors c'est moi qui décide. » Jean-Pierre hoche la tête : « HEIN ? Oui, oui, c'est elle. »"
+   ],
+   "choices": [
+    {
+     "label": "Reconnaître Martine comme cheffe",
+     "effects": "leader = meme; set(\"regle_cuisine\"); rel(meme, hero) += 4; secret(\"constitution\")",
+     "text": "Martine prend le pouvoir sans élection. Premier décret : « On mange à 12 h. Pas 12 h 05. »",
+     "expr": "heureux",
+     "tags": [
+      "pouvoir",
+      "famille"
+     ]
+    },
+    {
+     "label": "« Le bunker est à toute la famille »",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 7
+     },
+     "success": {
+      "text": "Martine réfléchit… puis sourit : « Tu as raison. C'était notre cadeau. » Elle range le carnet, émue.",
+      "effects": "morale += 8; relm(meme, hero) += 2; relAll(hero, 1)",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Martine reprend son carnet : « Très bien. Alors c'est vous qui ferez la vaisselle. Tous. » Silence.",
+      "effects": "rel(meme, hero) -= 3; morale -= 3",
+      "expr": "furieux"
+     },
+     "tags": [
+      "famille",
+      "diplomatie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fin_lassitude",
+   "title": "La lassitude",
+   "cat": "main",
+   "prio": 1,
+   "once": true,
+   "dayMin": 14,
+   "weight": 12,
+   "bg": "commune",
+   "roles": {
+    "deprime": {
+     "cond": "true",
+     "pick": "lowmood"
+    },
+    "anim": {
+     "cond": "x != deprime && (tag(x,'blagueur') || tag(x,'motivateur') || tag(x,'bonne_humeur') || tag(x,'rassembleur'))",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "deprime",
+   "expr": "triste",
+   "tags": [
+    "moral_bas",
+    "famille"
+   ],
+   "text": [
+    "Deux semaines enfermés. Plus personne n'a de nouvelle histoire à raconter. Même les disputes deviennent répétitives.",
+    "{deprime} fixe le mur depuis le petit-déjeuner. {anim?Quelqu'un} propose « une activité ». Personne ne répond."
+   ],
+   "choices": [
+    {
+     "label": "Organiser un « jour à l'envers »",
+     "effects": "morale += 9; allMood(2)",
+     "text": "Dîner au petit-déjeuner, pyjamas de jour, et Martine qui obéit à Lise pendant une heure. Historique.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "humour"
+     ]
+    },
+    {
+     "label": "Passer la journée avec {deprime}",
+     "effects": "mood(deprime) += 4; rel(deprime, hero) += 4",
+     "text": "Vous ne faites rien de spécial. Vous parlez, c'est tout. {deprime} sourit pour la première fois depuis des jours.",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Laisser {anim?quelqu'un} s'en charger",
+     "cond": "bound(anim)",
+     "check": {
+      "who": "anim",
+      "stat": "social",
+      "dc": 5
+     },
+     "success": {
+      "text": "{anim} organise un karaoké sans musique. C'est affreux. C'est merveilleux.",
+      "effects": "morale += 7",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "L'activité de {anim} tombe à plat. Mais au moins, tout le monde a ri de l'échec.",
+      "effects": "morale += 2",
+      "expr": "triste"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fin_anniversaire",
+   "title": "L'anniversaire surprise",
+   "cat": "main",
+   "once": true,
+   "dayMin": 11,
+   "weight": 10,
+   "bg": "commune",
+   "sfx": "fanfare",
+   "roles": {
+    "fete": {
+     "cond": "true",
+     "pick": "random"
+    },
+    "orga": {
+     "cond": "x != fete && rel(x, fete) >= 3",
+     "pick": "maxrel:fete",
+     "optional": true
+    }
+   },
+   "speaker": "orga",
+   "expr": "heureux",
+   "tags": [
+    "fete",
+    "famille",
+    "secret"
+   ],
+   "text": [
+    "{orga?Quelqu'un} te prend à part : « Aujourd'hui, c'est la fête de {fete}. Il faut une surprise. »",
+    "Problème : pas de gâteau, pas de cadeau, pas de bougie. Et {fete} se méfie déjà."
+   ],
+   "choices": [
+    {
+     "label": "Gâteau de biscuits écrasés",
+     "req": "food >= 8",
+     "reqText": "Pas assez de nourriture",
+     "effects": "food -= 5; morale += 8; rel(fete, hero) += 4",
+     "text": "Un gâteau en biscuits, une allumette en guise de bougie. {fete} pleure. De joie, normalement.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "partage"
+     ]
+    },
+    {
+     "label": "Chanson écrite par tout le bunker",
+     "effects": "morale += 6; rel(fete, hero) += 3; relAll(fete, 1)",
+     "text": "Dix-huit couplets, aucun qui rime. {fete} dit que c'est le plus beau cadeau de sa vie.",
+     "speaker": "fete",
+     "expr": "heureux",
+     "tags": [
+      "fete"
+     ]
+    },
+    {
+     "label": "Fausse alerte puis surprise",
+     "check": {
+      "who": "hero",
+      "stat": "sang_froid",
+      "dc": 6
+     },
+     "success": {
+      "text": "« Alerte ! Tout le monde au sas ! » … « SURPRISE ! » {fete} n'a jamais eu aussi peur ni été aussi heureux{fete||se}.",
+      "effects": "morale += 9; rel(fete, hero) += 3",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "La fausse alerte panique tout le monde. Martine renverse la soupe. La surprise est ratée, la soupe aussi.",
+      "effects": "morale -= 2; food -= 3",
+      "expr": "panique"
+     },
+     "tags": [
+      "humour",
+      "risque"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fin_tempete",
+   "title": "La tempête de poussière",
+   "cat": "main",
+   "once": true,
+   "dayMin": 10,
+   "weight": 9,
+   "bg": "dehors",
+   "sfx": "alarm",
+   "roles": {
+    "costaud": {
+     "cond": "stat(x,'physique') >= 7",
+     "pick": "max:physique",
+     "optional": true
+    }
+   },
+   "speaker": "costaud",
+   "expr": "panique",
+   "tags": [
+    "danger",
+    "panne",
+    "crise"
+   ],
+   "text": [
+    "Une tempête de poussière s'abat sur la surface. Le vent hurle dans les conduits, le sable s'infiltre partout.",
+    "Les filtres du générateur s'encrassent. La trappe extérieure vibre dangereusement."
+   ],
+   "choices": [
+    {
+     "label": "Tout calfeutrer avec des draps",
+     "effects": "energy -= 6; security += 6; morale -= 2",
+     "text": "Draps, scotch, chaussettes roulées : le bunker est hermétique. Il fait chaud. Il fait très chaud.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence",
+      "collectif"
+     ]
+    },
+    {
+     "label": "Envoyer {costaud?quelqu'un} bloquer la trappe",
+     "cond": "bound(costaud)",
+     "check": {
+      "who": "costaud",
+      "stat": "physique",
+      "dc": 6
+     },
+     "success": {
+      "text": "{costaud} bloque la trappe avec son dos pendant une heure. Héroïque. Ensablé, mais héroïque.",
+      "effects": "security += 10; rel(costaud, hero) += 2",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "La trappe cède un instant : le sable envahit le couloir. {costaud} est blessé{costaud||e} au bras.",
+      "effects": "injure(costaud, 2); security -= 6; energy -= 6",
+      "expr": "panique"
+     },
+     "tags": [
+      "force"
+     ]
+    },
+    {
+     "label": "Nettoyer les filtres en continu",
+     "check": {
+      "who": "hero",
+      "stat": "bricolage",
+      "dc": 5
+     },
+     "success": {
+      "text": "Toute la nuit, tu secoues les filtres. Le générateur tient. Toi, à peine.",
+      "effects": "energy += 4; hp(hero) -= 1",
+      "expr": "triste"
+     },
+     "fail": {
+      "text": "Tu fais tomber un filtre dans le sable. Le générateur cale pendant deux heures.",
+      "effects": "energy -= 12; set(\"panne_active\")",
+      "expr": "panique"
+     },
+     "tags": [
+      "reparation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fin_jour_sans",
+   "title": "Le jour sans",
+   "cat": "main",
+   "once": true,
+   "dayMin": 12,
+   "weight": 9,
+   "bg": "commune",
+   "roles": {
+    "a": {
+     "cond": "true",
+     "pick": "random"
+    },
+    "b": {
+     "cond": "x != a",
+     "pick": "random"
+    }
+   },
+   "speaker": "a",
+   "expr": "panique",
+   "tags": [
+    "humour",
+    "crise"
+   ],
+   "text": [
+    "Tout va mal aujourd'hui. Le lait en poudre a pris l'humidité, {a} s'est coincé{a||e} dans le placard et {b} a perdu sa chaussure gauche.",
+    "Puis la seule lampe qui marchait grille. Il est 9 h 12."
+   ],
+   "choices": [
+    {
+     "label": "Déclarer la journée officiellement « annulée »",
+     "effects": "morale += 5; allMood(1)",
+     "text": "Tout le monde retourne se coucher. On recommence demain. C'est la meilleure décision de la semaine.",
+     "expr": "hilare",
+     "tags": [
+      "humour"
+     ]
+    },
+    {
+     "label": "Tout réparer, dans l'ordre",
+     "check": {
+      "who": "hero",
+      "stat": "sang_froid",
+      "dc": 6
+     },
+     "success": {
+      "text": "Placard, chaussure, lampe, lait : tout est réglé avant midi. On t'applaudit. Tu fais une sieste méritée.",
+      "effects": "energy += 4; relAll(hero, 1); morale += 3",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "En réparant la lampe, tu coinces ta main dans le placard. {a} vient te libérer. Le cercle est bouclé.",
+      "effects": "morale += 2; hp(hero) -= 1",
+      "expr": "panique"
+     },
+     "tags": [
+      "organisation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fin_photo",
+   "title": "La photo de famille",
+   "cat": "main",
+   "once": true,
+   "dayMin": 19,
+   "weight": 10,
+   "bg": "commune",
+   "roles": {
+    "photographe": {
+     "any": [
+      "marie",
+      "sacha",
+      "jean_pierre",
+      "clement"
+     ],
+     "pick": "random"
+    },
+    "boudeur": {
+     "cond": "x != photographe && rel(x, hero) <= 1",
+     "pick": "minrel",
+     "optional": true
+    }
+   },
+   "speaker": "photographe",
+   "expr": "heureux",
+   "tags": [
+    "famille",
+    "souvenir"
+   ],
+   "text": [
+    "{photographe} a trouvé un appareil photo jetable avec une seule pose restante. « Photo de famille. Tout le monde. Maintenant. »",
+    "Il faut réunir dix-huit personnes devant le générateur. {boudeur?Quelqu'un} refuse de sourire."
+   ],
+   "choices": [
+    {
+     "label": "Convaincre {boudeur?tout le monde}",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 6
+     },
+     "success": {
+      "text": "Au moment du flash, même {boudeur?le plus grognon} sourit. C'est la plus belle photo de l'histoire de la famille.",
+      "effects": "morale += 10; relAll(hero, 1); set(\"photo_famille\")",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "La photo est floue, quelqu'un a les yeux fermés et Hatim crie. C'est parfait comme ça.",
+      "effects": "morale += 5; set(\"photo_famille\")",
+      "expr": "heureux"
+     },
+     "tags": [
+      "famille"
+     ]
+    },
+    {
+     "label": "Grimace obligatoire pour tous",
+     "effects": "morale += 8; set(\"photo_famille\")",
+     "text": "Dix-huit grimaces devant un générateur. Cette photo sera encadrée dans toutes les maisons du monde d'après.",
+     "expr": "hilare",
+     "tags": [
+      "humour",
+      "famille"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fin_dernier_ravitaillement",
+   "title": "Le dernier ravitaillement",
+   "cat": "main",
+   "once": true,
+   "dayMin": 21,
+   "weight": 10,
+   "bg": "reserve",
+   "roles": {
+    "comptable": {
+     "any": [
+      "caroline",
+      "martine",
+      "clement"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "comptable",
+   "expr": "mefiant",
+   "tags": [
+    "nourriture",
+    "organisation"
+   ],
+   "text": [
+    "{comptable} fait les comptes : « Il reste ce qu'il reste. Il faut tenir jusqu'au jour 30. »",
+    "Trois options : rationner sévèrement, tout miser sur une fête d'adieu, ou partager au hasard."
+   ],
+   "choices": [
+    {
+     "label": "Rationner jusqu'au bout",
+     "effects": "food += 10; morale -= 5; counter(\"efficacite\") += 1",
+     "text": "Demi-rations jusqu'à la fin. Personne ne meurt de faim, tout le monde meurt d'envie.",
+     "expr": "triste",
+     "tags": [
+      "autoritaire",
+      "economie"
+     ]
+    },
+    {
+     "label": "Planifier un grand repas final",
+     "effects": "set(\"repas_final\"); morale += 6; rel(comptable, hero) -= 1",
+     "text": "On met de côté pour un dernier festin le jour 30. L'espoir a un goût de raviolis.",
+     "expr": "heureux",
+     "tags": [
+      "fete",
+      "espoir"
+     ]
+    },
+    {
+     "label": "Laisser {comptable} décider",
+     "effects": "rel(comptable, hero) += 3; food += 5",
+     "text": "{comptable} sort un tableau, un crayon et une calculatrice solaire. Le plan est parfait. Personne ne le comprend.",
+     "expr": "heureux",
+     "tags": [
+      "confiance"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fin_compte_a_rebours",
+   "title": "Le compte à rebours",
+   "cat": "main",
+   "prio": 1,
+   "once": true,
+   "dayMin": 25,
+   "weight": 12,
+   "bg": "sas",
+   "roles": {
+    "impatient": {
+     "cond": "tag(x,'impatient') || tag(x,'presse') || tag(x,'casse_cou') || tag(x,'ado')",
+     "pick": "random"
+    },
+    "prudent": {
+     "cond": "x != impatient && (tag(x,'ordre') || tag(x,'comptable') || tag(x,'protectrice') || tag(x,'calcul'))",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "impatient",
+   "expr": "furieux",
+   "tags": [
+    "espoir",
+    "conflit"
+   ],
+   "text": [
+    "Plus que quelques jours. {impatient} veut ouvrir la porte maintenant : « On a assez attendu ! »",
+    "{prudent?Quelqu'un} se plante devant le sas : « On a dit trente jours. On fait trente jours. »"
+   ],
+   "choices": [
+    {
+     "label": "Tenir jusqu'au bout",
+     "effects": "rel(prudent, hero) += 2; rel(impatient, hero) -= 2; security += 4",
+     "text": "La porte reste fermée. {impatient} raye les jours sur le mur avec une telle force qu'il creuse la brique.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Entrouvrir pour regarder",
+     "check": {
+      "who": "hero",
+      "stat": "chance",
+      "dc": 6
+     },
+     "success": {
+      "text": "Par l'entrebâillement : un ciel gris, mais un ciel. Et un oiseau. Tout le monde pleure.",
+      "effects": "morale += 12; set(\"vu_le_ciel\")",
+      "expr": "surpris"
+     },
+     "fail": {
+      "text": "Une rafale de poussière et un bruit inquiétant. On referme vite. Personne ne dort cette nuit-là.",
+      "effects": "security -= 8; morale -= 4",
+      "expr": "panique"
+     },
+     "tags": [
+      "risque",
+      "espoir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fin_adieux",
+   "title": "Adieux au bunker",
+   "cat": "main",
+   "prio": 2,
+   "once": true,
+   "dayMin": 28,
+   "weight": 12,
+   "bg": "commune",
+   "roles": {
+    "nostalgique": {
+     "any": [
+      "jean_pierre",
+      "valerie",
+      "nathalie",
+      "martine",
+      "salome"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "nostalgique",
+   "expr": "triste",
+   "tags": [
+    "famille",
+    "souvenir",
+    "fete"
+   ],
+   "text": [
+    "{nostalgique} fait le tour du bunker en touchant les murs : « On a quand même vécu des choses ici. »",
+    "La fin approche. On pourrait laisser une trace pour ceux qui viendront après."
+   ],
+   "choices": [
+    {
+     "label": "Graver les noms de tous sur la porte",
+     "effects": "morale += 8; relAll(hero, 1); set(\"noms_graves\")",
+     "text": "Dix-huit noms, un dessin de casserole, et « Ici a survécu une famille. Difficilement. »",
+     "expr": "heureux",
+     "tags": [
+      "famille"
+     ]
+    },
+    {
+     "label": "Laisser une réserve pour les prochains",
+     "effects": "food -= 6; water -= 4; morale += 6; set(\"reserve_laissee\")",
+     "text": "Une caisse de conserves, une lampe et un mot : « Bon courage. Ne touchez pas au bouton rouge. »",
+     "expr": "heureux",
+     "tags": [
+      "partage",
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Dernière soirée apéro",
+     "effects": "morale += 10; food -= 4; allMood(2)",
+     "text": "Jean-Pierre déclare l'apéro « ouvert pour la dernière fois ». Il ferme à 3 h du matin.",
+     "expr": "hilare",
+     "tags": [
+      "fete"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_eric",
+   "title": "La démonstration de la V2",
+   "cat": "main",
+   "once": true,
+   "dayMin": 12,
+   "weight": 8,
+   "bg": "generateur",
+   "roles": {
+    "eric": {
+     "id": "eric"
+    }
+   },
+   "speaker": "eric",
+   "expr": "hilare",
+   "tags": [
+    "technique",
+    "humour"
+   ],
+   "text": [
+    "Éric convoque tout le monde : « Mesdames et messieurs, le Générateur V2. » C'est l'ancien générateur avec un bouton de plus et une antenne en cintre.",
+    "« Il est 12 % plus efficace. Ou 12 % plus bruyant. Les tests sont en cours. »"
+   ],
+   "choices": [
+    {
+     "label": "Appuyer sur le nouveau bouton",
+     "check": {
+      "who": "eric",
+      "stat": "bricolage",
+      "dc": 6
+     },
+     "success": {
+      "text": "Le générateur ronronne comme jamais. Éric fait un tour d'honneur. Il a pleuré un peu.",
+      "effects": "energy += 18; rel(eric, hero) += 3",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "BANG. Fumée violette. Le générateur fonctionne toujours, mais il siffle « La Marseillaise ».",
+      "effects": "energy -= 6; morale += 4",
+      "expr": "panique"
+     }
+    },
+    {
+     "label": "« On garde la V1, merci »",
+     "effects": "rel(eric, hero) -= 2; energy += 3",
+     "text": "Éric démonte la V2 en soupirant. Il garde l'antenne. « Pour la V3. »",
+     "expr": "triste",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_valerie",
+   "title": "Le cabinet rouvre",
+   "cat": "main",
+   "once": true,
+   "dayMin": 13,
+   "weight": 8,
+   "bg": "dortoir",
+   "roles": {
+    "valerie": {
+     "id": "valerie"
+    },
+    "patient": {
+     "cond": "!is(x,'valerie') && mood(x) <= 5",
+     "pick": "lowmood",
+     "optional": true
+    }
+   },
+   "speaker": "valerie",
+   "expr": "heureux",
+   "tags": [
+    "soin",
+    "bienveillant"
+   ],
+   "text": [
+    "Valérie a rouvert son « cabinet de bien-être » derrière un drap : massage, tisane, et « réalignement des ondes ».",
+    "La file d'attente est longue. {patient?Quelqu'un} y est depuis une heure, sans vraiment savoir pourquoi."
+   ],
+   "choices": [
+    {
+     "label": "Soutenir le cabinet",
+     "effects": "morale += 6; allMood(1); rel(valerie, hero) += 2",
+     "text": "Personne ne croit aux ondes, mais tout le monde ressort de meilleure humeur. C'est peut-être ça, la magie.",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Lui demander de soigner aussi le générateur",
+     "effects": "morale += 4; energy += 2; rel(valerie, hero) += 1",
+     "text": "Valérie pose les mains sur le générateur, ferme les yeux… et il repart. Coïncidence, dit Éric. Miracle, dit Valérie.",
+     "expr": "hilare",
+     "tags": [
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_clement",
+   "title": "Le marathon du couloir",
+   "cat": "main",
+   "once": true,
+   "dayMin": 12,
+   "weight": 8,
+   "bg": "couloir",
+   "roles": {
+    "clement": {
+     "id": "clement"
+    },
+    "rival": {
+     "any": [
+      "louis",
+      "xavier",
+      "pierre"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "clement",
+   "expr": "heureux",
+   "tags": [
+    "sport",
+    "organisation"
+   ],
+   "text": [
+    "Clément a calculé que 412 allers-retours dans le couloir font un semi-marathon. Il veut le courir aujourd'hui.",
+    "{rival?Quelqu'un} relève le défi. Le couloir devient une piste."
+   ],
+   "choices": [
+    {
+     "label": "Organiser la course pour tout le bunker",
+     "effects": "morale += 6; hp(hero) += 1; rel(clement, hero) += 2",
+     "text": "Tout le monde court, marche ou rampe. Jean-Pierre fait l'arbitre depuis un fauteuil. Clément gagne de trois mètres.",
+     "expr": "hilare",
+     "tags": [
+      "sport",
+      "fete"
+     ]
+    },
+    {
+     "label": "Courir contre Clément",
+     "check": {
+      "who": "hero",
+      "stat": "physique",
+      "dc": 7
+     },
+     "success": {
+      "text": "Tu gagnes au sprint final ! Clément demande immédiatement une revanche, avec un nouveau plan d'entraînement.",
+      "effects": "rel(clement, hero) += 2; morale += 4",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Tu abandonnes au 37e aller-retour. Clément t'apporte de l'eau et un tableau de progression.",
+      "effects": "hp(hero) -= 1; rel(clement, hero) += 1",
+      "expr": "triste"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seed2_marie",
+   "title": "L'exercice anti-zombies",
+   "cat": "main",
+   "once": true,
+   "dayMin": 11,
+   "weight": 8,
+   "bg": "couloir",
+   "sfx": "alarm",
+   "roles": {
+    "marie": {
+     "id": "marie"
+    }
+   },
+   "speaker": "marie",
+   "expr": "panique",
+   "tags": [
+    "horreur",
+    "organisation",
+    "humour"
+   ],
+   "text": [
+    "Marie a organisé un « exercice d'évacuation zombie ». Sirène, lampes rouges, et elle joue le zombie.",
+    "Problème : elle est très convaincante. Jean-Pierre n'a pas compris que c'était un exercice."
+   ],
+   "choices": [
+    {
+     "label": "Jouer le jeu à fond",
+     "effects": "morale += 7; security += 4; rel(marie, hero) += 3",
+     "text": "Barricades, plans d'évacuation, cris : le bunker est désormais prêt pour une invasion de zombies. On ne sait jamais.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "organisation"
+     ]
+    },
+    {
+     "label": "Arrêter avant que Jean-Pierre panique",
+     "effects": "rel(jean_pierre, hero) += 2; rel(marie, hero) -= 1",
+     "text": "Trop tard : Jean-Pierre s'est enfermé dans la réserve avec un saucisson. Il ne sortira qu'avec la promesse d'un apéro.",
+     "expr": "surpris",
+     "tags": [
+      "bienveillant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_pierre",
+   "title": "La salle de muscu",
+   "cat": "main",
+   "once": true,
+   "dayMin": 10,
+   "weight": 8,
+   "bg": "generateur",
+   "roles": {
+    "pierre": {
+     "id": "pierre"
+    }
+   },
+   "speaker": "pierre",
+   "expr": "hilare",
+   "tags": [
+    "sport",
+    "technique"
+   ],
+   "text": [
+    "Pierre a fabriqué une salle de musculation avec des bidons d'eau, des tuyaux et le capot du générateur.",
+    "« Le générateur tourne sans capot, c'est pas grave. Ça ventile. »"
+   ],
+   "choices": [
+    {
+     "label": "Remettre le capot",
+     "effects": "energy += 4; rel(pierre, hero) -= 1",
+     "text": "Pierre remet le capot en ronchonnant. Il soulève le bidon d'eau à la place. Un bidon PLEIN.",
+     "expr": "triste",
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Inaugurer la salle",
+     "effects": "morale += 5; hp(hero) += 2; energy -= 4; rel(pierre, hero) += 3",
+     "text": "Tout le monde soulève des bidons. Louis bat le record. Le générateur s'enrhume un peu.",
+     "expr": "hilare",
+     "tags": [
+      "sport",
+      "fete"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_hatim",
+   "title": "Cours d'informatique",
+   "cat": "main",
+   "once": true,
+   "dayMin": 10,
+   "weight": 8,
+   "bg": "radio",
+   "roles": {
+    "hatim": {
+     "id": "hatim"
+    },
+    "eleve": {
+     "any": [
+      "jean_pierre",
+      "martine",
+      "didier"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "hatim",
+   "expr": "hilare",
+   "tags": [
+    "technique",
+    "humour"
+   ],
+   "text": [
+    "Hatim donne un cours d'informatique à {eleve}. Sans ordinateur. Avec un dessin de clavier sur un carton.",
+    "« Tu cliques, MY BOY ! » — « HEIN ? Où ça ? » — « SUR LE CARTON ! »"
+   ],
+   "choices": [
+    {
+     "label": "Assister au cours",
+     "effects": "morale += 5; rel(hatim, hero) += 2; rel(eleve, hero) += 1",
+     "text": "À la fin, {eleve} sait « double-cliquer » sur le carton. Hatim le déclare diplômé en hurlant.",
+     "expr": "hilare",
+     "tags": [
+      "humour"
+     ]
+    },
+    {
+     "label": "Proposer de réparer la vieille radio comme exercice",
+     "check": {
+      "who": "hatim",
+      "stat": "intelligence",
+      "dc": 6
+     },
+     "success": {
+      "text": "Le cours pratique est un succès : la radio capte une nouvelle fréquence !",
+      "effects": "arc(\"radio\") = max(arc(\"radio\"), 1); morale += 3",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "{eleve} a démonté la radio « pour voir dedans ». Hatim met deux jours à la remonter.",
+      "effects": "morale += 2",
+      "expr": "panique"
+     },
+     "tags": [
+      "technique"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_maelle",
+   "title": "Le journal du bunker",
+   "cat": "main",
+   "once": true,
+   "dayMin": 11,
+   "weight": 8,
+   "bg": "commune",
+   "roles": {
+    "maelle": {
+     "id": "maelle"
+    }
+   },
+   "speaker": "maelle",
+   "expr": "mefiant",
+   "tags": [
+    "rumeur",
+    "humour"
+   ],
+   "text": [
+    "Maëlle lance « La Gazette du Bunker », un journal manuscrit affiché chaque matin. Rubrique principale : « On m'a dit que… »",
+    "Le premier numéro révèle qui ronfle, qui triche aux cartes et qui pleure devant les vieilles photos."
+   ],
+   "choices": [
+    {
+     "label": "Proposer une rubrique « bonnes nouvelles »",
+     "effects": "morale += 6; rel(maelle, hero) += 1; counter(\"clans\") -= 1",
+     "text": "La Gazette devient le meilleur moment de la journée. Même les ragots deviennent gentils. Enfin, presque.",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Laisser les ragots couler",
+     "effects": "morale += 3; counter(\"clans\") += 2; rel(maelle, hero) += 2",
+     "text": "Le tirage explose. Les disputes aussi. Maëlle n'a jamais été aussi détendue.",
+     "expr": "hilare",
+     "tags": [
+      "rumeur"
+     ]
+    },
+    {
+     "label": "Censurer la Gazette",
+     "effects": "rel(maelle, hero) -= 3; morale -= 2",
+     "text": "La Gazette passe dans la clandestinité. Le numéro suivant a une rubrique sur toi.",
+     "expr": "furieux",
+     "tags": [
+      "autoritaire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_xavier",
+   "title": "L'entraînement de sauvetage",
+   "cat": "main",
+   "once": true,
+   "dayMin": 12,
+   "weight": 8,
+   "bg": "couloir",
+   "roles": {
+    "xavier": {
+     "id": "xavier"
+    },
+    "volontaire": {
+     "cond": "!is(x,'xavier') && stat(x,'physique') <= 4",
+     "pick": "random"
+    }
+   },
+   "speaker": "xavier",
+   "expr": "heureux",
+   "tags": [
+    "sport",
+    "danger",
+    "organisation"
+   ],
+   "text": [
+    "Xavier organise un exercice de sauvetage : il faut évacuer {volontaire} par la trappe d'aération avec une corde.",
+    "{volontaire} n'a pas été consulté{volontaire||e}. {volontaire} est déjà attaché{volontaire||e}."
+   ],
+   "choices": [
+    {
+     "label": "Laisser Xavier faire",
+     "check": {
+      "who": "xavier",
+      "stat": "physique",
+      "dc": 5
+     },
+     "success": {
+      "text": "Sauvetage parfait. {volontaire} redescend, livide mais intact{volontaire||e}. Tout le monde sait maintenant faire un nœud de chaise.",
+      "effects": "security += 6; rel(xavier, hero) += 2",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "{volontaire} reste coincé{volontaire||e} dans la trappe pendant vingt minutes. Fou rire, puis vrai sauvetage.",
+      "effects": "morale += 4; rel(volontaire, hero) -= 1",
+      "expr": "hilare"
+     }
+    },
+    {
+     "label": "Te porter volontaire à la place",
+     "effects": "rel(volontaire, hero) += 3; rel(xavier, hero) += 2; security += 4",
+     "text": "Tu montes dans la trappe. Tu redescends. Tu ne remonteras plus jamais. Mais tout le monde t'admire.",
+     "expr": "surpris",
+     "tags": [
+      "courage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_caroline",
+   "title": "L'audit surprise",
+   "cat": "main",
+   "once": true,
+   "dayMin": 13,
+   "weight": 8,
+   "bg": "reserve",
+   "roles": {
+    "caroline": {
+     "id": "caroline"
+    }
+   },
+   "speaker": "caroline",
+   "expr": "mefiant",
+   "tags": [
+    "vol",
+    "enquete",
+    "mensonge"
+   ],
+   "text": [
+    "Caroline a fait un audit complet de la consommation de chacun. Le classement est affiché au mur.",
+    "Tu es… quatrième plus gros consommateur de biscuits. Juste derrière Pierre, Louis et Jean-Pierre."
+   ],
+   "choices": [
+    {
+     "label": "Reconnaître et promettre de faire attention",
+     "effects": "rel(caroline, hero) += 3; food += 3",
+     "text": "Caroline note ta promesse dans son carnet. Avec la date. Elle vérifiera.",
+     "expr": "heureux",
+     "tags": [
+      "honnete"
+     ]
+    },
+    {
+     "label": "Contester les chiffres",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 8
+     },
+     "success": {
+      "text": "Tu trouves une erreur de calcul ! Caroline est sous le choc. Elle refait tout. Tu es sixième.",
+      "effects": "rel(caroline, hero) += 1; secret(\"camera_archives\")",
+      "expr": "surpris"
+     },
+     "fail": {
+      "text": "Les chiffres sont justes. Ils sont toujours justes. Caroline te regarde avec une immense pitié.",
+      "effects": "rel(caroline, hero) -= 2",
+      "expr": "triste"
+     },
+     "tags": [
+      "mensonge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_louis",
+   "title": "La liste oubliée",
+   "cat": "main",
+   "once": true,
+   "dayMin": 10,
+   "weight": 8,
+   "bg": "sas",
+   "roles": {
+    "louis": {
+     "id": "louis"
+    },
+    "salome": {
+     "id": "salome",
+     "optional": true
+    }
+   },
+   "speaker": "louis",
+   "expr": "surpris",
+   "tags": [
+    "sortie",
+    "humour"
+   ],
+   "text": [
+    "Louis revient d'une course éclair. Il devait rapporter des piles, de l'eau et des médicaments.",
+    "Il rapporte une raquette de ping-pong, une encyclopédie (tome M) et un poisson rouge en plastique."
+   ],
+   "choices": [
+    {
+     "label": "Le renvoyer avec une liste écrite par Salomé",
+     "cond": "bound(salome)",
+     "effects": "item(\"medicaments\") += 1; water += 8; rel(salome, hero) += 1",
+     "text": "Avec la liste de Salomé, plastifiée et attachée à son poignet, Louis rapporte tout. Et un deuxième poisson.",
+     "speaker": "salome",
+     "expr": "heureux",
+     "tags": [
+      "organisation"
+     ]
+    },
+    {
+     "label": "Organiser un tournoi de ping-pong",
+     "effects": "morale += 7; item(\"bibelot\") += 1",
+     "text": "Tournoi sur la table de la cuisine. Martine gagne. Personne ne savait qu'elle jouait.",
+     "expr": "hilare",
+     "tags": [
+      "fete"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_sacha",
+   "title": "Le défilé de mode",
+   "cat": "main",
+   "once": true,
+   "dayMin": 14,
+   "weight": 8,
+   "bg": "commune",
+   "roles": {
+    "sacha": {
+     "id": "sacha"
+    },
+    "mannequin": {
+     "cond": "!is(x,'sacha')",
+     "pick": "random"
+    }
+   },
+   "speaker": "sacha",
+   "expr": "heureux",
+   "tags": [
+    "style",
+    "fete",
+    "commerce"
+   ],
+   "text": [
+    "Sacha présente sa collection « Apocalypse chic » : sacs poubelle cintrés, rideaux drapés, casserole-chapeau.",
+    "{mannequin} est le mannequin vedette. Contre sa volonté, mais avec beaucoup de classe."
+   ],
+   "choices": [
+    {
+     "label": "Applaudir et défiler aussi",
+     "effects": "morale += 8; rel(sacha, hero) += 3",
+     "text": "Tu défiles en nappe de cuisine. Sacha te dit que c'est « audacieux ». Tu prends ça pour un compliment.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "humour"
+     ]
+    },
+    {
+     "label": "Vendre la collection au tunnel",
+     "cond": "flag(\"route_tunnel\") || flag(\"marche_noir\")",
+     "effects": "food += 10; counter(\"influence_mn\") += 1; rel(sacha, hero) += 2",
+     "text": "La collection part en une heure. Il y a donc des fashionistas même après la fin du monde.",
+     "expr": "heureux",
+     "tags": [
+      "commerce"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_salome",
+   "title": "La grève de Salomé",
+   "cat": "main",
+   "once": true,
+   "dayMin": 13,
+   "weight": 8,
+   "bg": "cuisine",
+   "cond": "relAvg(char(\"salome\")) < 4 || counter(\"opposition\") >= 1",
+   "roles": {
+    "salome": {
+     "id": "salome"
+    }
+   },
+   "speaker": "salome",
+   "expr": "furieux",
+   "tags": [
+    "injustice",
+    "conflit"
+   ],
+   "text": [
+    "Salomé fait tout depuis des jours : écoute, tisanes, médiation. Ce matin, elle pose un panneau : « EN GRÈVE ».",
+    "« Je suis gentille. Pas votre service après-vente. »"
+   ],
+   "choices": [
+    {
+     "label": "Faire une journée « Salomé se repose »",
+     "effects": "rel(salome, hero) += 4; morale += 4; allMood(1)",
+     "text": "Tout le monde s'occupe de Salomé : tisane, massage (par Valérie), et silence total. Elle reprend le travail le lendemain, rayonnante.",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant",
+      "justice"
+     ]
+    },
+    {
+     "label": "Lui demander de reprendre « juste un peu »",
+     "effects": "rel(salome, hero) -= 4; morale -= 3",
+     "text": "Salomé te sourit. Le sourire qui fait peur. La grève est prolongée d'une semaine.",
+     "expr": "mefiant",
+     "tags": [
+      "egoiste"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_didier",
+   "title": "La moto du bunker",
+   "cat": "main",
+   "once": true,
+   "dayMin": 14,
+   "weight": 8,
+   "bg": "generateur",
+   "roles": {
+    "didier": {
+     "id": "didier"
+    }
+   },
+   "speaker": "didier",
+   "expr": "hilare",
+   "tags": [
+    "technique",
+    "humour"
+   ],
+   "text": [
+    "Didier a assemblé une moto avec des pièces récupérées : un guidon de vélo, un moteur de mixeur et une selle en coussin.",
+    "« Elle démarre. Elle n'avance pas. Mais elle démarre. »"
+   ],
+   "choices": [
+    {
+     "label": "Brancher la moto sur le générateur",
+     "check": {
+      "who": "didier",
+      "stat": "bricolage",
+      "dc": 6
+     },
+     "success": {
+      "text": "La moto devient un pédalier-générateur ! Chacun pédale dix minutes par jour. Énergie +15.",
+      "effects": "energy += 15; rel(didier, hero) += 3",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Le moteur de mixeur explose dans un nuage de paillettes (personne ne sait pourquoi il y avait des paillettes).",
+      "effects": "energy -= 4; morale += 4",
+      "expr": "panique"
+     }
+    },
+    {
+     "label": "Faire une course de moto immobile",
+     "effects": "morale += 6; rel(didier, hero) += 2",
+     "text": "Chacun s'assoit dessus et fait « vroum ». Jean-Pierre gagne le prix du plus beau « vroum ».",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_nathalie",
+   "title": "Le marché aux graines",
+   "cat": "main",
+   "once": true,
+   "dayMin": 12,
+   "weight": 8,
+   "bg": "reserve",
+   "roles": {
+    "nathalie": {
+     "id": "nathalie"
+    }
+   },
+   "speaker": "nathalie",
+   "expr": "heureux",
+   "tags": [
+    "jardin",
+    "partage"
+   ],
+   "text": [
+    "Nathalie a trié toutes les graines du bunker : pépins de pomme, noyaux d'olive, lentilles, et une graine « mystère ».",
+    "Elle propose que chacun « adopte » une plante et s'en occupe jusqu'à la sortie."
+   ],
+   "choices": [
+    {
+     "label": "Adopter la graine mystère",
+     "check": {
+      "who": "hero",
+      "stat": "chance",
+      "dc": 5
+     },
+     "success": {
+      "text": "C'est un tournesol ! Il pousse vers la seule ampoule du bunker. Tout le monde vient le voir le matin.",
+      "effects": "morale += 6; set(\"tournesol\"); rel(nathalie, hero) += 2",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "C'était un caillou. Tu l'arroses quand même. Par principe.",
+      "effects": "morale += 3",
+      "expr": "triste"
+     },
+     "tags": [
+      "jardin"
+     ]
+    },
+    {
+     "label": "Lancer le potager collectif",
+     "effects": "set(\"potager\"); water -= 5; food += 4; rel(nathalie, hero) += 3",
+     "text": "Dix-huit pots alignés, dix-huit noms. Le bunker devient une serre. Nathalie rit si fort que les feuilles tremblent.",
+     "expr": "hilare",
+     "tags": [
+      "jardin",
+      "espoir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_antonin",
+   "title": "Le trône soudé",
+   "cat": "main",
+   "once": true,
+   "dayMin": 12,
+   "weight": 8,
+   "bg": "generateur",
+   "roles": {
+    "antonin": {
+     "id": "antonin"
+    }
+   },
+   "speaker": "antonin",
+   "expr": "hilare",
+   "tags": [
+    "technique",
+    "humour",
+    "pouvoir"
+   ],
+   "text": [
+    "Antonin a soudé un trône avec des boîtes de conserve vides, deux poêles et un enjoliveur.",
+    "« Pour le chef. Ou pour celui qui s'assoit en premier. » Il y a déjà une file d'attente."
+   ],
+   "choices": [
+    {
+     "label": "Offrir le trône au chef",
+     "cond": "leader >= 0",
+     "effects": "rel(leader, hero) += 3; rel(antonin, hero) += 2; morale += 3",
+     "text": "Le chef s'assoit, ravi. Le trône grince, tangue, puis tient. Comme le pouvoir.",
+     "expr": "heureux",
+     "tags": [
+      "pouvoir"
+     ]
+    },
+    {
+     "label": "Faire un concours de « qui tient le plus longtemps assis »",
+     "effects": "morale += 6; rel(antonin, hero) += 2",
+     "text": "Le record est de 4 heures, par Jean-Pierre. Il s'était juste endormi.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_lise",
+   "title": "Lise a disparu",
+   "cat": "main",
+   "once": true,
+   "dayMin": 13,
+   "weight": 8,
+   "bg": "couloir",
+   "sfx": "alarm",
+   "roles": {
+    "lise": {
+     "id": "lise"
+    },
+    "papa": {
+     "any": [
+      "didier",
+      "nathalie",
+      "antonin"
+     ],
+     "optional": true
+    }
+   },
+   "speaker": "papa",
+   "expr": "panique",
+   "tags": [
+    "danger",
+    "famille",
+    "ado"
+   ],
+   "text": [
+    "Le lit de Lise est vide. Un mot : « Partie réfléchir. Ne me cherchez pas. »",
+    "{papa?Quelqu'un} est blême. Le bunker n'est pas si grand… mais il y a les conduits, la réserve, la pièce interdite."
+   ],
+   "choices": [
+    {
+     "label": "Chercher Lise en douceur",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 5
+     },
+     "success": {
+      "text": "Tu la trouves sur le toit du placard, avec des écouteurs sans musique. Vous parlez une heure. Elle redescend d'elle-même.",
+      "effects": "rel(lise, hero) += 4; morale += 3",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Tu cherches partout. Elle revient seule au dîner : « Quoi ? J'étais dans la réserve. » Tout le monde respire.",
+      "effects": "morale += 1",
+      "expr": "surpris"
+     },
+     "tags": [
+      "bienveillant",
+      "famille"
+     ]
+    },
+    {
+     "label": "Alerte générale !",
+     "effects": "security -= 3; rel(lise, hero) -= 2; relm(lise, papa) += 1",
+     "text": "Dix-huit personnes fouillent le bunker en criant son nom. Lise sort de sa cachette, rouge de honte : « C'est bon, j'arrive ! »",
+     "expr": "panique",
+     "tags": [
+      "collectif"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_jp",
+   "title": "La fresque du bunker",
+   "cat": "main",
+   "once": true,
+   "dayMin": 15,
+   "weight": 8,
+   "bg": "commune",
+   "roles": {
+    "papi": {
+     "id": "jean_pierre"
+    }
+   },
+   "speaker": "papi",
+   "expr": "heureux",
+   "tags": [
+    "art",
+    "famille"
+   ],
+   "text": [
+    "Jean-Pierre a peint une fresque géante sur le mur de la salle commune, avec de la sauce tomate, du café et de la suie.",
+    "On y voit toute la famille autour d'une table. Il y a un apéritif. Évidemment."
+   ],
+   "choices": [
+    {
+     "label": "Ajouter sa touche à la fresque",
+     "effects": "morale += 7; relAll(hero, 1); rel(papi, hero) += 2",
+     "text": "Chacun ajoute un détail. Hatim se dessine plus grand qu'il ne l'est. Ce qui est difficile.",
+     "expr": "hilare",
+     "tags": [
+      "famille",
+      "art"
+     ]
+    },
+    {
+     "label": "Lui demander de peindre une fenêtre",
+     "effects": "morale += 6; allMood(1)",
+     "text": "Une fenêtre peinte avec un ciel bleu et un arbre. On se surprend à la regarder. Souvent.",
+     "expr": "heureux",
+     "tags": [
+      "espoir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed2_martine",
+   "title": "Le cours de cuisine",
+   "cat": "main",
+   "once": true,
+   "dayMin": 11,
+   "weight": 8,
+   "bg": "cuisine",
+   "roles": {
+    "meme": {
+     "id": "martine"
+    },
+    "eleve": {
+     "cond": "!is(x,'martine') && stat(x,'bricolage') <= 4",
+     "pick": "random"
+    }
+   },
+   "speaker": "meme",
+   "expr": "mefiant",
+   "tags": [
+    "nourriture",
+    "famille"
+   ],
+   "text": [
+    "Martine donne un cours de cuisine. Règle numéro un : on ne touche à rien sans autorisation. Règle numéro deux : voir règle numéro un.",
+    "{eleve} a déjà fait brûler l'eau. On ne savait pas que c'était possible."
+   ],
+   "choices": [
+    {
+     "label": "Suivre le cours sérieusement",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 6
+     },
+     "success": {
+      "text": "Ta purée obtient un « Pas mal » de Martine. C'est la plus haute distinction du bunker.",
+      "effects": "rel(meme, hero) += 3; food += 2; morale += 3",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Martine goûte ta sauce. Long silence. « Tu feras la vaisselle. »",
+      "effects": "rel(meme, hero) -= 1",
+      "expr": "triste"
+     }
+    },
+    {
+     "label": "Défendre {eleve} devant Martine",
+     "effects": "rel(eleve, hero) += 3; rel(meme, hero) -= 1",
+     "text": "« Tout le monde peut brûler de l'eau, Martine ! » Martine te regarde. Puis rit. Pour la première fois de la semaine.",
+     "expr": "hilare",
+     "tags": [
+      "bienveillant"
+     ]
+    }
+   ]
+  }
+ ]
+}

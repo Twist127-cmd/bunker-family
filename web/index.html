@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>BUNKER FAMILY</title>
+<meta name="description" content="Survivre à la fin du monde, c'est facile. Survivre à sa famille, beaucoup moins.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#15100d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Bunker Family">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/favicon-32.png">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<style>
+  :root { --bg: #15100d; --case: #3a3f42; --case2: #24282a; --amber: #ffc94a; --txt: #d9c495; --btn: 58px; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--txt); font-family: system-ui, sans-serif; }
+  body { display: flex; align-items: flex-start; justify-content: center; gap: 24px; padding: 16px; flex-wrap: wrap; }
+  .console { background: linear-gradient(160deg, #4a5054, var(--case) 40%, var(--case2)); border-radius: 28px 28px 44px 44px; padding: 22px 22px 26px; box-shadow: 0 10px 40px #000a, inset 0 2px 0 #fff2; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .top { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; }
+  .brand { font: 700 13px/1 monospace; letter-spacing: 3px; color: var(--amber); text-shadow: 0 1px 0 #000; }
+  .mini[hidden] { display: none !important; }
+  .mini { display: none; background: #0004; color: #cfc6b0; border: 1px solid #fff2; border-radius: 8px; font: 600 12px/1 system-ui; padding: 6px 9px; cursor: pointer; }
+  .screenwrap { display: flex; align-items: center; justify-content: center; min-height: 0; min-width: 0; }
+  .screen { background: #000; padding: 8px; border-radius: 10px; box-shadow: inset 0 0 0 3px #111, inset 0 0 18px #000; }
+  canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+  .pad { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding: 0 6px; }
+  .dir, .act { display: flex; gap: 14px; }
+  button.b { width: var(--btn); height: var(--btn); border-radius: 50%; border: 0; font: 700 20px/1 system-ui; color: #fff; cursor: pointer; box-shadow: 0 5px 0 #0008, inset 0 2px 0 #fff3; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  button.b:active, button.b.on { transform: translateY(3px); box-shadow: 0 2px 0 #0008; filter: brightness(1.15); }
+  .gris { background: #5b6266; } .vert { background: #2f9e44; } .rouge { background: #c92a2a; }
+  .labels { display: flex; justify-content: space-between; font: 11px monospace; color: #9a9890; margin-top: 8px; padding: 0 10px; }
+  .side { max-width: 380px; font-size: 14px; line-height: 1.45; }
+  .side h1 { font-size: 18px; color: var(--amber); margin: 4px 0 8px; }
+  .side kbd { background: #2c3236; border-radius: 4px; padding: 1px 6px; color: #fff; font-family: monospace; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .tools button, .dev button, .dev select, .dev input { background: #2c3236; color: #eee; border: 1px solid #454d52; border-radius: 6px; padding: 5px 9px; font-size: 13px; }
+  .tools button:hover { background: #454d52; }
+  #devbtn { display: none; } .devmode #devbtn { display: inline-block; }
+  .dev { display: none; background: #1d2124; border: 1px solid #454d52; border-radius: 10px; padding: 10px; margin-top: 10px; font-size: 12px; }
+  .dev.show { display: block; }
+  .dev h2 { font-size: 14px; margin: 0 0 6px; color: #7dff7a; }
+  .dev .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 5px 0; }
+  .dev input[type=number] { width: 58px; }
+  .dev pre { max-height: 220px; overflow: auto; background: #000; color: #7dff7a; padding: 6px; border-radius: 6px; white-space: pre-wrap; font-size: 11px; }
+  .err { color: #ff8a80; white-space: pre-wrap; }
+  .tip { display: none; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 10; background: #f1e2bd; color: #1a1210; border: 3px solid #c08a3e; border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.4; box-shadow: 0 8px 30px #000c; }
+  .tip.show { display: block; }
+  .tip b { color: #7d1712; }
+  .tip button { display: block; margin: 10px 0 0 auto; background: #2f9e44; color: #fff; border: 0; border-radius: 8px; padding: 8px 18px; font: 700 15px system-ui; }
+
+  /* ── Téléphone / tablette (écran tactile) : plein écran, boutons sous les pouces ── */
+  html.touch, html.touch body { overflow: hidden; overscroll-behavior: none; touch-action: none; position: fixed; inset: 0; }
+  html.touch body { padding: 0; display: block; }
+  html.touch .side { display: none; }
+  html.touch .console {
+    --btn: clamp(64px, 19vw, 84px);
+    position: absolute; inset: 0; border-radius: 0; box-shadow: none;
+    padding: max(8px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    display: grid; grid-template: "top" auto "screen" minmax(0, 1fr) "pad" auto "labels" auto / minmax(0, 1fr);
+  }
+  html.touch .top { grid-area: top; justify-content: space-between; margin-bottom: 6px; }
+  html.touch .mini { display: inline-block; }
+  html.touch .screenwrap { grid-area: screen; }
+  html.touch .pad { grid-area: pad; margin-top: 10px; padding: 0 4px; }
+  html.touch .dir, html.touch .act { gap: clamp(12px, 5vw, 26px); }
+  html.touch button.b { font-size: 26px; }
+  .thint { display: none; }
+  html.touch .labels { display: none; }
+  html.touch .thint { display: block; grid-area: labels; text-align: center; font: 12px system-ui; color: #9a9890; margin-top: 8px; }
+  /* paysage : écran au centre, ◀ ▶ à gauche, ✕ ● à droite (comme une console portable) */
+  html.touch.land .console { --btn: clamp(58px, 14vh, 80px); grid-template: "dir top act" auto "dir screen act" minmax(0, 1fr) / auto minmax(0, 1fr) auto; column-gap: 14px; }
+  html.touch.land .pad { display: contents; }
+  html.touch.land .dir, html.touch.land .act { flex-direction: column; justify-content: center; }
+  html.touch.land .dir { grid-area: dir; } html.touch.land .act { grid-area: act; flex-direction: column-reverse; }
+  html.touch.land .thint { display: none; }
+  html.touch .screen { padding: 3px; border-radius: 6px; }
+</style>
+</head>
+<body>
+  <div class="console">
+    <div class="top">
+      <button class="mini" id="msound" aria-label="Son">🔊 Son</button>
+      <div class="brand">BUNKER FAMILY</div>
+      <button class="mini" id="mfull" aria-label="Plein écran">⛶</button>
+      <button class="mini" id="minstall" aria-label="Installer" hidden>Installer</button>
+    </div>
+    <div class="screenwrap" id="screenwrap"><div class="screen"><canvas id="screen" width="240" height="280"></canvas></div></div>
+    <div class="pad">
+      <div class="dir"><button class="b gris" data-btn="0" aria-label="Gauche">◀</button><button class="b gris" data-btn="1" aria-label="Droite">▶</button></div>
+      <div class="act"><button class="b rouge" data-btn="3" aria-label="Rouge : retour">✕</button><button class="b vert" data-btn="2" aria-label="Vert : valider">●</button></div>
+    </div>
+    <div class="labels"><span>◀ précédent · ▶ suivant</span><span>ROUGE retour · VERT ok</span></div>
+    <div class="thint">Maintenir ✕ : menu pause</div>
+  </div>
+  <div class="side">
+    <h1>BUNKER FAMILY</h1>
+    <p>Commandes : <kbd>←</kbd> <kbd>→</kbd> naviguer · <kbd>Entrée</kbd> vert (valider) · <kbd>Échap</kbd> rouge (retour). <b>Maintenir Échap</b> (ou le bouton rouge) ouvre la pause. La partie est sauvegardée automatiquement dans ce navigateur.</p>
+    <div class="tools">
+      <button id="zoom">Zoom ×<span id="z">3</span></button>
+      <button id="cap">Capture PNG 240×280</button>
+      <button id="mute">Son : on</button>
+      <button id="devbtn">Mode développeur</button>
+    </div>
+    <div id="err" class="err"></div>
+    <div class="dev" id="dev">
+      <h2>MODE DÉVELOPPEUR</h2>
+      <div class="row">Graine : <b id="seed">—</b> · Jour <input type="number" id="dday" min="1" max="30"> <button id="setday">OK</button></div>
+      <div class="row" id="resrow"></div>
+      <div class="row"><button id="applyres">Appliquer ressources</button><button id="savesim">Simuler sauvegarde/rechargement</button></div>
+      <div class="row">Relation <select id="ra"></select> → <select id="rb"></select> <input type="number" id="rv" min="-10" max="10" value="5"> <button id="setrel">Fixer</button></div>
+      <div class="row">Forcer scène <select id="evsel"></select> <button id="forceev">Jouer</button></div>
+      <div class="row">Forcer intrigue <select id="arcsel"></select> <button id="forcearc">Activer</button></div>
+      <div class="row">Forcer fin <select id="endsel"></select> <button id="forceend">Terminer</button></div>
+      <div class="row">Expression <select id="exchar"></select> <select id="exexpr"></select> <canvas id="excanvas" width="112" height="112" style="image-rendering:pixelated;background:#000"></canvas></div>
+      <div class="row"><button id="secret">Débloquer tous les secrets (collection)</button></div>
+      <h2>Chaîne de causalité</h2>
+      <pre id="causal"></pre>
+    </div>
+  </div>
+  <div class="tip" id="tip"><span id="tiptext"></span><button id="tipok">Compris</button></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

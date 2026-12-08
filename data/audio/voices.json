@@ -1,0 +1,30 @@
+{
+  "_doc": "Voix synthétiques ORIGINALES des personnages (aucun enregistrement) : petits bips pendant l'affichage du texte. pitch = fréquence de base (Hz), wave = timbre, var = variation de hauteur (0-1), ms = durée d'un bip, every = un bip tous les N caractères, vol = volume relatif. expr = son de signature joué quand le personnage prend cette expression (identifiants de bruitages). Données partagées web / ESP32.",
+  "default": { "pitch": 330, "wave": "square", "var": 0.15, "ms": 45, "every": 3, "vol": 0.5 },
+  "voices": {
+    "eric":        { "pitch": 180, "wave": "square",   "var": 0.12, "ms": 50, "every": 3, "vol": 0.5, "expr": { "hilare": "laugh_low", "surpris": "weird" } },
+    "valerie":     { "pitch": 390, "wave": "sine",     "var": 0.18, "ms": 55, "every": 3, "vol": 0.6, "expr": { "heureux": "heal", "hilare": "laugh" } },
+    "clement":     { "pitch": 260, "wave": "square",   "var": 0.10, "ms": 35, "every": 2, "vol": 0.5, "expr": { "surpris": "planb" } },
+    "marie":       { "pitch": 420, "wave": "triangle", "var": 0.22, "ms": 45, "every": 3, "vol": 0.6, "expr": { "panique": "scream", "hilare": "laugh" } },
+    "pierre":      { "pitch": 200, "wave": "square",   "var": 0.20, "ms": 45, "every": 3, "vol": 0.55, "expr": { "hilare": "laugh_low" } },
+    "hatim":       { "pitch": 150, "wave": "sawtooth", "var": 0.15, "ms": 60, "every": 2, "vol": 0.9, "expr": { "hilare": "myboy", "heureux": "myboy", "surpris": "loud" } },
+    "maelle":      { "pitch": 360, "wave": "triangle", "var": 0.08, "ms": 40, "every": 3, "vol": 0.45, "expr": { "mefiant": "whisper" } },
+    "xavier":      { "pitch": 210, "wave": "square",   "var": 0.14, "ms": 40, "every": 2, "vol": 0.55, "expr": { "heureux": "success" } },
+    "caroline":    { "pitch": 370, "wave": "square",   "var": 0.05, "ms": 35, "every": 3, "vol": 0.45, "expr": { "mefiant": "beep" } },
+    "louis":       { "pitch": 240, "wave": "square",   "var": 0.18, "ms": 30, "every": 2, "vol": 0.55, "expr": { "hilare": "laugh_low" } },
+    "sacha":       { "pitch": 300, "wave": "triangle", "var": 0.16, "ms": 45, "every": 3, "vol": 0.5, "expr": { "heureux": "coins" } },
+    "salome":      { "pitch": 400, "wave": "sine",     "var": 0.10, "ms": 50, "every": 3, "vol": 0.55, "expr": { "furieux": "angry" } },
+    "didier":      { "pitch": 170, "wave": "square",   "var": 0.18, "ms": 55, "every": 3, "vol": 0.55, "expr": { "hilare": "laugh_low" } },
+    "nathalie":    { "pitch": 380, "wave": "triangle", "var": 0.25, "ms": 45, "every": 3, "vol": 0.6, "expr": { "hilare": "laugh_big", "heureux": "laugh" } },
+    "antonin":     { "pitch": 230, "wave": "square",   "var": 0.16, "ms": 40, "every": 3, "vol": 0.5, "expr": { "panique": "hurt", "triste": "hurt" } },
+    "lise":        { "pitch": 460, "wave": "square",   "var": 0.20, "ms": 30, "every": 2, "vol": 0.5, "expr": { "furieux": "angry" } },
+    "jean_pierre": { "pitch": 140, "wave": "sine",     "var": 0.10, "ms": 75, "every": 4, "vol": 0.6, "expr": { "hilare": "cheers", "surpris": "huh" } },
+    "martine":     { "pitch": 310, "wave": "triangle", "var": 0.10, "ms": 50, "every": 3, "vol": 0.6, "expr": { "furieux": "angry", "heureux": "cook" } },
+    "abou":        { "pitch": 520, "wave": "square",   "var": 0.30, "ms": 30, "every": 6, "vol": 0.4, "expr": { "heureux": "bark", "hilare": "bark", "triste": "whine", "panique": "whine", "furieux": "growl_dog", "mefiant": "sniff" } },
+    "jadis":       { "pitch": 1800, "wave": "sine",    "var": 0.25, "ms": 25, "every": 2, "vol": 0.35, "expr": { "hilare": "chirp", "heureux": "chirp", "surpris": "chirp", "panique": "chirp", "furieux": "chirp" } },
+    "monstre":     { "pitch": 70,  "wave": "sawtooth", "var": 0.20, "ms": 90, "every": 4, "vol": 0.7, "expr": { "furieux": "growl", "panique": "growl", "hilare": "growl", "neutre": "growl", "surpris": "growl", "heureux": "purr" } },
+    "contamine":   { "pitch": 190, "wave": "sawtooth", "var": 0.22, "ms": 50, "every": 3, "vol": 0.45, "expr": { "panique": "cough", "triste": "cough", "neutre": "cough" } },
+    "leonie":      { "pitch": 350, "wave": "square",   "var": 0.06, "ms": 35, "every": 2, "vol": 0.45, "expr": { "surpris": "beep", "hilare": "beep", "mefiant": "beep" } },
+    "brocanteur":  { "pitch": 220, "wave": "triangle", "var": 0.14, "ms": 50, "every": 3, "vol": 0.55, "expr": { "heureux": "coins", "hilare": "coins", "mefiant": "coins" } }
+  }
+}

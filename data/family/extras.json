@@ -1,0 +1,72 @@
+{
+  "_doc": "Personnages secondaires (CDC mise à jour « 6 nouveaux personnages », référence graphique Info/Expression Sheet 4.png). NON jouables. kind : animal (présent dès le début), creature (présente mais cachée), exterieur (apparition conditionnelle). disponibilite initiale : present | cache | dehors. Les animaux ont des états simples (faim, humeur, fatigue, confiance).",
+  "extras": [
+    {
+      "id": "abou", "prenom_affiche": "Abou", "nom": "", "kind": "animal", "disponibilite": "present", "genre": "m",
+      "surnom_satirique": "LE ROI DES CROQUETTES",
+      "description": "Le cocker spaniel zibeline de Clément et Maëlle. Affectueux, gourmand, curieux, et intimement convaincu que toutes les provisions lui appartiennent.",
+      "points_forts": ["Flair infaillible", "Remonte le moral", "Détecte l'inconnu"], "points_faibles": ["Gourmand", "Dort partout", "Vole la nourriture"],
+      "competence_speciale": { "nom": "FLAIR DE SURVIE", "description": "Détecte des objets cachés, retrouve des provisions ou signale une présence inconnue. Efficacité selon son humeur et sa confiance.", "categorie": "flair" },
+      "comportement_auto": { "description": "Cherche à manger, réclame des caresses et dort dans l'endroit le plus confortable du bunker." },
+      "phrase_culte": "Wouf ! (traduction : c'est à moi.)",
+      "liens_familiaux": [{ "id": "clement", "type": "maitre" }, { "id": "maelle", "type": "maitre" }],
+      "tags": ["animal", "chien", "gourmand", "flair"], "statistiques": { "bricolage": 1, "intelligence": 4, "social": 8, "physique": 5, "chance": 7, "sang_froid": 2 }
+    },
+    {
+      "id": "jadis", "prenom_affiche": "Jadis", "nom": "", "kind": "animal", "disponibilite": "present", "genre": "f",
+      "surnom_satirique": "LA RADIO À PLUMES",
+      "description": "La perruche de Jean-Pierre et Martine. Bruyante, curieuse, et totalement incapable de comprendre le concept de confidentialité.",
+      "points_forts": ["Mémoire des sons", "Observe tout", "Met l'ambiance"], "points_faibles": ["Répète tout", "Bruyante", "Imprévisible"],
+      "competence_speciale": { "nom": "BALANCE TOUT !", "description": "Répète un mot, un bruit ou une phrase entendue : révèle un secret, sème la confusion ou dénonce par accident.", "categorie": "repete" },
+      "comportement_auto": { "description": "Répète au pire moment ce qu'elle a entendu, avec la voix de la personne." },
+      "phrase_culte": "« Cuicui ! MY BOY ! Cuicui ! »",
+      "liens_familiaux": [{ "id": "jean_pierre", "type": "maitre" }, { "id": "martine", "type": "maitre" }],
+      "tags": ["animal", "oiseau", "bruyant", "repete"], "statistiques": { "bricolage": 1, "intelligence": 6, "social": 7, "physique": 1, "chance": 6, "sang_froid": 2 }
+    },
+    {
+      "id": "monstre", "prenom_affiche": "le Monstre", "nom": "", "kind": "creature", "disponibilite": "cache", "genre": "m",
+      "surnom_satirique": "LE LOCATAIRE CLANDESTIN",
+      "description": "Une créature aux yeux lumineux et aux dents impressionnantes qui vit dans les conduits et les pièces condamnées. Terrifiante, mystérieuse, maladroite… et peut-être pas si méchante. Elle vivait là bien avant la famille.",
+      "points_forts": ["Connaît chaque recoin", "Effraie les intrus", "Très discret"], "points_faibles": ["Vole la nourriture", "Attiré par le bruit", "Fait peur à tout le monde"],
+      "competence_speciale": { "nom": "OMBRE DES CONDUITS", "description": "Apprivoisé, il repousse les intrus et trouve des passages ou des ressources. Maltraité, il sabote les installations.", "categorie": "ombre" },
+      "comportement_auto": { "description": "Vole des provisions la nuit, déplace des objets et observe la famille à travers les grilles." },
+      "phrase_culte": "« Grrrrr…? »",
+      "liens_familiaux": [],
+      "tags": ["creature", "cache", "nocturne"], "statistiques": { "bricolage": 2, "intelligence": 5, "social": 1, "physique": 10, "chance": 4, "sang_froid": 8 },
+      "expressions_planche": { "neutre": "Neutre", "heureux": "Curieux", "hilare": "Affamé", "surpris": "Surpris", "mefiant": "Méfiant", "furieux": "Furieux", "triste": "Blessé", "panique": "Paniqué" }
+    },
+    {
+      "id": "contamine", "prenom_affiche": "le Contaminé", "nom": "", "kind": "exterieur", "disponibilite": "dehors", "genre": "m",
+      "surnom_satirique": "LE SURVIVANT QUI BRILLE",
+      "description": "Un homme venu de l'extérieur, couvert de poussière et de traces verdâtres, avec de vieilles lunettes de protection. Ses histoires sont si invraisemblables qu'on ne sait jamais s'il ment, délire ou dit vrai. (Fiction : la contamination ne donne aucun pouvoir.)",
+      "points_forts": ["Débrouillard", "Courageux", "Connaît l'extérieur"], "points_faibles": ["Paranoïaque", "Histoires contradictoires", "Toujours affamé"],
+      "competence_speciale": { "nom": "J'EN AI VU D'AUTRES", "description": "Connaît des zones et des réserves à l'extérieur. Fiabilité variable.", "categorie": "guide" },
+      "comportement_auto": { "description": "Réclame de l'eau, raconte ses aventures, panique aux alarmes." },
+      "phrase_culte": "« J'ai traversé pire. Enfin, je crois. »",
+      "liens_familiaux": [],
+      "tags": ["exterieur", "survivant", "paranoiaque"], "statistiques": { "bricolage": 6, "intelligence": 4, "social": 5, "physique": 7, "chance": 3, "sang_froid": 5 }
+    },
+    {
+      "id": "leonie", "prenom_affiche": "Dr Léonie", "nom": "Rivière", "kind": "exterieur", "disponibilite": "dehors", "genre": "f",
+      "surnom_satirique": "LA SCIENTIFIQUE DE L'APOCALYPSE",
+      "description": "Exobiologiste, spécialiste des phénomènes inhabituels. Brillante, curieuse, sûre de ses théories. Pour elle, toute catastrophe est une formidable opportunité scientifique.",
+      "points_forts": ["Brillante", "Analyse tout", "Pleine de ressources"], "points_faibles": ["Obsédée par ses recherches", "Néglige le bon sens", "Demande des échantillons"],
+      "competence_speciale": { "nom": "J'AI UNE THÉORIE", "description": "Analyse les objets mystérieux, identifie les risques et débloque des pistes. Coûte parfois des ressources.", "categorie": "theorie" },
+      "comportement_auto": { "description": "Observe, note, prélève, et formule une théorie sur tout." },
+      "phrase_culte": "« Fascinant. Je peux avoir un échantillon ? »",
+      "liens_familiaux": [],
+      "tags": ["exterieur", "scientifique"], "statistiques": { "bricolage": 4, "intelligence": 10, "social": 4, "physique": 3, "chance": 4, "sang_froid": 5 }
+    },
+    {
+      "id": "brocanteur", "prenom_affiche": "le Brocanteur", "nom": "", "kind": "exterieur", "disponibilite": "dehors", "genre": "m",
+      "surnom_satirique": "LE ROI DE LA FIN DU MONDE",
+      "description": "Un marchand itinérant qui récupère, échange et revend absolument tout. Charismatique, rusé et bavard, il vend un ouvre-boîte comme un trésor national.",
+      "points_forts": ["Négociateur", "Objets rares", "Connaît du monde"], "points_faibles": ["Arnaqueur", "Bavard", "Fiabilité douteuse"],
+      "competence_speciale": { "nom": "AFFAIRE DU SIÈCLE", "description": "Propose des échanges qui changent fortement les ressources. Certaines offres sont excellentes, d'autres sont des arnaques.", "categorie": "commerce" },
+      "comportement_auto": { "description": "Revient frapper quand il a « une offre exceptionnelle »." },
+      "phrase_culte": "« La fin du monde, d'accord. Mais pas la fin du commerce ! »",
+      "liens_familiaux": [],
+      "tags": ["exterieur", "marchand"], "statistiques": { "bricolage": 4, "intelligence": 6, "social": 9, "physique": 4, "chance": 6, "sang_froid": 6 }
+    }
+  ]
+}

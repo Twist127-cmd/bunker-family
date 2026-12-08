@@ -1,0 +1,879 @@
+{
+ "_doc": "Répliques contextuelles quand le héros parle à quelqu'un (x). Choisies selon relation, humeur, intrigues, secrets, héros incarné, avancée de la partie. text = chaîne ou tableau de variantes. Les répliques déjà entendues sont moins prioritaires (usure).",
+ "talk": [
+  {
+   "key": "g_hostile",
+   "prio": 2,
+   "cond": "rel(x, hero) <= -4",
+   "expr": "furieux",
+   "text": [
+    "{x} te tourne le dos. « J'ai rien à te dire. » Il va falloir du temps.",
+    "{x} fait semblant de ne pas t'entendre. Puis fait semblant de ne pas te voir.",
+    "{x} : « Tu as du culot de venir me parler. »",
+    "{x} quitte la pièce dès que tu entres. C'est un message."
+   ]
+  },
+  {
+   "key": "g_froid",
+   "prio": 1,
+   "cond": "rel(x, hero) > -4 && rel(x, hero) <= 0",
+   "expr": "mefiant",
+   "text": [
+    "{x} répond par monosyllabes. Mais répond. C'est un début.",
+    "{x} : « Mouais. » C'est tout. Mais c'est un « mouais » presque chaleureux.",
+    "{x} t'écoute en regardant ailleurs. Au moins, {x|il|elle} écoute.",
+    "{x} hausse les épaules : « Si tu le dis. »"
+   ]
+  },
+  {
+   "key": "g_neutre",
+   "prio": 0,
+   "cond": "rel(x, hero) > 0 && rel(x, hero) < 5",
+   "expr": "neutre",
+   "text": [
+    "Vous parlez de tout et de rien. Surtout de rien. Ça fait du bien.",
+    "{x} te parle de la météo. Il n'y a plus de météo. Vous en riez.",
+    "Vous comparez vos pires nuits dans le bunker. {x} gagne largement.",
+    "{x} te raconte un souvenir d'avant. Tu fais semblant de t'en souvenir aussi.",
+    "Vous jouez au morpion sur le mur. {x} triche. Tu fais semblant de ne pas voir."
+   ]
+  },
+  {
+   "key": "g_ami",
+   "prio": 1,
+   "cond": "rel(x, hero) >= 5",
+   "expr": "hilare",
+   "text": [
+    "{x} rit à tes blagues, même les nulles. C'est ça, la famille.",
+    "{x} te garde une place à côté au dîner. Sans rien dire. Ça veut tout dire.",
+    "{x} : « Franchement, sans toi, je serais déjà devenu{x||e} {x|fou|folle}. »",
+    "{x} te partage un carré de chocolat sorti de nulle part. Ne pose pas de question.",
+    "Vous passez une heure à refaire le monde. Enfin, ce qu'il en reste."
+   ]
+  },
+  {
+   "key": "g_triste",
+   "prio": 2,
+   "cond": "mood(x) <= 3",
+   "expr": "triste",
+   "text": [
+    "{x} a le moral dans les chaussettes. Tu restes un moment. Ça compte.",
+    "{x} : « Tu crois qu'on reverra un jour le soleil ? » Tu dis oui. Tu n'en sais rien.",
+    "{x} fixe le plafond. Tu t'allonges à côté et tu fixes le plafond aussi. Solidarité.",
+    "{x} a pleuré, ça se voit. Tu ne dis rien et tu prépares une tisane."
+   ]
+  },
+  {
+   "key": "g_joyeux",
+   "prio": 1,
+   "cond": "mood(x) >= 8",
+   "expr": "heureux",
+   "text": [
+    "{x} est d'une humeur radieuse. C'est presque suspect.",
+    "{x} chantonne. Faux. Mais avec cœur.",
+    "{x} : « Tu sais quoi ? Aujourd'hui, j'y crois. »"
+   ]
+  },
+  {
+   "key": "g_blesse",
+   "prio": 3,
+   "cond": "status(x, 'blesse') == 1",
+   "expr": "triste",
+   "text": [
+    "{x} grimace en bougeant. « Ça va, ça va. » Ça ne va pas. Il faudrait des médicaments.",
+    "{x} te montre son bandage : « Tu verrais l'autre. » Il n'y a pas d'autre.",
+    "{x} boite jusqu'à toi : « Ne dis rien. Je sais. » Tu ne dis rien."
+   ]
+  },
+  {
+   "key": "g_malade",
+   "prio": 3,
+   "cond": "status(x, 'malade') == 1",
+   "expr": "triste",
+   "text": [
+    "{x} est vert pâle. « Parle moins fort, s'il te plaît. »",
+    "{x} a une couverture sur la tête : « Je ne suis pas là. »",
+    "{x} : « Si je ne survis pas, je lègue mon oreiller à… non, à personne. »"
+   ]
+  },
+  {
+   "key": "g_rancune",
+   "prio": 4,
+   "cond": "mem(x, hero, 'accusation') || mem(x, hero, 'confiscation') || mem(x, hero, 'humiliation')",
+   "expr": "furieux",
+   "text": [
+    "{x} : « Tu crois que j'ai oublié ? » Tu t'excuses. Un peu de glace fond.",
+    "{x} : « Il va falloir plus qu'une conversation pour effacer ça. » Mais {x|il|elle} accepte de parler.",
+    "{x} te fixe longuement. « D'accord. On repart de zéro. Presque. »"
+   ]
+  },
+  {
+   "key": "g_chef",
+   "prio": 2,
+   "cond": "x == leader",
+   "expr": "heureux",
+   "text": [
+    "Le chef {x} t'explique sa vision du bunker. Elle tient sur un post-it.",
+    "{x} : « Être chef, c'est surtout entendre des plaintes. Toi aussi, tu viens te plaindre ? »",
+    "{x} te nomme « conseiller spécial ». Tu ne sais pas ce que ça veut dire. {x} non plus."
+   ]
+  },
+  {
+   "key": "g_faim",
+   "prio": 2,
+   "cond": "food < 20",
+   "expr": "panique",
+   "text": [
+    "{x} : « Tu crois qu'on peut manger du carton ? Genre, cuisiné ? »",
+    "{x} rêve à voix haute d'une pizza. Tout le monde l'entend. Tout le monde souffre.",
+    "{x} : « Si je mange ma ceinture, je la cuis comment ? »"
+   ]
+  },
+  {
+   "key": "g_soif",
+   "prio": 2,
+   "cond": "water < 20",
+   "expr": "panique",
+   "text": [
+    "{x} lèche la condensation sur un tuyau. Tu fais semblant de ne pas avoir vu.",
+    "{x} : « J'ai rêvé d'une piscine. Je l'ai bue. »"
+   ]
+  },
+  {
+   "key": "g_fin_proche",
+   "prio": 1,
+   "cond": "day >= 24",
+   "expr": "heureux",
+   "text": [
+    "{x} compte les jours sur le mur : « Encore un peu. On y est presque. »",
+    "{x} : « Quand on sortira, je veux voir un arbre. N'importe lequel. Même un moche. »",
+    "{x} : « Tu sais, ces trente jours… ça va me manquer. Un peu. Non, pas du tout. »"
+   ]
+  },
+  {
+   "key": "g_couple",
+   "prio": 1,
+   "cond": "rel(x, hero) >= 6 && day >= 10",
+   "expr": "heureux",
+   "text": [
+    "{x} : « On s'en sort pas trop mal, nous deux. »",
+    "{x} te prend par l'épaule : « Après tout ça, plus rien ne pourra nous séparer. Sauf peut-être les toilettes. »"
+   ]
+  },
+  {
+   "key": "eric_1",
+   "who": "eric",
+   "prio": 1,
+   "expr": "hilare",
+   "text": [
+    "Éric t'explique le fonctionnement du générateur. Ça fait trois heures. Il en est à la vis numéro deux.",
+    "Éric te montre son invention : un réveil qui fait aussi lampe, radio et ouvre-boîte. Aucune fonction ne marche.",
+    "« Tu vois ce câble ? Non ? Moi non plus. Il faut que je le retrouve. »"
+   ]
+  },
+  {
+   "key": "eric_2",
+   "who": "eric",
+   "prio": 2,
+   "cond": "arcOn(\"bouton_rouge\") && arc(\"bouton_rouge\") == 0",
+   "expr": "hilare",
+   "text": "Éric, l'œil brillant : « J'ai trouvé un gros bouton rouge. Je vais l'installer. Pour rien. Pour l'instant. »"
+  },
+  {
+   "key": "eric_3",
+   "who": "eric",
+   "prio": 2,
+   "cond": "counter(\"cables_eric\") >= 3",
+   "expr": "surpris",
+   "text": [
+    "Éric marche sur un de ses câbles. « Qui a mis ça là ? » C'est lui.",
+    "Éric s'est emmêlé dans ses propres câbles. Il dit que c'est « un système de rangement »."
+   ]
+  },
+  {
+   "key": "eric_4",
+   "who": "eric",
+   "prio": 1,
+   "cond": "energy < 40",
+   "expr": "mefiant",
+   "text": [
+    "Éric fronce les sourcils : « Le générateur me parle. Il dit qu'il est fatigué. Moi aussi. »",
+    "« Si on me laisse une nuit, je te fais un générateur V2. Bon, peut-être deux nuits. »"
+   ]
+  },
+  {
+   "key": "eric_valerie",
+   "who": "eric",
+   "prio": 1,
+   "cond": "present(valerie)",
+   "expr": "heureux",
+   "text": "Éric, à voix basse : « Valérie a encore essayé de soigner le générateur avec ses mains. Je l'adore. »"
+  },
+  {
+   "key": "valerie_1",
+   "who": "valerie",
+   "prio": 1,
+   "expr": "heureux",
+   "text": [
+    "Valérie te prend les mains : « Tu as beaucoup de tension dans les épaules. Et dans le chakra. »",
+    "Valérie te propose une « tisane énergisante ». C'est de l'eau chaude avec une feuille.",
+    "« Tu sais, on peut tout guérir avec un peu d'amour. Et parfois un vrai médecin. »"
+   ]
+  },
+  {
+   "key": "valerie_2",
+   "who": "valerie",
+   "prio": 2,
+   "cond": "mood(hero) <= 4",
+   "effects": "mood(hero) += 1",
+   "expr": "heureux",
+   "text": [
+    "Valérie te serre dans ses bras sans prévenir. Tu te sens mieux. C'est agaçant.",
+    "Valérie pose ses mains sur ton front : « Je retire les mauvaises ondes. » Bizarrement, ça marche un peu."
+   ]
+  },
+  {
+   "key": "valerie_3",
+   "who": "valerie",
+   "prio": 1,
+   "cond": "present(marie)",
+   "expr": "mefiant",
+   "text": "Valérie : « Marie dit que mes soins ne servent à rien. Mais elle vient quand même se faire masser le dos. »"
+  },
+  {
+   "key": "valerie_4",
+   "who": "valerie",
+   "prio": 1,
+   "cond": "morale < 40",
+   "expr": "triste",
+   "text": "Valérie : « Je n'arrive pas à remonter le moral de tout le monde. Je me sens inutile. » Tu lui dis qu'elle ne l'est pas. Elle te serre fort."
+  },
+  {
+   "key": "clement_1",
+   "who": "clement",
+   "prio": 1,
+   "expr": "heureux",
+   "text": [
+    "Clément te montre son plan. Puis un meilleur plan. Puis il dit : « Oublie le premier. »",
+    "Clément a fait un tableau des tâches. Ta case est déjà remplie. Par lui. Pour toi.",
+    "« Si on court cinq minutes par jour dans le couloir, on garde la forme. » Il a déjà ses baskets."
+   ]
+  },
+  {
+   "key": "clement_2",
+   "who": "clement",
+   "prio": 2,
+   "cond": "flag(\"plan_b_utilise\")",
+   "once": true,
+   "effects": "secret(\"plan_c\")",
+   "expr": "hilare",
+   "text": "Clément te glisse : « Le plan B, c'était bien. Mais j'ai déjà un plan C. » Il est génial. Ou fatigant."
+  },
+  {
+   "key": "clement_3",
+   "who": "clement",
+   "prio": 2,
+   "cond": "mem(clement, hero, 'humiliation')",
+   "expr": "triste",
+   "text": "Clément range ses feutres : « Pas de réunion. Pas de plan. J'ai compris. » Il a l'air d'un enfant privé de dessert."
+  },
+  {
+   "key": "clement_4",
+   "who": "clement",
+   "prio": 1,
+   "cond": "present(maelle)",
+   "expr": "mefiant",
+   "text": "Clément : « Maëlle dit que mes plans sont trop longs. Je lui ai fait un plan pour les raccourcir. »"
+  },
+  {
+   "key": "marie_1",
+   "who": "marie",
+   "prio": 1,
+   "expr": "panique",
+   "text": [
+    "Marie te raconte le scénario d'un film d'horreur qui se passe… dans un bunker. Tu dors mal.",
+    "Marie a classé les membres de la famille par ordre de survie dans un film d'horreur. Tu es quatrième. Pas mal.",
+    "« Le premier qui dit « je reviens tout de suite », il ne revient pas. C'est la règle. »"
+   ]
+  },
+  {
+   "key": "marie_2",
+   "who": "marie",
+   "prio": 2,
+   "cond": "arcOn(\"tunnel\") && arc(\"tunnel\") == 0",
+   "expr": "mefiant",
+   "text": "Marie chuchote : « La nuit, j'entends gratter sous le plancher du couloir. Comme un tunnel. »"
+  },
+  {
+   "key": "marie_3",
+   "who": "marie",
+   "prio": 1,
+   "cond": "present(hatim)",
+   "expr": "hilare",
+   "text": "Marie : « Hatim m'a promis de me protéger des zombies. Il a fait une liste. Il y a un plan avec des casseroles. »"
+  },
+  {
+   "key": "marie_4",
+   "who": "marie",
+   "prio": 2,
+   "cond": "status(hero, 'blesse') == 1",
+   "effects": "hp(hero) += 1",
+   "expr": "heureux",
+   "text": "Marie regarde ta blessure : « Bobo, pas zombie. » Elle refait ton pansement. Santé +1."
+  },
+  {
+   "key": "pierre_1",
+   "who": "pierre",
+   "prio": 1,
+   "expr": "hilare",
+   "text": [
+    "Pierre soulève une conserve d'une main pour te montrer ses biceps. La conserve tombe sur son pied.",
+    "Pierre te propose un bras de fer. Tu perds. Il te propose une revanche. Tu perds encore.",
+    "« Tu connais celle du bunker ? Non ? Moi non plus. Je l'invente. »"
+   ]
+  },
+  {
+   "key": "pierre_2",
+   "who": "pierre",
+   "prio": 2,
+   "cond": "morale < 40",
+   "expr": "heureux",
+   "text": "« Tu sais ce qui manque ici ? Un apéro. » Ce n'est pas faux."
+  },
+  {
+   "key": "pierre_3",
+   "who": "pierre",
+   "prio": 1,
+   "cond": "energy < 50",
+   "expr": "mefiant",
+   "text": "Pierre : « Donne-moi une clé à molette et dix minutes, et je te fais tourner ce générateur. Ou exploser. Un des deux. »"
+  },
+  {
+   "key": "hatim_1",
+   "who": "hatim",
+   "prio": 1,
+   "expr": "hilare",
+   "text": [
+    "« MY BOY ! » Hatim te raconte sa journée. Tout le bunker l'entend aussi.",
+    "Hatim te soulève pour te dire bonjour. Tu n'as pas touché le sol depuis une minute.",
+    "« Tu sais ce qu'on va faire quand on sortira, MY BOY ? On va crier. FORT. » Il crie déjà."
+   ]
+  },
+  {
+   "key": "hatim_2",
+   "who": "hatim",
+   "prio": 2,
+   "cond": "arcOn(\"ordinateur\") && arc(\"ordinateur\") == 0",
+   "expr": "heureux",
+   "text": "Hatim : « MY BOY, j'ai vu un vieil ordinateur militaire près de la radio. Je peux le rallumer. FACILE. »"
+  },
+  {
+   "key": "hatim_3",
+   "who": "hatim",
+   "prio": 1,
+   "cond": "security < 40",
+   "expr": "mefiant",
+   "text": "Hatim chuchote (enfin, il essaie) : « La sécurité est basse, MY BOY. Je vais parler moins fort. » Il parle exactement aussi fort."
+  },
+  {
+   "key": "hatim_4",
+   "who": "hatim",
+   "prio": 1,
+   "cond": "present(marie)",
+   "expr": "heureux",
+   "text": "Hatim : « Marie a peur des bruits. Moi, je SUIS le bruit. On se complète. »"
+  },
+  {
+   "key": "maelle_1",
+   "who": "maelle",
+   "prio": 1,
+   "expr": "mefiant",
+   "text": [
+    "Maëlle te confie trois secrets sur trois personnes. Tu te demandes ce qu'elle raconte sur toi.",
+    "Maëlle : « Je ne dis rien. Mais regarde bien qui s'assoit à côté de qui au dîner. »",
+    "Maëlle sourit : « Tout le monde ici a un secret. Le tien est le moins intéressant. Pour l'instant. »"
+   ]
+  },
+  {
+   "key": "maelle_2",
+   "who": "maelle",
+   "prio": 2,
+   "cond": "mood(x) <= 4",
+   "expr": "triste",
+   "text": "Maëlle : « Batterie sociale à 2 %. Parle-moi dans dix minutes. Ou demain. »"
+  },
+  {
+   "key": "maelle_3",
+   "who": "maelle",
+   "prio": 2,
+   "cond": "counter(\"clans\") >= 2",
+   "expr": "mefiant",
+   "text": "Maëlle : « Il y a deux camps dans ce bunker. Choisis bien le tien. Je dis ça pour toi. »"
+  },
+  {
+   "key": "xavier_1",
+   "who": "xavier",
+   "prio": 1,
+   "expr": "hilare",
+   "text": [
+    "Xavier te montre ses cicatrices une par une. Chacune a une histoire. Chacune commence par « c'était pas risqué ».",
+    "Xavier fait des tractions sur un tuyau. Le tuyau proteste.",
+    "« Le bunker, c'est comme une caserne. En moins bien. Et sans camion. »"
+   ]
+  },
+  {
+   "key": "xavier_2",
+   "who": "xavier",
+   "prio": 2,
+   "cond": "food < 35 || water < 35",
+   "expr": "heureux",
+   "text": "Xavier lace déjà ses chaussures : « Tu veux que je sorte ? Dis oui. Dis oui. »"
+  },
+  {
+   "key": "xavier_3",
+   "who": "xavier",
+   "prio": 1,
+   "cond": "present(caroline)",
+   "expr": "mefiant",
+   "text": "Xavier : « Caroline compte mes sorties. Elle dit que j'en suis à sept. J'en suis à neuf. »"
+  },
+  {
+   "key": "caroline_1",
+   "who": "caroline",
+   "prio": 1,
+   "expr": "mefiant",
+   "text": [
+    "Caroline récite l'inventaire de mémoire. 47 conserves. 12 bouteilles. 1 cuillère tordue.",
+    "Caroline : « Tu as pris deux biscuits hier. Pas trois. Deux. Je voulais juste que tu saches que je sais. »",
+    "Caroline range les conserves par date, puis par couleur, puis par date à nouveau."
+   ]
+  },
+  {
+   "key": "caroline_2",
+   "who": "caroline",
+   "prio": 3,
+   "cond": "flag(\"raviolis_secret\") && !secret(\"cache_raviolis\")",
+   "once": true,
+   "effects": "secret(\"cache_raviolis\")",
+   "expr": "mefiant",
+   "text": "Caroline, à voix basse : « Il y a douze boîtes de trop sous un certain matelas. Je dis ça… »"
+  },
+  {
+   "key": "caroline_3",
+   "who": "caroline",
+   "prio": 1,
+   "cond": "food >= 60",
+   "expr": "heureux",
+   "text": "Caroline, presque souriante : « Les stocks sont bons. Ne le répète pas, sinon tout le monde va se resservir. »"
+  },
+  {
+   "key": "caroline_4",
+   "who": "caroline",
+   "prio": 1,
+   "cond": "flag(\"marche_noir\")",
+   "expr": "furieux",
+   "text": "Caroline : « Le marché noir de Sacha fausse tous mes comptes. Je tiens une comptabilité parallèle. De la comptabilité parallèle. »"
+  },
+  {
+   "key": "louis_1",
+   "who": "louis",
+   "prio": 1,
+   "expr": "heureux",
+   "text": [
+    "Louis te parle en faisant des pompes. Puis en courant sur place. Il ne s'arrête jamais.",
+    "Louis : « Si tu as besoin de quelque chose, je cours. N'importe quoi. Même si c'est loin. Surtout si c'est loin. »",
+    "Louis peigne son mulet avec une fourchette. « C'est important, le style. »"
+   ]
+  },
+  {
+   "key": "louis_2",
+   "who": "louis",
+   "prio": 2,
+   "cond": "present(salome)",
+   "expr": "hilare",
+   "text": "Louis : « Salomé est trop gentille. Mais quand elle se fâche… j'ai peur. Et j'aime ça. »"
+  },
+  {
+   "key": "louis_3",
+   "who": "louis",
+   "prio": 1,
+   "cond": "present(sacha)",
+   "expr": "mefiant",
+   "text": "Louis : « Sacha a essayé de me vendre mon propre t-shirt. Il l'avait recousu. Il était plus beau. J'ai payé. »"
+  },
+  {
+   "key": "sacha_1",
+   "who": "sacha",
+   "prio": 1,
+   "expr": "mefiant",
+   "text": [
+    "Sacha observe ta tenue. Longtemps. Puis soupire : « On va arranger ça. »",
+    "Sacha : « La fin du monde n'est pas une excuse pour porter des chaussettes dépareillées. »",
+    "Sacha te propose un « relooking de crise ». Gratuit. Enfin, deux biscuits."
+   ]
+  },
+  {
+   "key": "sacha_2",
+   "who": "sacha",
+   "prio": 2,
+   "cond": "item(\"bibelot\") > 0 || item(\"fauteuil\") > 0 || item(\"trophee\") > 0",
+   "expr": "heureux",
+   "text": "Sacha a repéré ton objet inutile : « Ça, c'est vintage. Je peux en tirer une fortune. »"
+  },
+  {
+   "key": "sacha_3",
+   "who": "sacha",
+   "prio": 1,
+   "cond": "present(louis)",
+   "expr": "hilare",
+   "text": "Sacha : « Mon frère court partout avec un mulet. Moi, je gère l'image de la famille. C'est un travail à plein temps. »"
+  },
+  {
+   "key": "salome_1",
+   "who": "salome",
+   "prio": 1,
+   "expr": "heureux",
+   "text": [
+    "Salomé t'écoute vraiment. Personne n'avait fait ça depuis l'apocalypse.",
+    "Salomé : « Si quelqu'un t'embête, tu me le dis. » Elle sourit. Tu as un peu peur pour cette personne.",
+    "Salomé te prépare une tisane sans que tu demandes. Elle sait toujours ce qu'il faut."
+   ]
+  },
+  {
+   "key": "salome_2",
+   "who": "salome",
+   "prio": 2,
+   "cond": "rel(x, hero) <= 2",
+   "expr": "mefiant",
+   "text": "Salomé, très calme : « Je t'aime bien. Mais j'ai vu comment tu as traité certaines personnes. On en reparlera. »"
+  },
+  {
+   "key": "salome_3",
+   "who": "salome",
+   "prio": 1,
+   "cond": "present(louis)",
+   "expr": "heureux",
+   "text": "Salomé : « Louis a encore oublié ce qu'il était parti chercher. Je l'adore, mais je lui fais des listes. »"
+  },
+  {
+   "key": "didier_1",
+   "who": "didier",
+   "prio": 1,
+   "expr": "hilare",
+   "text": [
+    "« J'en ai une bonne, écoute ça ! » Tu l'as déjà entendue quatre fois. Tu ris quand même.",
+    "Didier démonte une chaise « pour voir comment elle est faite ». Il reste une chaise et trois vis.",
+    "Didier : « Un bunker, c'est comme une moto. Faut l'écouter. Et parfois lui taper dessus. »"
+   ]
+  },
+  {
+   "key": "didier_2",
+   "who": "didier",
+   "prio": 1,
+   "cond": "present(eric)",
+   "expr": "mefiant",
+   "text": "Didier : « Éric veut améliorer le générateur. Moi, je veux qu'il marche. C'est pas la même philosophie. »"
+  },
+  {
+   "key": "didier_3",
+   "who": "didier",
+   "prio": 1,
+   "cond": "water < 45",
+   "expr": "heureux",
+   "text": "Didier tapote sa clé de 13 : « Une fuite ? Je la sens d'ici. Laisse-moi faire. »"
+  },
+  {
+   "key": "nathalie_1",
+   "who": "nathalie",
+   "prio": 1,
+   "expr": "hilare",
+   "text": [
+    "Nathalie te montre une pousse verte dans un gobelet. Elle l'a appelée Gérard.",
+    "Nathalie te raconte une blague de Didier. Elle rit tellement qu'elle n'arrive pas à finir.",
+    "Nathalie : « Si on survit, je fais un potager géant. Avec des tomates. Et un épouvantail qui ressemble à Didier. »"
+   ]
+  },
+  {
+   "key": "nathalie_2",
+   "who": "nathalie",
+   "prio": 2,
+   "cond": "flag(\"potager\") && !flag(\"potager_recolte\")",
+   "expr": "heureux",
+   "text": "Nathalie : « Si on arrose bien, le potager tiendra. Ne laisse pas l'eau tomber à zéro ! »"
+  },
+  {
+   "key": "nathalie_3",
+   "who": "nathalie",
+   "prio": 1,
+   "cond": "security < 50",
+   "expr": "panique",
+   "text": "Nathalie, la main sur la bouche : « Il faut que je rie moins fort. Je vais essayer. » Elle pouffe immédiatement."
+  },
+  {
+   "key": "antonin_1",
+   "who": "antonin",
+   "prio": 1,
+   "expr": "heureux",
+   "text": [
+    "Antonin te propose de souder quelque chose. N'importe quoi. Il s'ennuie.",
+    "Antonin : « Si tu montes une mission, compte sur moi. Surtout si elle est drôle. »",
+    "Antonin a soudé une fourchette à une cuillère. « Une fourchillère. L'avenir. »"
+   ]
+  },
+  {
+   "key": "antonin_2",
+   "who": "antonin",
+   "prio": 2,
+   "cond": "status(x, 'malade') == 1",
+   "expr": "triste",
+   "text": "Antonin, pâle : « Je ne veux plus jamais entendre le mot « soupe ». »"
+  },
+  {
+   "key": "antonin_3",
+   "who": "antonin",
+   "prio": 1,
+   "cond": "present(lise)",
+   "expr": "hilare",
+   "text": "Antonin : « Lise a encore désobéi au chef. J'ai suivi. C'était génial. On va avoir des ennuis. »"
+  },
+  {
+   "key": "lise_1",
+   "who": "lise",
+   "prio": 1,
+   "expr": "mefiant",
+   "text": [
+    "Lise lève les yeux au ciel avant même que tu parles. C'est un record.",
+    "Lise : « Il n'y a même pas de réseau. Tu comprends ce que ça veut dire ? NON, tu ne comprends pas. »",
+    "Lise te montre la cachette de biscuits de la résistance. « Tu le dis à personne. Surtout pas aux adultes. Enfin, aux autres adultes. »"
+   ]
+  },
+  {
+   "key": "lise_2",
+   "who": "lise",
+   "prio": 2,
+   "cond": "rel(x, hero) >= 5",
+   "expr": "heureux",
+   "text": "Lise : « T'es pas comme les autres adultes. Enfin si. Mais moins. »"
+  },
+  {
+   "key": "lise_3",
+   "who": "lise",
+   "prio": 2,
+   "cond": "leader >= 0 && x != leader",
+   "expr": "furieux",
+   "text": "Lise : « Le chef a encore inventé une règle. Une règle pour les règles. Je vais monter une résistance. Avec des couvertures. »"
+  },
+  {
+   "key": "jp_1",
+   "who": "jean_pierre",
+   "prio": 1,
+   "expr": "hilare",
+   "text": [
+    "« HEIN ? » Tu répètes. « HEIN ? » Tu répètes plus fort. « Ah ! Oui, un petit verre, volontiers. »",
+    "Jean-Pierre te montre son croquis du bunker. Il a dessiné une terrasse et un coucher de soleil.",
+    "Jean-Pierre : « De mon temps, la fin du monde, c'était moins bruyant. »"
+   ]
+  },
+  {
+   "key": "jp_2",
+   "who": "jean_pierre",
+   "prio": 3,
+   "cond": "arc(\"piece\") >= 1 && arc(\"piece\") < 3",
+   "expr": "mefiant",
+   "text": "Jean-Pierre, rêveur : « 1972… notre premier apéro. Quelle année. » Il te regarde. Il en a trop dit."
+  },
+  {
+   "key": "jp_3",
+   "who": "jean_pierre",
+   "prio": 1,
+   "cond": "present(martine)",
+   "expr": "heureux",
+   "text": "Jean-Pierre : « Martine fait comme si elle commandait tout. C'est vrai. Mais elle fait aussi les meilleures soupes. »"
+  },
+  {
+   "key": "martine_1",
+   "who": "martine",
+   "prio": 1,
+   "effects": "hp(hero) += 1",
+   "expr": "heureux",
+   "text": [
+    "Martine te sert une assiette sans que tu aies rien demandé. « Tu es tout maigre. »",
+    "Martine te fait goûter sa sauce. Tu dis que c'est bon. Elle dit : « Je sais. »",
+    "Martine : « Tu as mangé ? Non ? Assieds-toi. Tu as mangé ? Oui ? Assieds-toi quand même. »"
+   ]
+  },
+  {
+   "key": "martine_2",
+   "who": "martine",
+   "prio": 2,
+   "cond": "leader < 0 && arc(\"pouvoir\") >= 1",
+   "expr": "mefiant",
+   "text": "Martine : « Si j'étais cheffe, il y aurait des règles. Des vraies. Sur la cuisson des pâtes. »"
+  },
+  {
+   "key": "martine_3",
+   "who": "martine",
+   "prio": 3,
+   "cond": "rel(x, hero) >= 8 && !secret(\"recette_secrete\")",
+   "once": true,
+   "effects": "secret(\"recette_secrete\")",
+   "expr": "heureux",
+   "text": "Martine te prend à part : « Toi, tu mérites de connaître la recette de la soupe. » Elle chuchote. Tu pleures un peu."
+  },
+  {
+   "key": "martine_4",
+   "who": "martine",
+   "prio": 1,
+   "cond": "food < 30",
+   "expr": "furieux",
+   "text": "Martine compte les patates : « Qui a touché à mes réserves ? Je ne m'énerve pas. Je constate. Avec force. »"
+  },
+  {
+   "key": "hero_eric",
+   "prio": 1,
+   "cond": "heroIs('eric') && rel(x, hero) >= 2",
+   "expr": "mefiant",
+   "text": "{x} : « Éric, on t'aime. Mais si tu installes encore un bouton, on te débranche. »"
+  },
+  {
+   "key": "hero_hatim",
+   "prio": 1,
+   "cond": "heroIs('hatim')",
+   "expr": "hilare",
+   "text": [
+    "{x} : « Tu peux parler moins fort ? » Tu chuchotes. {x} : « Plus moins fort. »",
+    "{x} te répond « MY BOY ». Ça devient contagieux."
+   ]
+  },
+  {
+   "key": "hero_clement",
+   "prio": 1,
+   "cond": "heroIs('clement')",
+   "expr": "mefiant",
+   "text": "{x} : « Je t'écoute, mais si tu sors un tableau, je pars. »"
+  },
+  {
+   "key": "hero_martine",
+   "prio": 1,
+   "cond": "heroIs('martine')",
+   "expr": "heureux",
+   "text": "{x} : « Mémé, c'est quoi le menu ce soir ? » Même à la fin du monde, c'est la première question."
+  },
+  {
+   "key": "hero_lise",
+   "prio": 1,
+   "cond": "heroIs('lise') && x == leader",
+   "expr": "furieux",
+   "text": "{x} : « Lise, je sais que tu as lancé la résistance des couvertures. Rends-moi au moins mon oreiller. »"
+  },
+  {
+   "key": "hero_caroline",
+   "prio": 1,
+   "cond": "heroIs('caroline')",
+   "expr": "panique",
+   "text": "{x} cache précipitamment un biscuit derrière son dos. « Je n'ai rien. Recompte si tu veux. »"
+  },
+  {
+   "key": "hero_maelle",
+   "prio": 1,
+   "cond": "heroIs('maelle')",
+   "expr": "mefiant",
+   "text": "{x} : « Tu ne vas pas répéter ce que je te dis, hein ? » Tu souris. {x} regrette déjà."
+  },
+  {
+   "key": "abou_1",
+   "who": "abou",
+   "prio": 1,
+   "expr": "heureux",
+   "effects": "mood(x) += 1",
+   "text": [
+    "Tu grattes Abou derrière les oreilles. Il ferme les yeux et soupire de bonheur. Pour lui, c'est la meilleure journée du monde.",
+    "Abou te tend la patte. Puis l'autre. Il ne sait pas ce que ça veut dire, mais il sait que ça marche.",
+    "Abou pose sa tête sur tes genoux et te regarde avec des yeux qui disent : « Tout ira bien. Et aussi : tu as des biscuits ? »"
+   ]
+  },
+  {
+   "key": "abou_faim",
+   "who": "abou",
+   "prio": 3,
+   "cond": "attr(x, \"faim\") >= 6",
+   "expr": "triste",
+   "effects": "food -= 1; attr(x, \"faim\") -= 4",
+   "text": [
+    "Abou te fixe, puis regarde sa gamelle vide, puis te refixe. Le message est clair. Tu lui donnes une ration.",
+    "Abou gémit doucement en poussant sa gamelle avec son museau. Tu cèdes. Il gagne toujours."
+   ]
+  },
+  {
+   "key": "abou_confiance",
+   "who": "abou",
+   "prio": 2,
+   "cond": "attr(x, \"confiance\") >= 8",
+   "expr": "hilare",
+   "text": [
+    "Abou ne te quitte plus d'une semelle. Où tu vas, il va. Tu as un garde du corps de quinze kilos.",
+    "Abou dort contre toi toute la nuit. Il ronfle. Tu ne t'en plaindras pas."
+   ]
+  },
+  {
+   "key": "jadis_1",
+   "who": "jadis",
+   "prio": 1,
+   "expr": "hilare",
+   "text": [
+    "Tu siffles à Jadis. Elle te répond en imitant {echo_qui} : {echo}",
+    "Jadis se pose sur ton épaule et te mordille l'oreille. C'est de l'affection. Probablement.",
+    "Tu demandes à Jadis : « Qui est la plus belle ? » Elle répond : « MY BOY ! » C'est non."
+   ]
+  },
+  {
+   "key": "monstre_1",
+   "who": "monstre",
+   "prio": 1,
+   "expr": "heureux",
+   "text": [
+    "Gros Grrr pose sa grosse tête griffue sur tes genoux. Il ronronne. Les monstres ronronnent.",
+    "Tu partages un biscuit avec Gros Grrr. Il le prend avec une délicatesse étonnante pour une bouche avec autant de dents.",
+    "Gros Grrr te montre sa collection : trois couvercles, une chaussette, et une photo de Jean-Pierre. Mystère."
+   ]
+  },
+  {
+   "key": "cont_1",
+   "who": "contamine",
+   "prio": 1,
+   "expr": "hilare",
+   "text": [
+    "Le Contaminé te raconte comment il a dompté un ours avec une poêle. Hier, c'était un sanglier avec une louche.",
+    "« Tu sais ce qu'il y a dehors ? » Il baisse la voix. « Des fleurs. Et des gens bizarres. Moi, par exemple. »",
+    "Le Contaminé te montre son trésor : une boussole qui indique le sud. « Je l'ai achetée à un brocanteur. »"
+   ]
+  },
+  {
+   "key": "cont_2",
+   "who": "contamine",
+   "prio": 2,
+   "cond": "rel(x, hero) >= 5",
+   "expr": "triste",
+   "text": "Le Contaminé, à voix basse : « Avant tout ça, j'avais une famille aussi. Je crois. Vous me la rappelez. »"
+  },
+  {
+   "key": "leonie_1",
+   "who": "leonie",
+   "prio": 1,
+   "expr": "mefiant",
+   "text": [
+    "Léonie te pose 47 questions sur ton sommeil, ton alimentation et ton opinion sur la soupe. Elle note tout.",
+    "« Tu sais que tu clignes des yeux 18 fois par minute en mentant ? » Tu ne mentais pas. Tu clignes quand même.",
+    "Léonie te montre ses croquis du bunker. Tu es dessiné en schéma, avec des flèches. « C'est flatteur, crois-moi. »"
+   ]
+  },
+  {
+   "key": "leonie_2",
+   "who": "leonie",
+   "prio": 2,
+   "cond": "flag(\"connu_monstre\")",
+   "expr": "hilare",
+   "text": "Léonie, les yeux brillants : « Ton monstre, c'est la plus belle chose qui me soit arrivée depuis la fin du monde. Après le café. »"
+  }
+ ]
+}

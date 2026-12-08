@@ -1,0 +1,256 @@
+{
+ "_doc": "19 intrigues de référence. always = fondatrice (toujours active ; en partie express, seules balance.expressAlwaysArcs d'entre elles le sont, dont toujours celles marquées expressKeep). locked = débloquée par une autre intrigue (unlockArc). La « Guerre du pouvoir » est l'arc global ; les ÉLECTIONS en sont un chapitre (événements pouvoir_elections*) qui peut aussi être déclenché par d'autres arcs (coalition du voleur, marché noir, résistance de Lise). Mise à jour 6 personnages : monstre (toujours actif, créature cachée), contamine / leonie / brocanteur (visiteurs extérieurs, tirés au sort comme les autres intrigues secondaires : jamais imposés). Abou et Jadis ont des scènes hors intrigue, possibles dans toutes les parties.",
+ "arcs": [
+  {
+   "id": "generateur",
+   "titre": "Le générateur mourant",
+   "always": true,
+   "expressKeep": true,
+   "etapes": [
+    "Il ronronne",
+    "Il tousse",
+    "Duel de bricoleurs",
+    "Panne majeure",
+    "Le dernier souffle",
+    "Il tiendra jusqu'au bout"
+   ]
+  },
+  {
+   "id": "radio",
+   "titre": "La radio mystérieuse",
+   "always": true,
+   "etapes": [
+    "Silence radio",
+    "Grésillements",
+    "Messages contradictoires",
+    "Coordonnées",
+    "Réponse envoyée"
+   ]
+  },
+  {
+   "id": "pouvoir",
+   "titre": "La guerre du pouvoir (et les élections)",
+   "always": true,
+   "etapes": [
+    "Pas de chef",
+    "Qui commande ?",
+    "Campagne",
+    "Un chef est élu",
+    "Règlement",
+    "Contestation",
+    "Passation"
+   ]
+  },
+  {
+   "id": "piece",
+   "titre": "La pièce interdite",
+   "always": true,
+   "etapes": [
+    "Porte close",
+    "Une clé ?",
+    "Le carnet",
+    "Ouverte"
+   ]
+  },
+  {
+   "id": "voleur",
+   "titre": "Le voleur de provisions",
+   "etapes": [
+    "Raviolis",
+    "Disparitions",
+    "Enquête",
+    "Vérité",
+    "Procès"
+   ]
+  },
+  {
+   "id": "marche_noir",
+   "titre": "Le marché noir",
+   "etapes": [
+    "Boutique",
+    "Café en otage",
+    "Influence",
+    "Prise de pouvoir",
+    "Coopérative ou empire"
+   ]
+  },
+  {
+   "id": "reveillon",
+   "titre": "Le dernier réveillon",
+   "etapes": [
+    "Noël",
+    "Préparatifs",
+    "La fête"
+   ]
+  },
+  {
+   "id": "porte",
+   "titre": "Quelqu'un frappe à la porte",
+   "etapes": [
+    "Toc toc",
+    "L'inconnu",
+    "Vérité",
+    "Les voisins"
+   ]
+  },
+  {
+   "id": "potager",
+   "titre": "Le potager clandestin",
+   "etapes": [
+    "Graines",
+    "Pousses",
+    "Récolte"
+   ]
+  },
+  {
+   "id": "champignons",
+   "titre": "Les champignons mystérieux",
+   "etapes": [
+    "Humidité",
+    "Ça pousse",
+    "Ça brille",
+    "La forêt bleue"
+   ]
+  },
+  {
+   "id": "bouton_rouge",
+   "titre": "Le bouton rouge",
+   "etapes": [
+    "Installé",
+    "Quelqu'un appuie",
+    "Conséquences",
+    "Le secret des boutons"
+   ]
+  },
+  {
+   "id": "expedition",
+   "titre": "L'expédition de la dernière chance",
+   "etapes": [
+    "Le toit",
+    "La sortie",
+    "Le supermarché",
+    "Le récit du dehors"
+   ]
+  },
+  {
+   "id": "tunnel",
+   "titre": "Le tunnel sous le bunker",
+   "locked": true,
+   "etapes": [
+    "Bruits",
+    "Exploration",
+    "Second refuge",
+    "Les voisins du tunnel"
+   ]
+  },
+  {
+   "id": "ordinateur",
+   "titre": "L'ordinateur du bunker",
+   "etapes": [
+    "Démarrage",
+    "Optimisation",
+    "Prise de contrôle",
+    "Le gardien"
+   ]
+  },
+  {
+   "id": "air",
+   "titre": "L'air devient irrespirable",
+   "etapes": [
+    "Odeur",
+    "Ventilation",
+    "Crise",
+    "Réparée pour de bon"
+   ]
+  },
+  {
+   "id": "surveille",
+   "titre": "Le bunker est surveillé",
+   "etapes": [
+    "Caméra",
+    "Archives",
+    "Chantage",
+    "Le film de famille"
+   ]
+  },
+  {
+   "id": "chambres",
+   "titre": "La guerre des chambres",
+   "etapes": [
+    "Répartition",
+    "Cohabitation",
+    "Bourse aux lits",
+    "Paix"
+   ]
+  },
+  {
+   "id": "frigo",
+   "titre": "Le réfrigérateur interdit",
+   "etapes": [
+    "Cadenas",
+    "Le code",
+    "Ouvert"
+   ]
+  },
+  {
+   "id": "secret_famille",
+   "titre": "Le secret de famille",
+   "locked": true,
+   "etapes": [
+    "Le carnet",
+    "1987",
+    "Les lettres",
+    "Révélé"
+   ]
+  },
+  {
+   "id": "monstre",
+   "titre": "Le locataire clandestin",
+   "always": true,
+   "etapes": [
+    "Calme suspect",
+    "Quelque chose dans les murs",
+    "Des traces",
+    "Face à face",
+    "Apprivoisé, chassé ou hostile",
+    "Le secret du bunker"
+   ],
+   "_doc": "Le Monstre est physiquement présent dans toutes les parties, caché jusqu'à sa découverte."
+  },
+  {
+   "id": "contamine",
+   "titre": "Le visiteur radioactif",
+   "etapes": [
+    "Dehors",
+    "À la porte",
+    "Quarantaine",
+    "Invité",
+    "La carte du monde détruit",
+    "Vérité ou mensonge"
+   ]
+  },
+  {
+   "id": "leonie",
+   "titre": "La scientifique de l'apocalypse",
+   "etapes": [
+    "Dehors",
+    "À la porte",
+    "Invitée",
+    "Observations",
+    "L'expérience",
+    "Bilan"
+   ]
+  },
+  {
+   "id": "brocanteur",
+   "titre": "L'affaire du siècle",
+   "etapes": [
+    "Dehors",
+    "Premier marché",
+    "Client régulier",
+    "L'arnaque ?",
+    "Fin des affaires"
+   ]
+  }
+ ]
+}

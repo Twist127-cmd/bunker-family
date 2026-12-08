@@ -1,0 +1,1613 @@
+{
+ "_doc": "Scènes familiales à deux (duos tirés des liens et traits V3) + vie quotidienne + journées calmes supplémentaires. Ces scènes enrichissent la variété entre deux intrigues.",
+ "events": [
+  {
+   "id": "duo_eric_didier",
+   "title": "La guerre des clés",
+   "cat": "main",
+   "once": true,
+   "dayMin": 4,
+   "weight": 9,
+   "bg": "generateur",
+   "roles": {
+    "eric": {
+     "id": "eric"
+    },
+    "didier": {
+     "id": "didier"
+    }
+   },
+   "speaker": "didier",
+   "expr": "furieux",
+   "tags": [
+    "conflit",
+    "technique",
+    "humour"
+   ],
+   "text": [
+    [
+     "Éric et Didier se disputent LA boîte à outils. Éric veut « améliorer », Didier veut « réparer ».",
+     "Éric et Didier tirent chacun sur un côté de la caisse à outils. Aucun ne lâche.",
+     "La boîte à outils est au centre d'une guerre froide : Éric la veut pour améliorer, Didier pour réparer."
+    ],
+    "« Ta clé de 13, c'est MA clé de 13. » — « Elle était dans MA boîte. » — « C'est MA boîte. »"
+   ],
+   "choices": [
+    {
+     "label": "Donner la boîte à Didier",
+     "effects": "rel(didier, hero) += 3; rel(eric, hero) -= 2; energy += 4",
+     "text": "Didier répare trois fuites dans l'heure. Éric dessine un générateur V3 sur un carton, en boudant.",
+     "speaker": "didier",
+     "expr": "heureux",
+     "tags": [
+      "choix_camp"
+     ]
+    },
+    {
+     "label": "Donner la boîte à Éric",
+     "effects": "rel(eric, hero) += 3; rel(didier, hero) -= 2; counter(\"cables_eric\") += 2; energy += 6",
+     "text": "Éric installe un régulateur « expérimental ». Il marche. Pour l'instant. Didier compte les minutes.",
+     "speaker": "eric",
+     "expr": "hilare",
+     "tags": [
+      "choix_camp"
+     ]
+    },
+    {
+     "label": "Couper la boîte en deux (symboliquement)",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 6
+     },
+     "success": {
+      "text": "Une moitié chacun, un planning d'utilisation. Ils finissent par bricoler ensemble. Le bunker n'a jamais été aussi bien réglé.",
+      "effects": "relm(eric, didier) += 3; energy += 8; water += 4",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Ils se battent pour savoir qui garde la moitié avec la clé de 13. Personne ne gagne.",
+      "effects": "relm(eric, didier) -= 2",
+      "expr": "furieux"
+     },
+     "tags": [
+      "diplomatie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_lise_martine",
+   "title": "La soupe obligatoire",
+   "cat": "main",
+   "once": true,
+   "dayMin": 3,
+   "weight": 9,
+   "bg": "cuisine",
+   "roles": {
+    "lise": {
+     "id": "lise"
+    },
+    "martine": {
+     "id": "martine"
+    }
+   },
+   "speaker": "martine",
+   "expr": "furieux",
+   "tags": [
+    "conflit",
+    "nourriture",
+    "autoritaire"
+   ],
+   "text": [
+    [
+     "Martine pose une assiette de soupe devant Lise : « Tu ne sors pas de table tant que ce n'est pas fini. »",
+     "Au dîner, Martine dépose une soupe fumante devant Lise. Lise la regarde comme un ennemi.",
+     "Martine a décidé que Lise mangerait sa soupe. Lise a décidé qu'elle ne la mangerait pas. Le bunker retient son souffle."
+    ],
+    "Lise croise les bras : « Il y a des morceaux. Des morceaux NON IDENTIFIÉS. »"
+   ],
+   "choices": [
+    {
+     "label": "Soutenir Martine",
+     "effects": "rel(martine, hero) += 3; rel(lise, hero) -= 3; memory(lise, hero, \"trahison\")",
+     "text": "Lise finit sa soupe en vingt minutes, avec le regard le plus noir de l'histoire du bunker.",
+     "speaker": "lise",
+     "expr": "furieux",
+     "tags": [
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Soutenir Lise",
+     "effects": "rel(lise, hero) += 3; rel(martine, hero) -= 2",
+     "text": "Martine reprend l'assiette sans un mot. Le lendemain, la soupe de Lise est mixée. Sans morceaux. Martine ne dira jamais qu'elle a cédé.",
+     "speaker": "martine",
+     "expr": "mefiant",
+     "tags": [
+      "liberte"
+     ]
+    },
+    {
+     "label": "Proposer que Lise aide à cuisiner",
+     "effects": "relm(lise, martine) += 3; morale += 3",
+     "text": "Lise découvre les morceaux non identifiés : ce sont des carottes. Martine découvre que Lise coupe très bien. Trêve signée.",
+     "expr": "heureux",
+     "tags": [
+      "diplomatie",
+      "famille"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_louis_salome",
+   "title": "Dîner aux chandelles",
+   "cat": "main",
+   "once": true,
+   "dayMin": 6,
+   "weight": 8,
+   "bg": "commune",
+   "roles": {
+    "louis": {
+     "id": "louis"
+    },
+    "salome": {
+     "id": "salome"
+    }
+   },
+   "speaker": "louis",
+   "expr": "heureux",
+   "tags": [
+    "amour",
+    "fete"
+   ],
+   "text": [
+    "Louis veut organiser un dîner romantique pour Salomé. Il a trouvé une bougie, une nappe et une boîte de raviolis.",
+    "Il lui manque un endroit tranquille. Dans un bunker de dix-huit personnes."
+   ],
+   "choices": [
+    {
+     "label": "Leur laisser la réserve pour la soirée",
+     "effects": "rel(louis, hero) += 3; rel(salome, hero) += 3; relm(louis, salome) += 2; food -= 3",
+     "text": "La réserve devient un restaurant pour deux. Louis a même plié les serviettes en forme de cygne. Enfin, de canard.",
+     "speaker": "salome",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Organiser un faux restaurant pour tout le bunker",
+     "effects": "morale += 7; food -= 6; rel(louis, hero) += 1",
+     "text": "Le dîner romantique devient un banquet. Louis est serveur, Sacha maître d'hôtel. Salomé rit aux larmes.",
+     "expr": "hilare",
+     "tags": [
+      "fete"
+     ]
+    },
+    {
+     "label": "« Pas le moment, on rationne »",
+     "effects": "rel(louis, hero) -= 2; rel(salome, hero) -= 2",
+     "text": "Louis range sa bougie. Salomé te regarde avec un sourire poli. Très poli. Trop poli.",
+     "speaker": "salome",
+     "expr": "mefiant",
+     "tags": [
+      "autoritaire",
+      "economie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_hatim_marie",
+   "title": "Soirée film d'horreur",
+   "cat": "main",
+   "once": true,
+   "dayMin": 4,
+   "weight": 8,
+   "bg": "dortoir",
+   "roles": {
+    "marie": {
+     "id": "marie"
+    },
+    "hatim": {
+     "id": "hatim"
+    }
+   },
+   "speaker": "marie",
+   "expr": "mefiant",
+   "tags": [
+    "horreur",
+    "humour",
+    "bruit"
+   ],
+   "text": [
+    [
+     "Marie propose de raconter « le film le plus terrifiant de tous les temps », lampe torche sous le menton.",
+     "Soirée contes au dortoir : Marie a choisi une histoire de zombies. Hatim fait le brave.",
+     "Marie éteint la lumière, lampe sous le menton : « Ce soir, une histoire vraie. Ou presque. »"
+    ],
+    "Hatim jure qu'il n'a pas peur. Il serre un oreiller très fort."
+   ],
+   "choices": [
+    {
+     "label": "Écouter l'histoire",
+     "check": {
+      "who": "hero",
+      "stat": "sang_froid",
+      "dc": 5
+     },
+     "success": {
+      "text": "Au moment le plus effrayant, Hatim hurle « MY BOOOOY ! ». Tout le bunker se réveille. Fou rire général.",
+      "effects": "morale += 7; security -= 4; relm(marie, hatim) += 2",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "C'est toi qui hurles en premier. Marie est très fière de son histoire.",
+      "effects": "morale += 4; rel(marie, hero) += 2",
+      "expr": "panique"
+     },
+     "tags": [
+      "humour"
+     ]
+    },
+    {
+     "label": "Demander une histoire qui finit bien",
+     "effects": "morale += 3; rel(hatim, hero) += 2; rel(marie, hero) -= 1",
+     "text": "Marie raconte une histoire de zombies qui finissent par ouvrir une boulangerie. Hatim pleure d'émotion.",
+     "speaker": "hatim",
+     "expr": "heureux"
+    }
+   ]
+  },
+  {
+   "id": "duo_clement_maelle",
+   "title": "Le planning du couple",
+   "cat": "main",
+   "once": true,
+   "dayMin": 5,
+   "weight": 8,
+   "bg": "dortoir",
+   "roles": {
+    "clement": {
+     "id": "clement"
+    },
+    "maelle": {
+     "id": "maelle"
+    }
+   },
+   "speaker": "maelle",
+   "expr": "mefiant",
+   "tags": [
+    "couple",
+    "organisation",
+    "humour"
+   ],
+   "text": [
+    "Clément a créé un planning « temps de qualité en couple » : 19 h 30 – 19 h 45, conversation ; 19 h 45 – 19 h 50, câlin.",
+    "Maëlle a besoin d'être seule. Elle a planifié « temps seule » de 19 h à minuit."
+   ],
+   "choices": [
+    {
+     "label": "Aider Clément à assouplir son planning",
+     "effects": "rel(maelle, hero) += 2; rel(clement, hero) += 1; relm(clement, maelle) += 2",
+     "text": "Nouveau planning : « quand on veut ». Clément l'a quand même plastifié.",
+     "speaker": "clement",
+     "expr": "heureux",
+     "tags": [
+      "diplomatie"
+     ]
+    },
+    {
+     "label": "Offrir à Maëlle un coin tranquille",
+     "effects": "rel(maelle, hero) += 3; mood(maelle) += 3",
+     "text": "Un drap, deux caisses : Maëlle a une cabane. Elle en sort deux heures plus tard, souriante, et va voir Clément d'elle-même.",
+     "speaker": "maelle",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Ne pas s'en mêler",
+     "effects": "relm(clement, maelle) -= 1",
+     "text": "Le soir, on entend Clément proposer « un plan B pour le temps de qualité ». Silence radio de Maëlle.",
+     "expr": "neutre",
+     "tags": [
+      "passif"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_xavier_caroline",
+   "title": "Les chaussures confisquées",
+   "cat": "main",
+   "once": true,
+   "dayMin": 7,
+   "weight": 8,
+   "bg": "sas",
+   "roles": {
+    "xavier": {
+     "id": "xavier"
+    },
+    "caroline": {
+     "id": "caroline"
+    }
+   },
+   "speaker": "caroline",
+   "expr": "mefiant",
+   "tags": [
+    "couple",
+    "prudence",
+    "humour"
+   ],
+   "text": [
+    "Caroline a caché les chaussures de Xavier. « Neuf sorties en sept jours. C'est fini. »",
+    "Xavier envisage sérieusement de sortir en chaussettes."
+   ],
+   "choices": [
+    {
+     "label": "Soutenir Caroline",
+     "effects": "rel(caroline, hero) += 3; rel(xavier, hero) -= 2; security += 4",
+     "text": "Xavier tourne en rond toute la journée. Il fait 400 tractions. Le bunker est en sécurité, Xavier est en manque.",
+     "expr": "heureux",
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Négocier : une sortie tous les trois jours",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 5
+     },
+     "success": {
+      "text": "Contrat signé sur un ticket de caisse. Caroline le range dans son carnet. Xavier récupère ses chaussures.",
+      "effects": "relm(xavier, caroline) += 2; rel(xavier, hero) += 1; rel(caroline, hero) += 1",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Ni l'un ni l'autre ne cède. Xavier sort en chaussettes. Il revient avec des vivres et des ampoules.",
+      "effects": "food += 6; injure(xavier, 1)",
+      "expr": "triste"
+     },
+     "tags": [
+      "diplomatie"
+     ]
+    },
+    {
+     "label": "Rendre les chaussures en douce",
+     "effects": "rel(xavier, hero) += 3; rel(caroline, hero) -= 3; memory(caroline, hero, \"trahison\"); food += 8",
+     "text": "Xavier part à l'aube et revient chargé. Caroline compte. Caroline sait. Caroline n'oubliera pas.",
+     "speaker": "caroline",
+     "expr": "furieux",
+     "tags": [
+      "mensonge",
+      "sortie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_pierre_jp",
+   "title": "La grande dégustation",
+   "cat": "main",
+   "once": true,
+   "dayMin": 5,
+   "weight": 8,
+   "bg": "commune",
+   "roles": {
+    "pierre": {
+     "id": "pierre"
+    },
+    "papi": {
+     "id": "jean_pierre"
+    }
+   },
+   "speaker": "papi",
+   "expr": "heureux",
+   "tags": [
+    "fete",
+    "humour"
+   ],
+   "text": [
+    "Jean-Pierre et Pierre organisent une « dégustation de grands crus ». Ce sont trois verres d'eau.",
+    "« Celui-ci a des notes de tuyau. Celui-là, une pointe de réservoir. Un grand millésime. »"
+   ],
+   "choices": [
+    {
+     "label": "Participer très sérieusement",
+     "effects": "morale += 6; relm(pierre, hero) += 1; relm(papi, hero) += 2",
+     "text": "Tu décris « une robe limpide, un nez de conserve ». Jean-Pierre t'applaudit. Pierre pleure de rire.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "humour"
+     ]
+    },
+    {
+     "label": "Ajouter la dernière bouteille de sirop",
+     "cond": "food >= 10",
+     "effects": "food -= 4; morale += 10; allMood(1)",
+     "text": "Le sirop transforme la dégustation en fête. On chante faux jusqu'à minuit.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "partage"
+     ]
+    },
+    {
+     "label": "Rappeler qu'on économise l'eau",
+     "effects": "rel(papi, hero) -= 2; rel(pierre, hero) -= 1; water += 2",
+     "text": "Jean-Pierre repose son verre, digne : « HEIN ? » Il n'a pas entendu. Il recommence.",
+     "speaker": "papi",
+     "expr": "surpris",
+     "tags": [
+      "economie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_valerie_marie",
+   "title": "Médecine contre ondes",
+   "cat": "main",
+   "once": true,
+   "dayMin": 4,
+   "weight": 8,
+   "bg": "dortoir",
+   "roles": {
+    "valerie": {
+     "id": "valerie"
+    },
+    "marie": {
+     "id": "marie"
+    },
+    "patient": {
+     "cond": "!is(x,'valerie') && !is(x,'marie')",
+     "pick": "lowmood"
+    }
+   },
+   "speaker": "marie",
+   "expr": "furieux",
+   "tags": [
+    "soin",
+    "conflit"
+   ],
+   "text": [
+    "{patient} a mal au dos. Valérie propose « un massage énergétique ». Marie propose « un vrai examen ».",
+    "{patient} regarde les deux, pas du tout rassuré{patient||e}."
+   ],
+   "choices": [
+    {
+     "label": "Laisser Marie examiner",
+     "effects": "heal(patient, 2); rel(marie, hero) += 2; rel(valerie, hero) -= 1",
+     "text": "Diagnostic de Marie : « Tu dors sur une boîte de conserve. » Problème résolu.",
+     "speaker": "marie",
+     "expr": "heureux",
+     "tags": [
+      "soin"
+     ]
+    },
+    {
+     "label": "Laisser Valérie réconforter",
+     "effects": "mood(patient) += 3; rel(valerie, hero) += 2; rel(marie, hero) -= 1",
+     "text": "Le dos fait toujours mal, mais {patient} se sent beaucoup mieux dans sa tête.",
+     "speaker": "valerie",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Les deux ensemble",
+     "effects": "heal(patient, 2); mood(patient) += 2; relm(valerie, marie) += 3",
+     "text": "Marie soigne, Valérie rassure. La mère et la fille forment l'équipe médicale la plus efficace du bunker.",
+     "expr": "hilare",
+     "tags": [
+      "famille",
+      "soin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_antonin_lise",
+   "title": "La cabane secrète",
+   "cat": "main",
+   "once": true,
+   "dayMin": 5,
+   "weight": 8,
+   "bg": "couloir",
+   "roles": {
+    "antonin": {
+     "id": "antonin"
+    },
+    "lise": {
+     "id": "lise"
+    }
+   },
+   "speaker": "lise",
+   "expr": "mefiant",
+   "tags": [
+    "secret",
+    "humour",
+    "ado"
+   ],
+   "text": [
+    "Tu découvres Antonin et Lise dans une cabane cachée derrière les caisses. Il y a des biscuits, une lampe et un panneau « INTERDIT AUX ADULTES ».",
+    "Lise : « Tu n'as rien vu. » Antonin : « Ou alors tu rentres et tu ne dis rien. »"
+   ],
+   "choices": [
+    {
+     "label": "Entrer et ne rien dire",
+     "effects": "rel(lise, hero) += 3; rel(antonin, hero) += 3; morale += 2",
+     "text": "Tu es admis·e dans la cabane. On t'offre un biscuit et un mot de passe : « patate ».",
+     "expr": "hilare",
+     "tags": [
+      "liberte"
+     ]
+    },
+    {
+     "label": "Confisquer les biscuits",
+     "effects": "food += 4; rel(lise, hero) -= 3; rel(antonin, hero) -= 2; memory(lise, hero, \"confiscation\")",
+     "text": "Les biscuits retournent dans la réserve. La cabane, elle, déménage. Quelque part. Plus loin.",
+     "expr": "furieux",
+     "tags": [
+      "confiscation",
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Prévenir leurs parents",
+     "effects": "rel(didier, hero) += 2; rel(lise, hero) -= 2; rel(antonin, hero) -= 2",
+     "text": "Didier vient voir la cabane… et demande s'il peut l'agrandir. Ils construisent un deuxième étage ensemble.",
+     "expr": "surpris",
+     "tags": [
+      "famille"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_nathalie_didier",
+   "title": "La blague de trop",
+   "cat": "main",
+   "once": true,
+   "dayMin": 6,
+   "weight": 8,
+   "bg": "commune",
+   "roles": {
+    "nathalie": {
+     "id": "nathalie"
+    },
+    "didier": {
+     "id": "didier"
+    }
+   },
+   "speaker": "didier",
+   "expr": "hilare",
+   "tags": [
+    "humour",
+    "couple"
+   ],
+   "text": [
+    "Didier a écrit un spectacle d'une heure de blagues. Nathalie est au premier rang et rit déjà.",
+    "Problème : tout le monde est obligé de venir. « C'est culturel. »"
+   ],
+   "choices": [
+    {
+     "label": "Assister au spectacle",
+     "effects": "morale += 5; rel(didier, hero) += 3; security -= 4",
+     "text": "Les blagues sont nulles. Le rire de Nathalie, lui, est contagieux. Au bout de vingt minutes, tout le monde pleure de rire. Sans savoir pourquoi.",
+     "speaker": "nathalie",
+     "expr": "hilare",
+     "tags": [
+      "humour",
+      "fete"
+     ]
+    },
+    {
+     "label": "Négocier une version courte",
+     "effects": "morale += 3; rel(didier, hero) += 1",
+     "text": "Cinq minutes, trois blagues. La troisième est presque drôle. Nathalie en fait une crise de rire de dix minutes.",
+     "expr": "heureux",
+     "tags": [
+      "diplomatie"
+     ]
+    },
+    {
+     "label": "Écrire une blague avec Didier",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 6
+     },
+     "success": {
+      "text": "Votre blague fait rire tout le bunker. Même Caroline. Didier te serre la main, ému.",
+      "effects": "morale += 8; relm(didier, hero) += 3",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Votre blague est pire que les siennes. Didier est ravi : il n'est plus le moins drôle du bunker.",
+      "effects": "rel(didier, hero) += 2; morale += 2",
+      "expr": "triste"
+     }
+    }
+   ]
+  },
+  {
+   "id": "duo_eric_valerie",
+   "title": "Soirée en amoureux",
+   "cat": "main",
+   "once": true,
+   "dayMin": 8,
+   "weight": 7,
+   "bg": "commune",
+   "roles": {
+    "eric": {
+     "id": "eric"
+    },
+    "valerie": {
+     "id": "valerie"
+    }
+   },
+   "speaker": "valerie",
+   "expr": "heureux",
+   "tags": [
+    "couple",
+    "amour"
+   ],
+   "text": [
+    "Valérie aimerait une soirée tranquille avec Éric. Éric aimerait aussi, mais il est « en plein dans un truc » avec le générateur.",
+    "Valérie te regarde avec l'air de quelqu'un qui attend de l'aide."
+   ],
+   "choices": [
+    {
+     "label": "Prendre le relais au générateur",
+     "effects": "rel(valerie, hero) += 3; rel(eric, hero) += 2; relm(eric, valerie) += 2; energy -= 3",
+     "text": "Éric te laisse ses outils avec trente minutes d'explications. Puis part retrouver Valérie, en continuant d'expliquer de loin.",
+     "speaker": "eric",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Débrancher le générateur une heure",
+     "effects": "energy -= 6; relm(eric, valerie) += 3; morale += 2",
+     "text": "Dans le noir, plus d'excuse. On entend Éric et Valérie rire comme des ados. Puis Éric : « Tu entends ce bruit ? C'est le générateur qui refroidit. »",
+     "expr": "hilare",
+     "tags": [
+      "amour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_sacha_louis",
+   "title": "Le t-shirt de la discorde",
+   "cat": "main",
+   "once": true,
+   "dayMin": 4,
+   "weight": 7,
+   "bg": "dortoir",
+   "roles": {
+    "sacha": {
+     "id": "sacha"
+    },
+    "louis": {
+     "id": "louis"
+    }
+   },
+   "speaker": "louis",
+   "expr": "furieux",
+   "tags": [
+    "fratrie",
+    "commerce",
+    "humour"
+   ],
+   "text": [
+    [
+     "Sacha a revendu le t-shirt préféré de Louis. Recousu, « upcyclé », et vendu à Jean-Pierre pour deux biscuits.",
+     "Louis cherche son t-shirt de course partout. Il le retrouve… sur Jean-Pierre, transformé en gilet.",
+     "Sacha a revendu le t-shirt fétiche de Louis, retouché et rebaptisé « collection bunker »."
+    ],
+    "Louis : « C'ÉTAIT MON T-SHIRT DE COURSE. » Sacha : « C'est devenu un gilet. C'est mieux. »"
+   ],
+   "choices": [
+    {
+     "label": "Exiger que Sacha rembourse",
+     "effects": "rel(louis, hero) += 3; rel(sacha, hero) -= 2; food += 2",
+     "text": "Sacha rend les biscuits à contrecœur. Louis récupère son « gilet ». Il le porte. Il trouve que c'est mieux.",
+     "speaker": "sacha",
+     "expr": "mefiant",
+     "tags": [
+      "justice"
+     ]
+    },
+    {
+     "label": "Proposer à Sacha de faire un maillot pour Louis",
+     "effects": "relm(sacha, louis) += 3; morale += 3",
+     "text": "Sacha crée un maillot « Louis, le mulet supersonique » avec un éclair dans le dos. Louis ne l'enlève plus.",
+     "expr": "hilare",
+     "tags": [
+      "famille",
+      "diplomatie"
+     ]
+    },
+    {
+     "label": "Rire et laisser faire",
+     "effects": "relm(sacha, louis) -= 2; morale += 2",
+     "text": "Les deux frères se boudent jusqu'au dîner, puis font la course pour le dessert. Comme d'habitude.",
+     "expr": "neutre",
+     "tags": [
+      "passif"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quot_jeu_societe",
+   "title": "La partie de Monopoly",
+   "cat": "main",
+   "once": true,
+   "dayMin": 3,
+   "weight": 9,
+   "bg": "commune",
+   "roles": {
+    "tricheur": {
+     "cond": "tag(x,'maligne') || tag(x,'vendeur') || tag(x,'cheffe') || tag(x,'calcul')",
+     "pick": "random"
+    },
+    "perdant": {
+     "cond": "x != tricheur",
+     "pick": "random"
+    }
+   },
+   "speaker": "perdant",
+   "expr": "furieux",
+   "tags": [
+    "jeu",
+    "conflit",
+    "humour"
+   ],
+   "text": [
+    [
+     "Un vieux Monopoly sans billets : on joue avec des capsules. {tricheur} possède déjà toute la rue de la Paix et trois hôtels en carton.",
+     "Partie de Monopoly avec des capsules en guise de billets. Au bout de trois heures, {tricheur} possède tout le plateau.",
+     "{tricheur} rafle encore une rue au Monopoly. Ses tas de capsules sont suspicieusement hauts."
+    ],
+    "{perdant} : « Tu triches ! » {tricheur} : « Je suis douée en affaires. »"
+   ],
+   "choices": [
+    {
+     "label": "Vérifier la banque",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 5
+     },
+     "success": {
+      "text": "{tricheur} avait des capsules cachées dans sa chaussette. Démasqué{tricheur||e}. Tout le monde rit, même {perdant}.",
+      "effects": "morale += 4; rel(perdant, hero) += 2; rel(tricheur, hero) -= 1",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Tu ne trouves rien. {perdant} renverse le plateau. La partie durait depuis cinq heures.",
+      "effects": "relm(tricheur, perdant) -= 2",
+      "expr": "furieux"
+     },
+     "tags": [
+      "enquete"
+     ]
+    },
+    {
+     "label": "Ranger le jeu « pour la paix »",
+     "effects": "morale += 1",
+     "text": "Le Monopoly retourne dans sa boîte. Pour toujours. Comme dans toutes les familles.",
+     "expr": "neutre"
+    },
+    {
+     "label": "Rejoindre la partie",
+     "effects": "morale += 3; rel(perdant, hero) += 1; rel(tricheur, hero) += 1",
+     "text": "Tu fais faillite en trois tours. C'est la meilleure soirée depuis la fin du monde.",
+     "expr": "hilare",
+     "tags": [
+      "fete"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quot_coiffeur",
+   "title": "Le salon de coiffure",
+   "cat": "main",
+   "once": true,
+   "dayMin": 6,
+   "weight": 8,
+   "bg": "dortoir",
+   "roles": {
+    "coiffeur": {
+     "any": [
+      "sacha",
+      "valerie",
+      "nathalie"
+     ],
+     "pick": "random"
+    },
+    "client": {
+     "cond": "x != coiffeur",
+     "pick": "random"
+    }
+   },
+   "speaker": "coiffeur",
+   "expr": "heureux",
+   "tags": [
+    "style",
+    "humour"
+   ],
+   "text": [
+    "{coiffeur} ouvre un salon de coiffure avec des ciseaux de cuisine et une casserole comme guide.",
+    "{client} est le premier volontaire. {client} n'est pas vraiment volontaire."
+   ],
+   "choices": [
+    {
+     "label": "Encourager {client}",
+     "check": {
+      "who": "coiffeur",
+      "stat": "chance",
+      "dc": 5
+     },
+     "success": {
+      "text": "Résultat étonnant : {client} est magnifique. Tout le bunker fait la queue.",
+      "effects": "morale += 6; rel(client, hero) += 1",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "La casserole a glissé. {client} porte un bonnet depuis. Il fait pourtant chaud.",
+      "effects": "morale += 3; rel(client, hero) -= 2; mood(client) -= 2",
+      "expr": "panique"
+     },
+     "tags": [
+      "humour"
+     ]
+    },
+    {
+     "label": "Te faire couper les cheveux en premier",
+     "effects": "morale += 4; rel(coiffeur, hero) += 2",
+     "text": "Tu ne te vois pas, il n'y a pas de miroir. Au regard des autres, c'est sûrement mieux ainsi.",
+     "expr": "surpris",
+     "tags": [
+      "courage",
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quot_lettres",
+   "title": "Lettres au monde d'après",
+   "cat": "main",
+   "once": true,
+   "dayMin": 10,
+   "weight": 7,
+   "bg": "dortoir",
+   "roles": {
+    "idee": {
+     "any": [
+      "valerie",
+      "salome",
+      "nathalie",
+      "jean_pierre"
+     ],
+     "pick": "random"
+    },
+    "pudique": {
+     "cond": "x != idee && (tag(x,'insolente') || tag(x,'tetu') || tag(x,'comptable'))",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "idee",
+   "expr": "triste",
+   "tags": [
+    "famille",
+    "emotion"
+   ],
+   "text": [
+    "{idee} propose que chacun écrive une lettre à ouvrir le jour de la sortie.",
+    "{pudique?Quelqu'un} trouve ça « gnangnan ». Puis écrit trois pages."
+   ],
+   "choices": [
+    {
+     "label": "Écrire une lettre sincère",
+     "effects": "morale += 6; allMood(1); relAll(hero, 1)",
+     "text": "Tu écris à ta famille ce que tu n'as jamais osé dire. Tu caches la lettre sous ton oreiller. Tu dors bien.",
+     "expr": "heureux",
+     "tags": [
+      "famille",
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Écrire une lettre drôle",
+     "effects": "morale += 5",
+     "text": "« Cher moi du futur, si tu lis ça, c'est que tu as survécu à la soupe de Martine. Bravo. »",
+     "expr": "hilare",
+     "tags": [
+      "humour"
+     ]
+    },
+    {
+     "label": "Proposer de les enterrer dans une boîte",
+     "effects": "morale += 4; set(\"capsule_temporelle\")",
+     "text": "Les lettres vont dans une boîte à biscuits, scellée avec du scotch de Didier. Elle survivra à tout.",
+     "expr": "heureux",
+     "tags": [
+      "famille"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quot_chat_conduit",
+   "title": "Le chat dans les conduits",
+   "cat": "main",
+   "once": true,
+   "dayMin": 5,
+   "weight": 8,
+   "bg": "couloir",
+   "roles": {
+    "temoin": {
+     "any": [
+      "jean_pierre",
+      "marie",
+      "nathalie",
+      "louis"
+     ],
+     "pick": "random"
+    },
+    "sceptique": {
+     "any": [
+      "caroline",
+      "clement",
+      "maelle"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "temoin",
+   "expr": "surpris",
+   "tags": [
+    "mystere",
+    "humour",
+    "bruit"
+   ],
+   "text": [
+    [
+     "{temoin} jure avoir vu un chat dans les conduits d'aération. « Un gros. Avec un regard intelligent. »",
+     "{temoin} jure avoir vu une queue disparaître dans un conduit d'aération. « Un chat. Un gros chat. »",
+     "« Il y a un chat dans les murs ! » {temoin} a entendu miauler. Ou ronronner. Ou quelque chose."
+    ],
+    "{sceptique?Personne} n'y croit. Mais quelqu'un a laissé une soucoupe de lait en poudre."
+   ],
+   "choices": [
+    {
+     "label": "Monter une expédition « chat »",
+     "check": {
+      "who": "hero",
+      "stat": "chance",
+      "dc": 6
+     },
+     "success": {
+      "text": "Un vrai chat ! Tigré, affamé, ronronnant. Il est adopté à l'unanimité et baptisé « Générateur ».",
+      "effects": "morale += 10; set(\"chat_adopte\"); food -= 2",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "C'était un sac plastique qui bougeait avec l'air. {temoin} maintient sa version.",
+      "effects": "morale += 2; rel(temoin, hero) += 1",
+      "expr": "triste"
+     },
+     "tags": [
+      "mystere"
+     ]
+    },
+    {
+     "label": "« Il n'y a pas de chat. »",
+     "effects": "rel(temoin, hero) -= 1",
+     "text": "Cette nuit-là, on entend miauler dans les tuyaux. Personne n'en reparle. Jamais.",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chat_suite",
+   "title": "Générateur le chat",
+   "cat": "main",
+   "once": true,
+   "dayMin": 9,
+   "weight": 9,
+   "bg": "commune",
+   "cond": "flag(\"chat_adopte\")",
+   "roles": {
+    "fan": {
+     "cond": "true",
+     "pick": "random"
+    }
+   },
+   "speaker": "fan",
+   "expr": "hilare",
+   "tags": [
+    "humour",
+    "animal"
+   ],
+   "text": [
+    "Générateur le chat a choisi son humain préféré : {fan}. Il dort sur sa tête toutes les nuits.",
+    "Le chat a aussi attrapé deux souris dans la réserve. Caroline l'a inscrit au registre comme « agent de sécurité »."
+   ],
+   "choices": [
+    {
+     "label": "Nommer le chat mascotte officielle",
+     "effects": "morale += 6; food += 3; relAll(hero, 1)",
+     "text": "Le chat reçoit un collier fabriqué par Sacha. Il le retire immédiatement. Il est le seul à ne jamais se disputer.",
+     "expr": "hilare",
+     "tags": [
+      "fete"
+     ]
+    },
+    {
+     "label": "Lui confier la garde de la réserve",
+     "effects": "food += 6; security += 3",
+     "text": "Plus une souris. Plus un voleur non plus : le chat crache sur quiconque approche des conserves après 22 h.",
+     "expr": "heureux"
+    }
+   ]
+  },
+  {
+   "id": "quot_concours_cuisine",
+   "title": "Concours de cuisine",
+   "cat": "main",
+   "once": true,
+   "dayMin": 7,
+   "weight": 8,
+   "bg": "cuisine",
+   "roles": {
+    "cheffe": {
+     "id": "martine"
+    },
+    "rivale": {
+     "any": [
+      "nathalie",
+      "valerie",
+      "didier",
+      "pierre"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "cheffe",
+   "expr": "mefiant",
+   "tags": [
+    "nourriture",
+    "conflit",
+    "humour"
+   ],
+   "text": [
+    "{rivale} a osé dire que sa purée était « aussi bonne que celle de Martine ». Martine exige un concours.",
+    "Ingrédients autorisés : deux patates, une boîte de petits pois, et beaucoup d'orgueil. Tu es le jury."
+   ],
+   "choices": [
+    {
+     "label": "Faire gagner Martine",
+     "effects": "rel(cheffe, hero) += 3; rel(rivale, hero) -= 2; morale += 3",
+     "text": "Martine accepte sa victoire avec humilité : « Évidemment. » Elle la rappellera pendant des années.",
+     "expr": "heureux",
+     "tags": [
+      "choix_camp"
+     ]
+    },
+    {
+     "label": "Faire gagner {rivale}",
+     "effects": "rel(rivale, hero) += 3; rel(cheffe, hero) -= 3; memory(cheffe, hero, \"vexe\"); morale += 2",
+     "text": "Silence de mort. Martine pose sa louche. « Très bien. » Le dîner du lendemain est extrêmement simple.",
+     "speaker": "cheffe",
+     "expr": "furieux",
+     "tags": [
+      "choix_camp"
+     ]
+    },
+    {
+     "label": "Déclarer une égalité diplomatique",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 6
+     },
+     "success": {
+      "text": "Égalité ! Elles fusionnent leurs recettes. La purée aux petits pois devient le plat officiel du bunker.",
+      "effects": "relm(cheffe, rivale) += 3; morale += 6; food += 2",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Elles se retournent toutes les deux contre toi : « Un jury qui ne choisit pas, c'est un jury qui n'a pas de goût. »",
+      "effects": "rel(cheffe, hero) -= 1; rel(rivale, hero) -= 1",
+      "expr": "furieux"
+     },
+     "tags": [
+      "diplomatie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quot_gym",
+   "title": "Le camp d'entraînement",
+   "cat": "main",
+   "once": true,
+   "dayMin": 6,
+   "weight": 8,
+   "bg": "couloir",
+   "roles": {
+    "coach": {
+     "any": [
+      "louis",
+      "xavier",
+      "clement",
+      "pierre"
+     ],
+     "pick": "random"
+    },
+    "victime": {
+     "cond": "x != coach && stat(x,'physique') <= 3",
+     "pick": "random"
+    }
+   },
+   "speaker": "coach",
+   "expr": "heureux",
+   "tags": [
+    "sport",
+    "humour"
+   ],
+   "text": [
+    "{coach} lance le « Bunker Camp » : pompes, gainage, course dans le couloir. Participation « vivement conseillée ».",
+    "{victime} essaie de se cacher derrière un sac de patates."
+   ],
+   "choices": [
+    {
+     "label": "Participer à fond",
+     "check": {
+      "who": "hero",
+      "stat": "physique",
+      "dc": 5
+     },
+     "success": {
+      "text": "Tu termines le circuit sous les applaudissements. {coach} te nomme assistant coach.",
+      "effects": "hp(hero) += 2; morale += 3; rel(coach, hero) += 2",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Tu t'effondres au troisième tour. {victime} te tend une bouteille d'eau, solidaire.",
+      "effects": "hp(hero) -= 1; rel(victime, hero) += 2",
+      "expr": "triste"
+     },
+     "tags": [
+      "courage"
+     ]
+    },
+    {
+     "label": "Proposer une version « douce »",
+     "effects": "rel(victime, hero) += 3; morale += 3; allMood(1)",
+     "text": "Yoga au sol avec Valérie en fond sonore. Même Jean-Pierre participe. Il s'endort au bout de dix minutes.",
+     "expr": "heureux",
+     "tags": [
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Laisser {coach} gérer",
+     "effects": "mood(victime) -= 2; security += 3",
+     "text": "{victime} fait des pompes en pleurant intérieurement. Tout le monde est plus fort. Personne n'est plus heureux.",
+     "expr": "neutre",
+     "tags": [
+      "passif"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quot_pates_riz",
+   "title": "Le grand débat : pâtes ou riz",
+   "cat": "main",
+   "once": true,
+   "dayMin": 4,
+   "weight": 9,
+   "bg": "cuisine",
+   "roles": {
+    "pates": {
+     "cond": "true",
+     "pick": "random"
+    },
+    "riz": {
+     "cond": "x != pates",
+     "pick": "minrel:pates"
+    }
+   },
+   "speaker": "pates",
+   "expr": "furieux",
+   "tags": [
+    "vote",
+    "conflit",
+    "humour",
+    "nourriture"
+   ],
+   "text": [
+    [
+     "Il reste un paquet de pâtes et un paquet de riz. On ne peut en cuire qu'un ce soir.",
+     "Dernier paquet de pâtes, dernier paquet de riz. Une seule casserole d'eau chaude. Il faut choisir.",
+     "Ce soir, on ne peut cuire que les pâtes OU le riz. Le bunker se divise immédiatement en deux camps."
+    ],
+    "{pates} défend les pâtes avec passion. {riz} défend le riz avec rage. Le bunker est coupé en deux."
+   ],
+   "choices": [
+    {
+     "label": "Voter pâtes",
+     "effects": "rel(pates, hero) += 2; rel(riz, hero) -= 2; morale += 2",
+     "text": "Pâtes ! Camp {pates} en liesse. {riz} mange en silence, avec dignité et rancune.",
+     "expr": "heureux",
+     "tags": [
+      "choix_camp"
+     ]
+    },
+    {
+     "label": "Voter riz",
+     "effects": "rel(riz, hero) += 2; rel(pates, hero) -= 2; morale += 2",
+     "text": "Riz ! {riz} fait un tour d'honneur. {pates} parle d'un « scrutin truqué ».",
+     "speaker": "riz",
+     "expr": "hilare",
+     "tags": [
+      "choix_camp"
+     ]
+    },
+    {
+     "label": "Mélanger les deux",
+     "effects": "morale += 4; relm(pates, riz) += 2",
+     "text": "Le « pâriz » est né. C'est une catastrophe gustative. Tout le monde est d'accord : c'est la pire chose qu'on ait mangée. Unité retrouvée.",
+     "expr": "hilare",
+     "tags": [
+      "humour",
+      "diplomatie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quot_spiritisme",
+   "title": "Séance de spiritisme",
+   "cat": "main",
+   "once": true,
+   "dayMin": 8,
+   "weight": 7,
+   "bg": "piece",
+   "roles": {
+    "medium": {
+     "any": [
+      "valerie",
+      "marie",
+      "maelle"
+     ],
+     "pick": "random"
+    },
+    "peureux": {
+     "cond": "x != medium && (tag(x,'dramatique') || tag(x,'bruyant') || tag(x,'ado') || tag(x,'confiante'))",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "medium",
+   "expr": "mefiant",
+   "tags": [
+    "mystere",
+    "horreur",
+    "humour"
+   ],
+   "text": [
+    "{medium} organise une « séance pour contacter les anciens occupants du bunker ». Bougie, verre retourné, lettres découpées.",
+    "Le verre bouge. {peureux?Quelqu'un} jure ne pas l'avoir touché."
+   ],
+   "choices": [
+    {
+     "label": "Poser une question à « l'esprit »",
+     "effects": "morale += 4; set(\"esprit_contacte\")",
+     "text": "L'esprit répond : « A-P-É-R-O ». Tout le monde regarde Jean-Pierre. Jean-Pierre regarde ailleurs.",
+     "expr": "hilare",
+     "tags": [
+      "humour",
+      "mystere"
+     ]
+    },
+    {
+     "label": "Allumer la lumière d'un coup",
+     "effects": "morale += 2; rel(medium, hero) -= 1",
+     "text": "Pierre avait le doigt sur le verre. Il avoue sous la pression. Fin de la séance, début du fou rire.",
+     "expr": "surpris",
+     "tags": [
+      "enquete"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quot_chasse_tresor",
+   "title": "La chasse au trésor",
+   "cat": "main",
+   "once": true,
+   "dayMin": 9,
+   "weight": 8,
+   "bg": "couloir",
+   "roles": {
+    "orga": {
+     "any": [
+      "lise",
+      "antonin",
+      "louis",
+      "nathalie"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "orga",
+   "expr": "hilare",
+   "tags": [
+    "jeu",
+    "fete"
+   ],
+   "text": [
+    "{orga} a organisé une chasse au trésor dans tout le bunker. Douze indices, des énigmes, et un trésor « incroyable ».",
+    "Premier indice : « Là où dort celui qui ronfle le plus fort. » Tout le monde regarde Jean-Pierre."
+   ],
+   "choices": [
+    {
+     "label": "Jouer en équipe",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 5
+     },
+     "success": {
+      "text": "Ton équipe trouve le trésor : un vrai paquet de bonbons et des piles neuves. {orga} est ravi{orga||e}.",
+      "effects": "item(\"piles\") += 1; morale += 6; rel(orga, hero) += 2",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Vous restez bloqués sur l'indice 3 pendant deux heures. C'était « sous la casserole de Martine ». Personne n'osait regarder.",
+      "effects": "morale += 3",
+      "expr": "triste"
+     },
+     "tags": [
+      "jeu"
+     ]
+    },
+    {
+     "label": "Aider {orga} à cacher les indices",
+     "effects": "rel(orga, hero) += 3; morale += 4",
+     "text": "Vous cachez le dernier indice dans la chaussure de Clément. Il le découvre en courant. Hurlement.",
+     "expr": "hilare",
+     "tags": [
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quot_ronflements",
+   "title": "Le concert de ronflements",
+   "cat": "main",
+   "cooldown": 12,
+   "dayMin": 5,
+   "weight": 6,
+   "bg": "dortoir",
+   "roles": {
+    "ronfleur": {
+     "any": [
+      "jean_pierre",
+      "didier",
+      "eric",
+      "hatim",
+      "pierre"
+     ],
+     "pick": "random"
+    },
+    "insomniaque": {
+     "cond": "x != ronfleur",
+     "pick": "lowmood"
+    }
+   },
+   "speaker": "insomniaque",
+   "expr": "triste",
+   "tags": [
+    "sommeil",
+    "humour"
+   ],
+   "text": [
+    [
+     "3 h du matin. {ronfleur} ronfle si fort que les lampes vibrent.",
+     "{ronfleur} ronfle en rythme avec le générateur. C'est presque musical. Presque.",
+     "Le ronflement de {ronfleur} vient de faire tomber une conserve de l'étagère."
+    ],
+    "{insomniaque} n'a pas dormi depuis deux jours et regarde l'oreiller de {ronfleur} avec des intentions troubles."
+   ],
+   "choices": [
+    {
+     "label": "Retourner {ronfleur} sur le côté",
+     "check": {
+      "who": "hero",
+      "stat": "physique",
+      "dc": 4
+     },
+     "success": {
+      "text": "Silence. Le bunker entier soupire de soulagement. {insomniaque} t'adore.",
+      "effects": "rel(insomniaque, hero) += 2; allMood(1)",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "{ronfleur} se réveille, te regarde, dit « Hein ? » et se rendort en ronflant deux fois plus fort.",
+      "effects": "mood(insomniaque) -= 1",
+      "expr": "panique"
+     }
+    },
+    {
+     "label": "Fabriquer des bouchons d'oreille en mie de pain",
+     "effects": "food -= 1; mood(insomniaque) += 2; rel(insomniaque, hero) += 1",
+     "text": "Ça marche. Ça sent le pain. Tout le monde rêve de boulangerie.",
+     "expr": "hilare",
+     "tags": [
+      "bienveillant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "journee_bricolage",
+   "title": "Atelier bricolage",
+   "cat": "filler",
+   "fallback": true,
+   "bg": "generateur",
+   "roles": {
+    "a": {
+     "cond": "stat(x,'bricolage') >= 5",
+     "pick": "random"
+    }
+   },
+   "speaker": "a",
+   "expr": "heureux",
+   "tags": [
+    "calme",
+    "technique"
+   ],
+   "text": [
+    "Journée calme. {a} propose de réparer tout ce qui traîne : chaises bancales, lampes, robinet qui goutte."
+   ],
+   "choices": [
+    {
+     "label": "Aider {a}",
+     "effects": "energy += 4; water += 2; rel(a, hero) += 1",
+     "text": "Vous réparez trois chaises et une lampe. La quatrième chaise est déclarée « œuvre d'art ».",
+     "expr": "heureux",
+     "tags": [
+      "reparation"
+     ]
+    },
+    {
+     "label": "Faire la sieste pendant ce temps",
+     "effects": "hp(hero) += 2",
+     "text": "Tu t'endors au son des coups de marteau. Étrangement apaisant.",
+     "expr": "neutre"
+    }
+   ]
+  },
+  {
+   "id": "journee_contes",
+   "title": "Veillée de contes",
+   "cat": "filler",
+   "fallback": true,
+   "bg": "dortoir",
+   "roles": {
+    "conteur": {
+     "cond": "stat(x,'social') >= 6",
+     "pick": "random"
+    }
+   },
+   "speaker": "conteur",
+   "expr": "heureux",
+   "tags": [
+    "calme",
+    "famille"
+   ],
+   "text": [
+    "Le soir, {conteur} propose de raconter une histoire. Tout le monde s'installe sur les matelas."
+   ],
+   "choices": [
+    {
+     "label": "Écouter",
+     "effects": "morale += 4; allMood(1)",
+     "text": "Une histoire de chevaliers dans un bunker. Le héros ressemble beaucoup à {conteur}. Coïncidence.",
+     "expr": "heureux",
+     "tags": [
+      "famille"
+     ]
+    },
+    {
+     "label": "Raconter la tienne",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 5
+     },
+     "success": {
+      "text": "Ton histoire fait rire tout le dortoir. On te réclame une suite demain.",
+      "effects": "morale += 5; relAll(hero, 1)",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Tout le monde s'endort au milieu. Tu choisis de le prendre comme un compliment.",
+      "effects": "allMood(1)",
+      "expr": "triste"
+     }
+    }
+   ]
+  },
+  {
+   "id": "journee_rangement",
+   "title": "Grand rangement",
+   "cat": "filler",
+   "fallback": true,
+   "bg": "reserve",
+   "roles": {
+    "maniaque": {
+     "any": [
+      "caroline",
+      "clement",
+      "martine"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   },
+   "speaker": "maniaque",
+   "expr": "mefiant",
+   "tags": [
+    "calme",
+    "organisation"
+   ],
+   "text": [
+    "{maniaque?Quelqu'un} décrète une journée de rangement général. « Chaque chose à sa place. Et chaque place a une étiquette. »"
+   ],
+   "choices": [
+    {
+     "label": "Ranger avec enthousiasme",
+     "effects": "food += 3; security += 3; morale -= 1",
+     "text": "Vous retrouvez des conserves, une lampe et la dignité de la réserve.",
+     "expr": "heureux",
+     "tags": [
+      "organisation"
+     ]
+    },
+    {
+     "label": "Ranger à ta façon",
+     "effects": "morale += 2",
+     "text": "Tu « ranges » en empilant tout dans un coin. C'est un rangement vertical. C'est moderne.",
+     "expr": "hilare"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+# Sources brutes (PPTX, PDF, photos, planches) : inutiles au jeu, gardées sur ce PC
+Info/
+assets/source/private/
+assets/sprites/private/
+assets/sprites/portraits.bin
+captures/
+saves/
+node_modules/
+# Version en ligne : reconstruite par « npm run build:web », publiée sur la branche gh-pages
+dist/
+# Firmware : fichiers générés (npm run export:esp32) et compilation
+firmware/generated/
+firmware/bunker_fw/main/generated/

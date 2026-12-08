@@ -1,0 +1,49 @@
+{
+ "_doc": "Intro cinématique (9 écrans). Pas de prénom inventé ni imposé : les personnages des scènes d'ouverture sont tirés au sort.",
+ "pages": [
+  {
+   "time": "23 décembre, 18 h 42",
+   "text": "Le monde vient de partir en fumée.",
+   "bg": "dehors"
+  },
+  {
+   "text": "Une guerre ? Un accident ? Une erreur de quelqu'un qui avait pourtant dit : « T'inquiète, je gère » ?",
+   "bg": "dehors"
+  },
+  {
+   "text": "Personne ne sait. Mais c'est officiellement la catastrophe.",
+   "bg": "dehors"
+  },
+  {
+   "time": "19 h 06",
+   "text": "Par miracle, toute la famille a trouvé refuge dans un vieux bunker souterrain.",
+   "bg": "sas"
+  },
+  {
+   "text": "Quelques conserves. Un générateur fatigué. Une porte blindée. Et beaucoup, beaucoup trop de caractères différents.",
+   "bg": "commune"
+  },
+  {
+   "text": "Personne n'a pensé au papier toilette.",
+   "bg": "couloir"
+  },
+  {
+   "time": "24 décembre, 08 h 13",
+   "text": "Quelqu'un compte déjà les biscuits. Quelqu'un d'autre jure savoir réparer le générateur. Et le dernier café a disparu.",
+   "bg": "cuisine"
+  },
+  {
+   "text": "La vraie catastrophe ne fait que commencer.",
+   "bg": "generateur"
+  },
+  {
+   "mission": true,
+   "text": "TA MISSION : survivre 30 jours sous terre avec toute ta famille. Sans tomber à court de nourriture ni d'eau. Et sans que la famille s'entretue.",
+   "bg": "sas"
+  },
+  {
+   "text": "CHOISIS TON SURVIVANT.\nObjectif : tenir 30 jours dans le bunker. Une famille. Aucune garantie.",
+   "bg": "commune"
+  }
+ ]
+}

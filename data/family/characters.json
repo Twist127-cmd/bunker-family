@@ -1,0 +1,2488 @@
+{
+  "version": 3,
+  "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+  "genere_le": "2026-11-15",
+  "characters": [
+    {
+      "id": "eric",
+      "numero": 1,
+      "prenom_affiche": "Éric",
+      "nom": "Pillon",
+      "surnom_satirique": "LE ROI DU BOUTON QUI CLIGNOTE",
+      "description": "Quand tout le monde cherche à survivre, Éric cherche une prise électrique. Il peut fabriquer une fusée avec un grille-pain… mais veut absolument tester la V2.",
+      "statistiques": {
+        "bricolage": 9,
+        "social": 2,
+        "chance": 3,
+        "intelligence": 8,
+        "physique": 3,
+        "sang_froid": 5
+      },
+      "points_forts": [
+        "Répare tout",
+        "Inventeur",
+        "Génie des machines"
+      ],
+      "points_faibles": [
+        "Accumule les câbles",
+        "Veut toujours améliorer",
+        "Explique pendant trois heures"
+      ],
+      "competence_speciale": {
+        "nom": "ÇA DOIT MARCHER",
+        "description": "Répare une machine gratuitement. Mais une fois sur quatre, elle fait un bruit très inquiétant.",
+        "categorie": "repair",
+        "conditions": "Une machine à réparer (énergie < 100 ou panne active).",
+        "effets": "Énergie +22, annule une panne active, sans pièce détachée.",
+        "risque": "1 fois sur 4 : bruit très inquiétant → la machine programme un incident 2 jours plus tard.",
+        "recharge": "3 jours",
+        "cooldown_jours": 3,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Si une machine tombe en panne, Éric part chercher ses outils sans demander son avis à personne.",
+        "declencheurs": [
+          "panne"
+        ],
+        "priorite": 3
+      },
+      "graine_intrigue": {
+        "description": "Éric installe un bouton rouge marqué « NE PAS TOUCHER ». Évidemment, quelqu’un appuie dessus.",
+        "arc": "bouton_rouge",
+        "conditions": "Éric présent, jour ≥ 3",
+        "branches": [
+          "Quelqu'un appuie : alarme générale",
+          "On démonte le bouton : Éric boude",
+          "On en fait un rituel : moral étrange"
+        ]
+      },
+      "phrase_culte": "Attends, j’ai une idée !",
+      "liens_familiaux": [
+        {
+          "id": "valerie",
+          "type": "partenaire",
+          "certitude": "certaine",
+          "source": "diapositive 2"
+        },
+        {
+          "id": "clement",
+          "type": "enfant",
+          "certitude": "certaine",
+          "source": "diapositive 2"
+        },
+        {
+          "id": "marie",
+          "type": "enfant",
+          "certitude": "certaine",
+          "source": "diapositive 2"
+        },
+        {
+          "id": "pierre",
+          "type": "enfant",
+          "certitude": "certaine",
+          "source": "diapositive 2"
+        }
+      ],
+      "liens_texte_source": "Valérie : partenaire ; Clément, Marie, Pierre : enfants.",
+      "liens_notes_source": null,
+      "objet_indispensable": "Tournevis multifonction",
+      "peur": "Une prise sans terre",
+      "manie": "Ajouter « juste un petit module »",
+      "allie_naturel": "pierre",
+      "rival_potentiel": "didier",
+      "genre": "m",
+      "genre_source": "V3 diapo 2 : « Il peut fabriquer »",
+      "tags": [
+        "bricoleur",
+        "inventeur",
+        "technique",
+        "bavard",
+        "accumulateur"
+      ],
+      "photo_source": "assets/source/private/photos/eric.jpeg",
+      "portrait": "sprite:portrait/eric",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 2,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "valerie",
+      "numero": 2,
+      "prenom_affiche": "Valérie",
+      "nom": "Pillon",
+      "surnom_satirique": "LA GUÉRISSEUSE DU SOURIRE",
+      "description": "Toujours prête à aider. Elle prétend aussi pouvoir faire disparaître une allergie ou un mal de dos avec la force du corps. Les médecins du bunker demandent des preuves.",
+      "statistiques": {
+        "bricolage": 2,
+        "social": 9,
+        "chance": 6,
+        "intelligence": 6,
+        "physique": 3,
+        "sang_froid": 4
+      },
+      "points_forts": [
+        "Très sociable",
+        "Réconforte tout le monde",
+        "Négocie très bien"
+      ],
+      "points_faibles": [
+        "Veut sauver tout le monde",
+        "Fait confiance trop vite",
+        "Remèdes surprenants"
+      ],
+      "competence_speciale": {
+        "nom": "LES MAINS MAGIQUES",
+        "description": "Tente de soulager un proche : parfois il va mieux, parfois il demande juste un vrai médecin.",
+        "categorie": "comfort",
+        "conditions": "Un proche blessé, malade ou de mauvaise humeur.",
+        "effets": "Réussite (Chance) : humeur +3 et santé +1 du proche le plus mal. Sinon : humeur +1, et il réclame un vrai soin.",
+        "risque": "Ne remplace jamais un vrai soin : une blessure reste une blessure.",
+        "recharge": "2 jours",
+        "cooldown_jours": 2,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Dès que quelqu’un se plaint, Valérie propose un câlin, un massage ou une mystérieuse technique.",
+        "declencheurs": [
+          "plainte",
+          "blessure"
+        ],
+        "priorite": 2
+      },
+      "graine_intrigue": {
+        "description": "Une étrange épidémie de démangeaisons apparaît. Valérie veut ouvrir son cabinet de soins énergétiques.",
+        "arc": "demangeaisons",
+        "conditions": "Moral < 60 ou quelqu'un malade",
+        "branches": [
+          "Cabinet ouvert : moral +, Marie fâchée",
+          "Marie diagnostique : c'est la laine",
+          "Interdiction : Valérie vexée"
+        ]
+      },
+      "phrase_culte": "Laisse-moi essayer, tu vas voir !",
+      "liens_familiaux": [
+        {
+          "id": "eric",
+          "type": "partenaire",
+          "certitude": "certaine",
+          "source": "diapositive 3"
+        },
+        {
+          "id": "clement",
+          "type": "enfant",
+          "certitude": "certaine",
+          "source": "diapositive 3"
+        },
+        {
+          "id": "marie",
+          "type": "enfant",
+          "certitude": "certaine",
+          "source": "diapositive 3"
+        },
+        {
+          "id": "pierre",
+          "type": "enfant",
+          "certitude": "certaine",
+          "source": "diapositive 3"
+        },
+        {
+          "id": "martine",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 3"
+        },
+        {
+          "id": "jean_pierre",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 3"
+        }
+      ],
+      "liens_texte_source": "Éric : partenaire ; Clément, Marie, Pierre : enfants ; Martine et Jean-Pierre : parents.",
+      "liens_notes_source": null,
+      "objet_indispensable": "Huile de massage « sans marque »",
+      "peur": "Qu'on se dispute à table",
+      "manie": "Proposer un câlin en pleine crise",
+      "allie_naturel": "martine",
+      "rival_potentiel": "caroline",
+      "genre": "f",
+      "genre_source": "V3 diapo 3 : « Elle prétend »",
+      "tags": [
+        "social",
+        "soin_fiction",
+        "negociatrice",
+        "confiante",
+        "reconfort"
+      ],
+      "photo_source": "assets/source/private/photos/valerie.jpeg",
+      "portrait": "sprite:portrait/valerie",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 3,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "clement",
+      "numero": 3,
+      "prenom_affiche": "Clément",
+      "nom": "Pillon",
+      "surnom_satirique": "MONSIEUR J’AI UN PLAN",
+      "description": "Fan de technologie et de sport, Clément a une solution pour tout. Le problème : il change de solution trois fois avant que quelqu’un ait compris la première.",
+      "statistiques": {
+        "bricolage": 5,
+        "social": 4,
+        "chance": 3,
+        "intelligence": 7,
+        "physique": 7,
+        "sang_froid": 4
+      },
+      "points_forts": [
+        "Trouve des idées",
+        "Sportif",
+        "Organise les secours"
+      ],
+      "points_faibles": [
+        "Veut tout optimiser",
+        "Impatient",
+        "A du mal à lâcher prise"
+      ],
+      "competence_speciale": {
+        "nom": "PLAN B, PUIS PLAN C",
+        "description": "Peut changer une décision après avoir aperçu ses premières conséquences, une fois par partie.",
+        "categorie": "plan",
+        "conditions": "Juste après avoir vu le résultat d'une décision.",
+        "effets": "Annule la décision et en choisit une autre (l'option déjà tentée est barrée).",
+        "risque": "Une seule fois par partie. La famille s'en souvient : « encore un plan ? »",
+        "recharge": "1 fois par partie",
+        "cooldown_jours": 0,
+        "utilisations_max": 1
+      },
+      "comportement_auto": {
+        "description": "Quand les choses vont mal, Clément sort immédiatement un nouveau plan, même si personne n’a demandé.",
+        "declencheurs": [
+          "crise"
+        ],
+        "priorite": 2
+      },
+      "graine_intrigue": {
+        "description": "Clément propose de réorganiser tout le bunker. La famille vote pour lui interdire les réunions.",
+        "arc": "pouvoir",
+        "conditions": "Jour ≥ 4",
+        "branches": [
+          "Réorganisation adoptée : efficacité, grogne",
+          "Vote anti-réunions : Clément humilié",
+          "Plan C : personne n'a compris"
+        ]
+      },
+      "phrase_culte": "Attends, j’ai une meilleure idée.",
+      "liens_familiaux": [
+        {
+          "id": "maelle",
+          "type": "partenaire",
+          "certitude": "certaine",
+          "source": "diapositive 4"
+        },
+        {
+          "id": "eric",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 4"
+        },
+        {
+          "id": "valerie",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 4"
+        },
+        {
+          "id": "marie",
+          "type": "fratrie",
+          "certitude": "certaine",
+          "source": "diapositive 4"
+        },
+        {
+          "id": "pierre",
+          "type": "fratrie",
+          "certitude": "certaine",
+          "source": "diapositive 4"
+        }
+      ],
+      "liens_texte_source": "Maëlle : partenaire ; Éric et Valérie : parents ; Marie et Pierre : fratrie.",
+      "liens_notes_source": null,
+      "objet_indispensable": "Montre connectée (morte)",
+      "peur": "Une réunion sans ordre du jour",
+      "manie": "Dire « attends, j'ai mieux »",
+      "allie_naturel": "maelle",
+      "rival_potentiel": "lise",
+      "genre": "m",
+      "genre_source": "V3 diapo 4 : « il change de solution »",
+      "tags": [
+        "planificateur",
+        "sportif",
+        "organisateur",
+        "impatient",
+        "techno"
+      ],
+      "photo_source": "assets/source/private/photos/clement.jpeg",
+      "portrait": "sprite:portrait/clement",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 4,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "marie",
+      "numero": 4,
+      "prenom_affiche": "Marie",
+      "nom": "Pillon",
+      "surnom_satirique": "L’INFIRMIÈRE QUI A TOUT VU",
+      "description": "Infirmière solaire, grande fan de films d’horreur. Elle soigne les bobos, mais dès qu’une porte grince, elle annonce que tout le monde va mourir.",
+      "statistiques": {
+        "bricolage": 2,
+        "social": 8,
+        "chance": 6,
+        "intelligence": 6,
+        "physique": 3,
+        "sang_froid": 5
+      },
+      "points_forts": [
+        "Soigne les blessés",
+        "Met l’ambiance",
+        "Très sociable"
+      ],
+      "points_faibles": [
+        "Voit des monstres partout",
+        "Adore dramatiser",
+        "Trop curieuse"
+      ],
+      "competence_speciale": {
+        "nom": "BOBO OU ZOMBIE ?",
+        "description": "Soigne un proche sans utiliser de médicament, une fois tous les quatre tours.",
+        "categorie": "heal",
+        "conditions": "Un proche blessé ou malade.",
+        "effets": "Soigne : santé +4, retire « blessé » ou « malade », sans médicament.",
+        "risque": "Aucun, mais une fois tous les quatre jours.",
+        "recharge": "4 jours",
+        "cooldown_jours": 4,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Au moindre bruit bizarre, Marie lance une enquête digne d’un film d’horreur.",
+        "declencheurs": [
+          "bruit",
+          "mystere"
+        ],
+        "priorite": 3
+      },
+      "graine_intrigue": {
+        "description": "Des bruits viennent du placard à balais. Marie veut l’ouvrir avec une lampe torche et une caméra.",
+        "arc": "placard",
+        "conditions": "Bruit étrange signalé",
+        "branches": [
+          "Ouvrir avec caméra : découverte",
+          "Laisser fermé : la rumeur grossit",
+          "Envoyer Hatim : tout le bunker l'entend"
+        ]
+      },
+      "phrase_culte": "Dans les films, ils meurent tous ici.",
+      "liens_familiaux": [
+        {
+          "id": "hatim",
+          "type": "partenaire",
+          "certitude": "certaine",
+          "source": "diapositive 5"
+        },
+        {
+          "id": "eric",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 5"
+        },
+        {
+          "id": "valerie",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 5"
+        },
+        {
+          "id": "clement",
+          "type": "fratrie",
+          "certitude": "certaine",
+          "source": "diapositive 5"
+        },
+        {
+          "id": "pierre",
+          "type": "fratrie",
+          "certitude": "certaine",
+          "source": "diapositive 5"
+        }
+      ],
+      "liens_texte_source": "Hatim : partenaire ; Éric et Valérie : parents ; Clément et Pierre : frères.",
+      "liens_notes_source": null,
+      "objet_indispensable": "Lampe torche + trousse",
+      "peur": "Une porte qui grince toute seule",
+      "manie": "Citer un film d'horreur",
+      "allie_naturel": "hatim",
+      "rival_potentiel": "valerie",
+      "genre": "f",
+      "genre_source": "V3 diapo 5 : « Elle soigne »",
+      "tags": [
+        "soignante",
+        "sociable",
+        "dramatique",
+        "curieuse",
+        "horreur"
+      ],
+      "photo_source": "assets/source/private/photos/marie.jpeg",
+      "portrait": "sprite:portrait/marie",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 5,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "pierre",
+      "numero": 5,
+      "prenom_affiche": "Pierre",
+      "nom": "Pillon",
+      "surnom_satirique": "LE MÉCANO DU CHAOS",
+      "description": "Il soulève des poids, répare des moteurs et fait des blagues nulles au pire moment. Pour lui, la fin du monde mérite quand même un apéro.",
+      "statistiques": {
+        "bricolage": 8,
+        "social": 5,
+        "chance": 2,
+        "intelligence": 4,
+        "physique": 8,
+        "sang_froid": 3
+      },
+      "points_forts": [
+        "Costaud",
+        "Bon mécano",
+        "Fait rire"
+      ],
+      "points_faibles": [
+        "Blagues mal placées",
+        "Trop fêtard",
+        "Fonce sans réfléchir"
+      ],
+      "competence_speciale": {
+        "nom": "UN COUP DE CLÉ, UN COUP DE CHANCE",
+        "description": "Répare une petite panne sans matériel. Parfois, il casse autre chose juste à côté.",
+        "categorie": "repair_small",
+        "conditions": "Une petite panne ou de l'énergie à remonter.",
+        "effets": "Énergie +14 sans matériel.",
+        "risque": "3 fois sur 10 : il casse autre chose à côté (eau −10 ou sécurité −8).",
+        "recharge": "2 jours",
+        "cooldown_jours": 2,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Quand le moral baisse, Pierre tente une blague. Tout le monde ne rit pas.",
+        "declencheurs": [
+          "moral_bas"
+        ],
+        "priorite": 1
+      },
+      "graine_intrigue": {
+        "description": "Pierre organise le premier apéro du bunker. Le problème : il a emprunté le liquide de refroidissement.",
+        "arc": "apero",
+        "conditions": "Jour ≥ 5, moral < 70",
+        "branches": [
+          "Apéro autorisé : moral +, refroidissement en danger",
+          "Interdit : Pierre boude",
+          "Apéro sans alcool : génie méconnu"
+        ]
+      },
+      "phrase_culte": "Ça passe, tranquille !",
+      "liens_familiaux": [
+        {
+          "id": "eric",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 6"
+        },
+        {
+          "id": "valerie",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 6"
+        },
+        {
+          "id": "clement",
+          "type": "fratrie",
+          "certitude": "certaine",
+          "source": "diapositive 6"
+        },
+        {
+          "id": "marie",
+          "type": "fratrie",
+          "certitude": "certaine",
+          "source": "diapositive 6"
+        }
+      ],
+      "liens_texte_source": "Éric et Valérie : parents ; Clément et Marie : fratrie.",
+      "liens_notes_source": null,
+      "objet_indispensable": "Clé à molette porte-bonheur",
+      "peur": "Un silence gênant",
+      "manie": "La blague au pire moment",
+      "allie_naturel": "louis",
+      "rival_potentiel": "caroline",
+      "genre": "m",
+      "genre_source": "V3 diapo 6 : « Il soulève »",
+      "tags": [
+        "mecano",
+        "costaud",
+        "blagueur",
+        "fetard",
+        "impulsif"
+      ],
+      "photo_source": "assets/source/private/photos/pierre.jpeg",
+      "portrait": "sprite:portrait/pierre",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 6,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "hatim",
+      "numero": 6,
+      "prenom_affiche": "Hatim",
+      "nom": "",
+      "surnom_satirique": "LE MÉGAPHONE DU BUNKER",
+      "description": "Informaticien immense, costaud et surtout impossible à mettre sur silencieux. Il appelle tout le monde « MY BOY », y compris quand il annonce une catastrophe.",
+      "statistiques": {
+        "bricolage": 3,
+        "social": 7,
+        "chance": 3,
+        "intelligence": 6,
+        "physique": 8,
+        "sang_froid": 3
+      },
+      "points_forts": [
+        "Informatique",
+        "Force",
+        "Motivateur"
+      ],
+      "points_faibles": [
+        "Parle très fort",
+        "Parle très longtemps",
+        "Aucun mode discret"
+      ],
+      "competence_speciale": {
+        "nom": "MY BOY !",
+        "description": "Remonte le moral de deux proches grâce à un discours énorme. Impossible de rester discret ensuite.",
+        "categorie": "morale_loud",
+        "conditions": "Toujours possible (sauf si le silence est vital).",
+        "effets": "Discours « MY BOY ! » : humeur +3 des deux plus déprimés, moral +8.",
+        "risque": "Impossible de rester discret : sécurité −8, le bruit peut attirer quelqu'un.",
+        "recharge": "3 jours",
+        "cooldown_jours": 3,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Hatim commente tout à voix haute. Lors d’une mission discrète, il peut attirer l’attention.",
+        "declencheurs": [
+          "silence",
+          "annonce"
+        ],
+        "priorite": 2
+      },
+      "graine_intrigue": {
+        "description": "Le bunker doit rester silencieux pour éviter une intrusion. Hatim prend la parole : « MY BOOOOY ! »",
+        "arc": "silence",
+        "conditions": "Sécurité < 50 ou intrus dehors",
+        "branches": [
+          "Hatim tient bon : exploit",
+          "MY BOOOOY ! : intrusion",
+          "On le bâillonne avec une chaussette : vexé"
+        ]
+      },
+      "phrase_culte": "MY BOY !",
+      "liens_familiaux": [
+        {
+          "id": "marie",
+          "type": "partenaire",
+          "certitude": "certaine",
+          "source": "diapositive 7"
+        }
+      ],
+      "liens_texte_source": "Marie : partenaire. Nom de famille incomplet dans la source.",
+      "liens_notes_source": "Nom de famille incomplet dans la source.",
+      "objet_indispensable": "Ordinateur portable blindé",
+      "peur": "Le mode silencieux",
+      "manie": "Appeler tout le monde « MY BOY »",
+      "allie_naturel": "marie",
+      "rival_potentiel": "maelle",
+      "genre": "m",
+      "genre_source": "V3 diapo 7 : « Il appelle »",
+      "tags": [
+        "informaticien",
+        "costaud",
+        "motivateur",
+        "bruyant",
+        "bavard"
+      ],
+      "photo_source": "assets/source/private/photos/hatim.jpeg",
+      "portrait": "sprite:portrait/hatim",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 7,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "maelle",
+      "numero": 7,
+      "prenom_affiche": "Maëlle",
+      "nom": "Riccoboni",
+      "surnom_satirique": "LA REINE DES RUMEURS",
+      "description": "Elle peut convaincre tout le bunker qu’une mauvaise nouvelle est une excellente idée. Mais quand sa batterie sociale est vide, même un bonjour devient une agression.",
+      "statistiques": {
+        "bricolage": 2,
+        "social": 9,
+        "chance": 4,
+        "intelligence": 8,
+        "physique": 4,
+        "sang_froid": 3
+      },
+      "points_forts": [
+        "Convaincante",
+        "Maligne",
+        "Sait rallier les gens"
+      ],
+      "points_faibles": [
+        "Se fatigue vite des autres",
+        "Monte des clans",
+        "Arrange parfois la vérité"
+      ],
+      "competence_speciale": {
+        "nom": "ON M’A DIT QUE…",
+        "description": "Lance une rumeur pour rallier deux personnes à sa cause. Si elle est démasquée, énorme dispute.",
+        "categorie": "rumor",
+        "conditions": "Au moins deux proches présents.",
+        "effets": "Rumeur : deux proches gagnent +3 de confiance envers toi.",
+        "risque": "Si un esprit vif (Intelligence ≥ 8) est visé ou 1 fois sur 4 : démasquée → moral −10, les deux t'en veulent (−5).",
+        "recharge": "3 jours",
+        "cooldown_jours": 3,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Si elle manque de calme ou de temps seule, Maëlle devient moins patiente et cherche des alliés.",
+        "declencheurs": [
+          "solitude",
+          "conflit"
+        ],
+        "priorite": 2
+      },
+      "graine_intrigue": {
+        "description": "Deux groupes s’accusent mutuellement de voler les desserts. Maëlle sait très bien d’où vient la rumeur.",
+        "arc": "desserts",
+        "conditions": "Jour ≥ 4",
+        "branches": [
+          "Rumeur assumée : clan Maëlle",
+          "Démasquée par Caroline",
+          "Rumeur retournée contre elle"
+        ]
+      },
+      "phrase_culte": "Je dis ça, je dis rien…",
+      "liens_familiaux": [
+        {
+          "id": "clement",
+          "type": "partenaire",
+          "certitude": "certaine",
+          "source": "diapositive 8"
+        }
+      ],
+      "liens_texte_source": "Clément : partenaire.",
+      "liens_notes_source": null,
+      "objet_indispensable": "Carnet de « notes »",
+      "peur": "Une soirée sans pause seule",
+      "manie": "« Je dis ça, je dis rien… »",
+      "allie_naturel": "clement",
+      "rival_potentiel": "caroline",
+      "genre": "f",
+      "genre_source": "V3 diapo 8 : « Elle peut convaincre »",
+      "tags": [
+        "persuasive",
+        "maligne",
+        "rassembleuse",
+        "clans",
+        "rumeur",
+        "batterie_sociale"
+      ],
+      "photo_source": "assets/source/private/photos/maelle.jpeg",
+      "portrait": "sprite:portrait/maelle",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 8,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "xavier",
+      "numero": 8,
+      "prenom_affiche": "Xavier",
+      "nom": "Marceau",
+      "surnom_satirique": "LE POMPIER SANS FREIN",
+      "description": "Pompier, parapentiste, amoureux du danger : si quelqu’un dit « c’est trop risqué », Xavier a déjà mis ses chaussures.",
+      "statistiques": {
+        "bricolage": 6,
+        "social": 4,
+        "chance": 2,
+        "intelligence": 4,
+        "physique": 8,
+        "sang_froid": 6
+      },
+      "points_forts": [
+        "Courageux",
+        "Très sportif",
+        "Bricole le bois"
+      ],
+      "points_faibles": [
+        "Casse-cou",
+        "Trop sûr de lui",
+        "Part sans prévenir"
+      ],
+      "competence_speciale": {
+        "nom": "JE M’EN OCCUPE !",
+        "description": "Sauve un proche lors d’une sortie dangereuse. Risque de revenir lui-même blessé.",
+        "categorie": "rescue",
+        "conditions": "Une sortie ou un danger physique.",
+        "effets": "Sauve un proche : annule sa blessure, ou ramène des provisions d'une sortie risquée (+15).",
+        "risque": "35 % : il revient lui-même blessé.",
+        "recharge": "3 jours",
+        "cooldown_jours": 3,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Xavier se porte volontaire pour toutes les sorties, y compris les plus mauvaises idées.",
+        "declencheurs": [
+          "sortie",
+          "danger"
+        ],
+        "priorite": 3
+      },
+      "graine_intrigue": {
+        "description": "Un objet brille sur le toit irradié. Xavier propose une petite excursion « sans danger ».",
+        "arc": "toit",
+        "conditions": "Jour ≥ 6",
+        "branches": [
+          "Excursion : trouvaille",
+          "Interdite : il y va quand même",
+          "Accompagné : risque partagé"
+        ]
+      },
+      "phrase_culte": "Mais si, ça passe !",
+      "liens_familiaux": [
+        {
+          "id": "caroline",
+          "type": "partenaire",
+          "certitude": "certaine",
+          "source": "diapositive 9"
+        },
+        {
+          "id": "louis",
+          "type": "enfant",
+          "certitude": "certaine",
+          "source": "diapositive 9"
+        },
+        {
+          "id": "sacha",
+          "type": "enfant",
+          "certitude": "certaine",
+          "source": "diapositive 9"
+        },
+        {
+          "id": "martine",
+          "type": "parent",
+          "certitude": "selon_source",
+          "source": "diapositive 9"
+        },
+        {
+          "id": "jean_pierre",
+          "type": "parent",
+          "certitude": "selon_source",
+          "source": "diapositive 9"
+        }
+      ],
+      "liens_texte_source": "Caroline : partenaire ; Louis et Sacha : enfants ; Martine et Jean-Pierre : parents (selon source).",
+      "liens_notes_source": null,
+      "objet_indispensable": "Mousqueton fétiche",
+      "peur": "Rester assis",
+      "manie": "Mettre ses chaussures avant la fin de la phrase",
+      "allie_naturel": "louis",
+      "rival_potentiel": "caroline",
+      "genre": "m",
+      "genre_source": "V3 diapo 9 : « amoureux du danger »",
+      "tags": [
+        "pompier",
+        "courageux",
+        "sportif",
+        "bois",
+        "casse_cou"
+      ],
+      "photo_source": "assets/source/private/photos/xavier.jpeg",
+      "portrait": "sprite:portrait/xavier",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 9,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "caroline",
+      "numero": 9,
+      "prenom_affiche": "Caroline",
+      "nom": "Marceau",
+      "surnom_satirique": "LA POLICE DES CONSERVES",
+      "description": "Elle connaît les stocks par cœur, même les biscuits cachés derrière les chaussettes. Impossible de lui faire croire que 2 + 2 font 5.",
+      "statistiques": {
+        "bricolage": 2,
+        "social": 5,
+        "chance": 4,
+        "intelligence": 9,
+        "physique": 3,
+        "sang_froid": 7
+      },
+      "points_forts": [
+        "Mémoire incroyable",
+        "Bonne en calcul",
+        "Détecte les mensonges"
+      ],
+      "points_faibles": [
+        "Compte tout",
+        "Ne lâche pas une erreur",
+        "Déteste le désordre"
+      ],
+      "competence_speciale": {
+        "nom": "LES COMPTES SONT PAS BONS",
+        "description": "Repère un voleur ou une erreur de stock avant que la famille accuse la mauvaise personne.",
+        "categorie": "audit",
+        "conditions": "Toujours possible.",
+        "effets": "Inventaire : révèle le voleur s'il existe, protège le prochain vol et récupère des stocks oubliés (+6 nourriture).",
+        "risque": "Elle ne lâche pas l'affaire : −1 confiance de la personne prise en défaut.",
+        "recharge": "3 jours",
+        "cooldown_jours": 3,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Caroline vérifie les réserves dès qu’un chiffre lui semble suspect.",
+        "declencheurs": [
+          "vol",
+          "chiffre_suspect"
+        ],
+        "priorite": 3
+      },
+      "graine_intrigue": {
+        "description": "Trois boîtes ont disparu. Caroline ouvre un interrogatoire digne d’une série policière.",
+        "arc": "voleur",
+        "conditions": "Disparition de stocks",
+        "branches": [
+          "Interrogatoire : vrai coupable",
+          "Fausse piste : innocent accusé",
+          "Classement sans suite : récidive"
+        ]
+      },
+      "phrase_culte": "Il manque exactement trois boîtes.",
+      "liens_familiaux": [
+        {
+          "id": "xavier",
+          "type": "partenaire",
+          "certitude": "certaine",
+          "source": "diapositive 10"
+        },
+        {
+          "id": "louis",
+          "type": "enfant",
+          "certitude": "certaine",
+          "source": "diapositive 10"
+        },
+        {
+          "id": "sacha",
+          "type": "enfant",
+          "certitude": "certaine",
+          "source": "diapositive 10"
+        }
+      ],
+      "liens_texte_source": "Xavier : partenaire ; Louis et Sacha : enfants.",
+      "liens_notes_source": null,
+      "objet_indispensable": "Carnet d'inventaire",
+      "peur": "Un chiffre arrondi",
+      "manie": "Recompter",
+      "allie_naturel": "martine",
+      "rival_potentiel": "maelle",
+      "genre": "f",
+      "genre_source": "V3 diapo 10 : « Elle connaît »",
+      "tags": [
+        "memoire",
+        "calcul",
+        "detecte_mensonge",
+        "ordre",
+        "comptable"
+      ],
+      "photo_source": "assets/source/private/photos/caroline.jpeg",
+      "portrait": "sprite:portrait/caroline",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 10,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "louis",
+      "numero": 10,
+      "prenom_affiche": "Louis",
+      "nom": "Marceau",
+      "surnom_satirique": "LE MULET SUPERSONIQUE",
+      "description": "Un sprinteur avec des muscles, un mulet et l’amour de l’apéro. Si le bunker manque de quelque chose, il court le chercher avant d’avoir demandé quoi.",
+      "statistiques": {
+        "bricolage": 3,
+        "social": 5,
+        "chance": 3,
+        "intelligence": 3,
+        "physique": 10,
+        "sang_froid": 6
+      },
+      "points_forts": [
+        "Très rapide",
+        "Très fort",
+        "Endurant"
+      ],
+      "points_faibles": [
+        "Trop pressé",
+        "Tête en l’air",
+        "Partant pour la fête"
+      ],
+      "competence_speciale": {
+        "nom": "J’Y VAIS EN COURANT",
+        "description": "Récupère vite des provisions dehors. Peut oublier la moitié de sa liste.",
+        "categorie": "scavenge",
+        "conditions": "Une sortie possible.",
+        "effets": "Course éclair : nourriture +16 ou eau +16 (la plus basse).",
+        "risque": "4 fois sur 10 : oublie la moitié de la liste (+8 seulement) et rapporte un objet absurde.",
+        "recharge": "2 jours",
+        "cooldown_jours": 2,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Louis se propose pour porter ou récupérer tout ce qui paraît lourd ou urgent.",
+        "declencheurs": [
+          "porter",
+          "urgence"
+        ],
+        "priorite": 2
+      },
+      "graine_intrigue": {
+        "description": "Louis part chercher de l’eau. Il revient avec un fauteuil, un trophée et aucune bouteille.",
+        "arc": "fauteuil",
+        "conditions": "Eau < 60",
+        "branches": [
+          "Il ramène un fauteuil",
+          "Il ramène un trophée",
+          "Il ramène de l'eau (miracle)"
+        ]
+      },
+      "phrase_culte": "Deux minutes, je reviens !",
+      "liens_familiaux": [
+        {
+          "id": "salome",
+          "type": "partenaire",
+          "certitude": "certaine",
+          "source": "diapositive 11"
+        },
+        {
+          "id": "sacha",
+          "type": "fratrie",
+          "certitude": "certaine",
+          "source": "diapositive 11"
+        },
+        {
+          "id": "xavier",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 11"
+        },
+        {
+          "id": "caroline",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 11"
+        }
+      ],
+      "liens_texte_source": "Salomé : partenaire ; Sacha : frère ; Xavier et Caroline : parents.",
+      "liens_notes_source": null,
+      "objet_indispensable": "Baskets fluo",
+      "peur": "Attendre",
+      "manie": "« Deux minutes, je reviens ! »",
+      "allie_naturel": "salome",
+      "rival_potentiel": "sacha",
+      "genre": "m",
+      "genre_source": "V3 diapo 11 : « il court »",
+      "tags": [
+        "rapide",
+        "fort",
+        "endurant",
+        "presse",
+        "tete_en_l_air",
+        "fetard"
+      ],
+      "photo_source": "assets/source/private/photos/louis.jpeg",
+      "portrait": "sprite:portrait/louis",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 11,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "sacha",
+      "numero": 11,
+      "prenom_affiche": "Sacha",
+      "nom": "Marceau",
+      "surnom_satirique": "LE STYLISTE DU DÉSASTRE",
+      "description": "Le monde est détruit, mais Sacha refuse de mourir mal habillé. Un sac poubelle ? Oui, mais seulement si la coupe est jolie.",
+      "statistiques": {
+        "bricolage": 2,
+        "social": 8,
+        "chance": 5,
+        "intelligence": 6,
+        "physique": 3,
+        "sang_froid": 6
+      },
+      "points_forts": [
+        "Bon vendeur",
+        "Créatif",
+        "Sens du style"
+      ],
+      "points_faibles": [
+        "Aime trop le confort",
+        "Peu bricoleur",
+        "Critique les tenues"
+      ],
+      "competence_speciale": {
+        "nom": "C’EST VINTAGE, ÇA VAUT CHER",
+        "description": "Échange un objet inutile contre une provision grâce à son talent de vendeur.",
+        "categorie": "trade",
+        "conditions": "Un objet inutile dans l'inventaire (sinon il vend ses propres affaires : humeur −2).",
+        "effets": "Échange : +12 sur la ressource vitale la plus basse.",
+        "risque": "Le client est parfois de la famille : petit froid (−1).",
+        "recharge": "2 jours",
+        "cooldown_jours": 2,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Sacha transforme les vieux vêtements et objets en choses plus désirables.",
+        "declencheurs": [
+          "objet_inutile",
+          "ennui"
+        ],
+        "priorite": 1
+      },
+      "graine_intrigue": {
+        "description": "Sacha lance une boutique de luxe au fond du bunker. Les prix sont absolument scandaleux.",
+        "arc": "marche_noir",
+        "conditions": "Jour ≥ 3",
+        "branches": [
+          "Boutique autorisée : marché noir",
+          "Taxée : Sacha ruiné",
+          "Interdite : contrebande"
+        ]
+      },
+      "phrase_culte": "Attends, ça peut être stylé.",
+      "liens_familiaux": [
+        {
+          "id": "louis",
+          "type": "fratrie",
+          "certitude": "certaine",
+          "source": "diapositive 12"
+        },
+        {
+          "id": "xavier",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 12"
+        },
+        {
+          "id": "caroline",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 12"
+        }
+      ],
+      "liens_texte_source": "Louis : frère ; Xavier et Caroline : parents. Correction probable du « frère de Sacha » de la source.",
+      "liens_notes_source": "Correction probable du « frère de Sacha » de la source.",
+      "objet_indispensable": "Ciseaux de couture",
+      "peur": "Une tenue beige",
+      "manie": "Critiquer les tenues",
+      "allie_naturel": "salome",
+      "rival_potentiel": "louis",
+      "genre": "m",
+      "genre_source": "V3 diapo 12 : « mal habillé »",
+      "tags": [
+        "vendeur",
+        "creatif",
+        "style",
+        "confort",
+        "critique_tenues"
+      ],
+      "photo_source": "assets/source/private/photos/sacha.jpeg",
+      "portrait": "sprite:portrait/sacha",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 12,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "salome",
+      "numero": 12,
+      "prenom_affiche": "Salomé",
+      "nom": "Vyt",
+      "surnom_satirique": "L’ANGE QUI NE SE LAISSE PAS FAIRE",
+      "description": "Toujours souriante et adorable… jusqu’à ce qu’on la prenne pour une bonne poire. Là, elle peut remettre tout un bunker à sa place avec le sourire.",
+      "statistiques": {
+        "bricolage": 2,
+        "social": 8,
+        "chance": 5,
+        "intelligence": 6,
+        "physique": 4,
+        "sang_froid": 5
+      },
+      "points_forts": [
+        "Gentille",
+        "À l’écoute",
+        "Du caractère"
+      ],
+      "points_faibles": [
+        "Dit oui trop vite",
+        "Peut être très têtue",
+        "Supporte mal l’injustice"
+      ],
+      "competence_speciale": {
+        "nom": "DOUCE, PAS DOCILE",
+        "description": "Protège un proche injustement accusé et calme la dispute. Si on insiste, elle se fâche.",
+        "categorie": "protect",
+        "conditions": "Une dispute ou un proche accusé.",
+        "effets": "Protège : la pire relation du bunker remonte de +3 dans les deux sens, l'accusé est disculpé.",
+        "risque": "Si on insiste (utilisée deux jours de suite) : elle se fâche, −2 avec tout le monde.",
+        "recharge": "2 jours",
+        "cooldown_jours": 2,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Salomé aide les personnages isolés, mais se rebelle face aux injustices.",
+        "declencheurs": [
+          "injustice",
+          "isole"
+        ],
+        "priorite": 3
+      },
+      "graine_intrigue": {
+        "description": "Quelqu’un tente de faire porter toutes les corvées à Louis. Salomé découvre le plan.",
+        "arc": "corvees",
+        "conditions": "Louis présent",
+        "branches": [
+          "Plan démasqué : coupable puni",
+          "Elle se tait : rancune",
+          "Elle remet tout le bunker à sa place"
+        ]
+      },
+      "phrase_culte": "Je suis gentille, pas idiote.",
+      "liens_familiaux": [
+        {
+          "id": "louis",
+          "type": "partenaire",
+          "certitude": "certaine",
+          "source": "diapositive 13",
+          "note": "correction validée"
+        }
+      ],
+      "liens_texte_source": "Louis : partenaire selon sa fiche. Les liens de cette diapositive semblent copiés de Xavier : à confirmer.",
+      "liens_notes_source": "Les liens de cette diapositive semblent copiés de Xavier : à confirmer.",
+      "objet_indispensable": "Tisane réconfortante",
+      "peur": "L'injustice",
+      "manie": "Sourire… avant de trancher",
+      "allie_naturel": "louis",
+      "rival_potentiel": "maelle",
+      "genre": "f",
+      "genre_source": "V3 diapo 13 : « souriante »",
+      "tags": [
+        "gentille",
+        "ecoute",
+        "caractere",
+        "dit_oui",
+        "tetue",
+        "justice"
+      ],
+      "photo_source": "assets/source/private/photos/salome.jpeg",
+      "portrait": "sprite:portrait/salome",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 13,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "didier",
+      "numero": 13,
+      "prenom_affiche": "Didier",
+      "nom": "Marceau",
+      "surnom_satirique": "LE ROI DE LA CLÉ DE 13",
+      "description": "Un tuyau fuit ? Didier répare. Une moto ne démarre pas ? Didier répare. Personne ne rit à sa blague ? Didier la raconte encore.",
+      "statistiques": {
+        "bricolage": 9,
+        "social": 4,
+        "chance": 2,
+        "intelligence": 5,
+        "physique": 6,
+        "sang_froid": 4
+      },
+      "points_forts": [
+        "Répare tout",
+        "Débrouillard",
+        "Costaud"
+      ],
+      "points_faibles": [
+        "Blagues de tonton",
+        "Têtu",
+        "Démonte sans prévenir"
+      ],
+      "competence_speciale": {
+        "nom": "ÇA FUIT ? PLUS MAINTENANT",
+        "description": "Répare une fuite ou une panne importante avec presque rien.",
+        "categorie": "repair_big",
+        "conditions": "Une fuite ou une grosse panne.",
+        "effets": "Réparation majeure : énergie +18 et eau +12, annule une panne active.",
+        "risque": "Il raconte sa blague : une personne perd 1 d'humeur.",
+        "recharge": "3 jours",
+        "cooldown_jours": 3,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Didier se jette sur chaque machine en panne, parfois avant de lire le problème.",
+        "declencheurs": [
+          "panne",
+          "fuite"
+        ],
+        "priorite": 3
+      },
+      "graine_intrigue": {
+        "description": "Un tuyau explose. Didier affirme que du scotch et une clé de 13 suffiront.",
+        "arc": "tuyau",
+        "conditions": "Eau < 70",
+        "branches": [
+          "Scotch + clé de 13 : ça tient",
+          "Ça ne tient pas : inondation",
+          "Éric s'en mêle : duel de bricoleurs"
+        ]
+      },
+      "phrase_culte": "J’en ai une bonne, écoute ça !",
+      "liens_familiaux": [
+        {
+          "id": "nathalie",
+          "type": "partenaire",
+          "certitude": "certaine",
+          "source": "diapositive 14"
+        },
+        {
+          "id": "antonin",
+          "type": "enfant",
+          "certitude": "certaine",
+          "source": "diapositive 14"
+        },
+        {
+          "id": "lise",
+          "type": "enfant",
+          "certitude": "certaine",
+          "source": "diapositive 14"
+        },
+        {
+          "id": "martine",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 14"
+        },
+        {
+          "id": "jean_pierre",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 14"
+        }
+      ],
+      "liens_texte_source": "Nathalie : partenaire ; Antonin et Lise : enfants ; Martine et Jean-Pierre : parents.",
+      "liens_notes_source": null,
+      "objet_indispensable": "Clé de 13",
+      "peur": "Un public qui ne rit pas",
+      "manie": "Démonter sans prévenir",
+      "allie_naturel": "pierre",
+      "rival_potentiel": "eric",
+      "genre": "m",
+      "genre_source": "V3 diapo 16 : « Didier : père »",
+      "tags": [
+        "bricoleur",
+        "debrouillard",
+        "costaud",
+        "blagues_tonton",
+        "tetu"
+      ],
+      "photo_source": "assets/source/private/photos/didier.jpeg",
+      "portrait": "sprite:portrait/didier",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 14,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "nathalie",
+      "numero": 14,
+      "prenom_affiche": "Nathalie",
+      "nom": "Marceau",
+      "surnom_satirique": "LA JARDINIÈRE QUI RIGOLE TROP",
+      "description": "Elle veut faire pousser des tomates sous terre et peut rire si fort que les survivants du dehors pensent entendre une sirène.",
+      "statistiques": {
+        "bricolage": 3,
+        "social": 8,
+        "chance": 5,
+        "intelligence": 5,
+        "physique": 3,
+        "sang_froid": 6
+      },
+      "points_forts": [
+        "Jardinière",
+        "Bonne humeur",
+        "Motivée"
+      ],
+      "points_faibles": [
+        "Rit trop fort",
+        "Se disperse",
+        "Pas discrète"
+      ],
+      "competence_speciale": {
+        "nom": "FOU RIRE GÉNÉRAL",
+        "description": "Remonte le moral du bunker d’un seul grand éclat de rire. Mauvais plan pour rester caché.",
+        "categorie": "morale_laugh",
+        "conditions": "Toujours possible.",
+        "effets": "Fou rire général : moral +14, humeur +1 pour tous.",
+        "risque": "Mauvais plan pour rester caché : sécurité −10.",
+        "recharge": "3 jours",
+        "cooldown_jours": 3,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Nathalie tente de faire pousser quelque chose dès qu’elle trouve un pot et un peu de terre.",
+        "declencheurs": [
+          "pot",
+          "terre"
+        ],
+        "priorite": 1
+      },
+      "graine_intrigue": {
+        "description": "Le bunker doit garder le silence. Nathalie découvre une blague de Didier et explose de rire.",
+        "arc": "potager",
+        "conditions": "Jour ≥ 3",
+        "branches": [
+          "Potager : nourriture future, eau dépensée",
+          "Pas d'eau pour ça",
+          "Champignons inattendus"
+        ]
+      },
+      "phrase_culte": "Ah non, mais attends ! Hahahaha !",
+      "liens_familiaux": [
+        {
+          "id": "didier",
+          "type": "partenaire",
+          "certitude": "certaine",
+          "source": "diapositive 15"
+        }
+      ],
+      "liens_texte_source": "Didier : partenaire. Diapositive 14 intitulée « Xavier Marceau » dans le fichier original, mais portrait décrit comme une femme et partenaire de Didier : prénom Nathalie à confirmer.",
+      "liens_notes_source": "Diapositive 14 intitulée « Xavier Marceau » dans le fichier original, mais portrait décrit comme une femme et partenaire de Didier : prénom Nathalie à confirmer.",
+      "objet_indispensable": "Sachet de graines",
+      "peur": "Une plante qui fane",
+      "manie": "Planter dans tout ce qui a un fond",
+      "allie_naturel": "didier",
+      "rival_potentiel": "martine",
+      "genre": "f",
+      "genre_source": "V3 diapo 15 : « Elle veut »",
+      "tags": [
+        "jardiniere",
+        "bonne_humeur",
+        "motivee",
+        "rire_fort",
+        "dispersee"
+      ],
+      "photo_source": "assets/source/private/photos/nathalie.jpeg",
+      "portrait": "sprite:portrait/nathalie",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 15,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "antonin",
+      "numero": 15,
+      "prenom_affiche": "Antonin",
+      "nom": "Marceau",
+      "surnom_satirique": "LE SOUDEUR AU VENTRE FRAGILE",
+      "description": "Toujours dans les bons coups, prêt à souder une porte blindée. Mais à la moindre odeur douteuse, c’est son estomac qui demande l’évacuation.",
+      "statistiques": {
+        "bricolage": 8,
+        "social": 5,
+        "chance": 2,
+        "intelligence": 4,
+        "physique": 7,
+        "sang_froid": 4
+      },
+      "points_forts": [
+        "Travaille le métal",
+        "Partant pour aider",
+        "Énergique"
+      ],
+      "points_faibles": [
+        "Facile à entraîner",
+        "Estomac fragile",
+        "Aime trop faire la fête"
+      ],
+      "competence_speciale": {
+        "nom": "SOUDURE EXPRESS",
+        "description": "Répare une porte ou renforce le bunker rapidement. Les odeurs peuvent le rendre malade.",
+        "categorie": "fortify",
+        "conditions": "Une porte ou une paroi à renforcer.",
+        "effets": "Soudure express : sécurité +18.",
+        "risque": "3 fois sur 10 (plus si l'air est mauvais) : l'odeur le rend malade (santé −2).",
+        "recharge": "2 jours",
+        "cooldown_jours": 2,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Antonin suit presque toujours la personne qui propose la mission la plus drôle.",
+        "declencheurs": [
+          "mission_drole"
+        ],
+        "priorite": 1
+      },
+      "graine_intrigue": {
+        "description": "Une odeur étrange envahit le bunker. Antonin doit choisir entre réparer la fuite et garder son repas.",
+        "arc": "odeur",
+        "conditions": "Énergie < 50 (ventilation)",
+        "branches": [
+          "Il répare et vomit",
+          "Il fuit : fuite pas réparée",
+          "Masque improvisé de Sacha"
+        ]
+      },
+      "phrase_culte": "Vas-y, j’suis chaud !",
+      "liens_familiaux": [
+        {
+          "id": "lise",
+          "type": "fratrie",
+          "certitude": "certaine",
+          "source": "diapositive 16"
+        },
+        {
+          "id": "didier",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 16"
+        },
+        {
+          "id": "nathalie",
+          "type": "parent",
+          "certitude": "probable",
+          "source": "diapositive 16"
+        }
+      ],
+      "liens_texte_source": "Lise : sœur ; Didier : père ; Nathalie : mère probable à confirmer.",
+      "liens_notes_source": null,
+      "objet_indispensable": "Masque de soudure",
+      "peur": "Une odeur de chou",
+      "manie": "Suivre la mission la plus drôle",
+      "allie_naturel": "lise",
+      "rival_potentiel": "pierre",
+      "genre": "m",
+      "genre_source": "V3 diapo 16 : « prêt à souder »",
+      "tags": [
+        "metal",
+        "serviable",
+        "energique",
+        "influencable",
+        "estomac_fragile",
+        "fetard"
+      ],
+      "photo_source": "assets/source/private/photos/antonin.jpeg",
+      "portrait": "sprite:portrait/antonin",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 16,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "lise",
+      "numero": 16,
+      "prenom_affiche": "Lise",
+      "nom": "Marceau",
+      "surnom_satirique": "LA RÉVOLUTION EN SWEAT",
+      "description": "Ado pendant l’apocalypse : comme si l’absence d’Internet ne suffisait pas, les adultes veulent maintenant lui donner des ordres.",
+      "statistiques": {
+        "bricolage": 3,
+        "social": 6,
+        "chance": 5,
+        "intelligence": 5,
+        "physique": 7,
+        "sang_froid": 4
+      },
+      "points_forts": [
+        "Énergique",
+        "Indépendante",
+        "Se débrouille"
+      ],
+      "points_faibles": [
+        "Répond aux adultes",
+        "Pas patiente",
+        "Fait à sa tête"
+      ],
+      "competence_speciale": {
+        "nom": "MÊME PAS PEUR",
+        "description": "Refuse un ordre idiot et trouve parfois une solution plus simple que celle des adultes.",
+        "categorie": "defy",
+        "conditions": "Un ordre ou une règle imposée.",
+        "effets": "Refuse l'ordre idiot et trouve plus simple : +10 sur la ressource la plus basse.",
+        "risque": "Le chef apprécie peu : −2 de confiance du chef.",
+        "recharge": "2 jours",
+        "cooldown_jours": 2,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Plus on donne d’ordres à Lise, plus elle cherche une autre façon de faire.",
+        "declencheurs": [
+          "ordre",
+          "couvre_feu"
+        ],
+        "priorite": 2
+      },
+      "graine_intrigue": {
+        "description": "Le chef impose le couvre-feu. Lise monte une résistance avec des couvertures et des biscuits.",
+        "arc": "resistance",
+        "conditions": "Un chef désigné",
+        "branches": [
+          "Résistance des couvertures",
+          "Négociation avec le chef",
+          "Couvre-feu levé"
+        ]
+      },
+      "phrase_culte": "Mais laissez-moi vivre !",
+      "liens_familiaux": [
+        {
+          "id": "antonin",
+          "type": "fratrie",
+          "certitude": "certaine",
+          "source": "diapositive 17"
+        },
+        {
+          "id": "didier",
+          "type": "parent",
+          "certitude": "certaine",
+          "source": "diapositive 17"
+        },
+        {
+          "id": "nathalie",
+          "type": "parent",
+          "certitude": "probable",
+          "source": "diapositive 17"
+        }
+      ],
+      "liens_texte_source": "Antonin : frère ; Didier : père ; Nathalie : mère probable à confirmer.",
+      "liens_notes_source": null,
+      "objet_indispensable": "Sweat à capuche",
+      "peur": "« Parce que c'est comme ça »",
+      "manie": "Faire à sa tête",
+      "allie_naturel": "antonin",
+      "rival_potentiel": "clement",
+      "genre": "f",
+      "genre_source": "V3 diapo 16 : « Lise : sœur »",
+      "tags": [
+        "energique",
+        "independante",
+        "debrouille",
+        "insolente",
+        "impatiente",
+        "ado"
+      ],
+      "photo_source": "assets/source/private/photos/lise.jpeg",
+      "portrait": "sprite:portrait/lise",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 17,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "jean_pierre",
+      "numero": 17,
+      "prenom_affiche": "Jean-Pierre",
+      "nom": "Marceau",
+      "surnom_satirique": "LE PAPI QUI N’ENTEND QUE L’APÉRO",
+      "description": "Il adore les gens, la peinture et le bon vin. Il rate parfois l’alarme d’évacuation, mais jamais l’heure de l’apéro.",
+      "statistiques": {
+        "bricolage": 5,
+        "social": 10,
+        "chance": 2,
+        "intelligence": 5,
+        "physique": 2,
+        "sang_froid": 6
+      },
+      "points_forts": [
+        "Très sociable",
+        "Artiste",
+        "Rassemble les gens"
+      ],
+      "points_faibles": [
+        "Entend mal",
+        "Parle longtemps",
+        "Pas pressé"
+      ],
+      "competence_speciale": {
+        "nom": "ON TRINQUE ET ON OUBLIE",
+        "description": "Réconcilie deux proches avec une discussion et une petite fête improvisée.",
+        "categorie": "reconcile",
+        "conditions": "Deux proches en froid.",
+        "effets": "On trinque : la pire relation du bunker +4 dans les deux sens, moral +5.",
+        "risque": "La petite fête coûte nourriture −5.",
+        "recharge": "3 jours",
+        "cooldown_jours": 3,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Jean-Pierre sympathise avec tout le monde, y compris les inconnus à la porte.",
+        "declencheurs": [
+          "inconnu",
+          "radio"
+        ],
+        "priorite": 2
+      },
+      "graine_intrigue": {
+        "description": "La radio émet un message urgent. Jean-Pierre croit qu’on annonce un apéritif général.",
+        "arc": "radio",
+        "conditions": "Radio réparée",
+        "branches": [
+          "Il croit à un apéritif général",
+          "Il note le vrai message",
+          "Il répond à la radio"
+        ]
+      },
+      "phrase_culte": "HEIN ? ON MANGE ?",
+      "liens_familiaux": [
+        {
+          "id": "martine",
+          "type": "partenaire",
+          "certitude": "certaine",
+          "source": "diapositive 18"
+        },
+        {
+          "id": "valerie",
+          "type": "enfant",
+          "certitude": "selon_source",
+          "source": "diapositive 18"
+        },
+        {
+          "id": "didier",
+          "type": "enfant",
+          "certitude": "selon_source",
+          "source": "diapositive 18"
+        },
+        {
+          "id": "xavier",
+          "type": "enfant",
+          "certitude": "selon_source",
+          "source": "diapositive 18"
+        }
+      ],
+      "liens_texte_source": "Martine : partenaire ; Valérie, Didier et Xavier : enfants (selon source).",
+      "liens_notes_source": null,
+      "objet_indispensable": "Pinceau et petit rouge",
+      "peur": "Boire seul",
+      "manie": "« HEIN ? »",
+      "allie_naturel": "martine",
+      "rival_potentiel": "hatim",
+      "genre": "m",
+      "genre_source": "V3 diapo 18 : « Il adore »",
+      "tags": [
+        "sociable",
+        "artiste",
+        "rassembleur",
+        "malentendant",
+        "bavard",
+        "apero"
+      ],
+      "photo_source": "assets/source/private/photos/jean_pierre.jpeg",
+      "portrait": "sprite:portrait/jean_pierre",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 18,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    },
+    {
+      "id": "martine",
+      "numero": 18,
+      "prenom_affiche": "Martine",
+      "nom": "Marceau",
+      "surnom_satirique": "MÉMÉ, CHEFFE SUPRÊME DES CASSEROLES",
+      "description": "Elle pourrait nourrir vingt personnes avec deux patates. Mais que personne n’ose toucher à ses casseroles ni critiquer la cuisson.",
+      "statistiques": {
+        "bricolage": 5,
+        "social": 7,
+        "chance": 2,
+        "intelligence": 5,
+        "physique": 5,
+        "sang_froid": 6
+      },
+      "points_forts": [
+        "Cuisine incroyable",
+        "Protège sa famille",
+        "Ne gaspille rien"
+      ],
+      "points_faibles": [
+        "Décide de tout en cuisine",
+        "Trop protectrice",
+        "N’aime pas être contredite"
+      ],
+      "competence_speciale": {
+        "nom": "LA SOUPE MIRACLE",
+        "description": "Transforme quelques provisions en bon repas qui redonne du moral à tout le bunker.",
+        "categorie": "cook",
+        "conditions": "Au moins 5 de nourriture.",
+        "effets": "Soupe miracle : nourriture −5 → moral +14 et humeur +1 pour tous.",
+        "risque": "Personne ne critique la soupe : celui qui ose perd 2 de confiance.",
+        "recharge": "2 jours",
+        "cooldown_jours": 2,
+        "utilisations_max": null
+      },
+      "comportement_auto": {
+        "description": "Quand quelqu’un a faim, Martine nourrit. Quand quelqu’un critique, Martine commande.",
+        "declencheurs": [
+          "faim",
+          "critique"
+        ],
+        "priorite": 3
+      },
+      "graine_intrigue": {
+        "description": "Quelqu’un jette un reste de gratin. Martine réclame un procès immédiat.",
+        "arc": "voleur",
+        "conditions": "Jour ≥ 2",
+        "branches": [
+          "Raviolis confisqués : vengeance",
+          "Négociés : alliance",
+          "Ignorés : disparition"
+        ]
+      },
+      "phrase_culte": "Mange d’abord, discute après !",
+      "liens_familiaux": [
+        {
+          "id": "jean_pierre",
+          "type": "partenaire",
+          "certitude": "certaine",
+          "source": "diapositive 19"
+        },
+        {
+          "id": "valerie",
+          "type": "enfant",
+          "certitude": "selon_source",
+          "source": "diapositive 19"
+        },
+        {
+          "id": "didier",
+          "type": "enfant",
+          "certitude": "selon_source",
+          "source": "diapositive 19"
+        },
+        {
+          "id": "xavier",
+          "type": "enfant",
+          "certitude": "selon_source",
+          "source": "diapositive 19"
+        }
+      ],
+      "liens_texte_source": "Jean-Pierre : partenaire ; Valérie, Didier et Xavier : enfants (selon source).",
+      "liens_notes_source": null,
+      "objet_indispensable": "La casserole ancestrale",
+      "peur": "Le gaspillage",
+      "manie": "« Mange d'abord, discute après ! »",
+      "allie_naturel": "jean_pierre",
+      "rival_potentiel": "lise",
+      "genre": "f",
+      "genre_source": "V3 diapo 19 : « Elle pourrait »",
+      "tags": [
+        "cuisiniere",
+        "protectrice",
+        "econome",
+        "autoritaire",
+        "cheffe"
+      ],
+      "photo_source": "assets/source/private/photos/martine.jpeg",
+      "portrait": "sprite:portrait/martine",
+      "expressions": [
+        "neutre",
+        "heureux",
+        "rire",
+        "colere",
+        "surpris",
+        "suspicieux",
+        "triste",
+        "fatigue"
+      ],
+      "_trace": {
+        "source": "Info/BUNKER_FAMILY_V3_LEGER.pptx",
+        "diapositive": 19,
+        "champs_v3": [
+          "prenom_affiche",
+          "nom",
+          "surnom_satirique",
+          "description",
+          "statistiques",
+          "points_forts",
+          "points_faibles",
+          "competence_speciale.nom",
+          "competence_speciale.description",
+          "comportement_auto.description",
+          "graine_intrigue.description",
+          "phrase_culte",
+          "liens_familiaux",
+          "photo_source"
+        ],
+        "champs_extrapoles_gameplay": [
+          "competence_speciale.categorie/conditions/effets/risque/recharge",
+          "comportement_auto.declencheurs/priorite",
+          "graine_intrigue.arc/conditions/branches",
+          "objet_indispensable",
+          "peur",
+          "manie",
+          "allie_naturel",
+          "rival_potentiel",
+          "tags"
+        ]
+      }
+    }
+  ]
+}

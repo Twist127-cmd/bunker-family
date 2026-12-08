@@ -1,0 +1,229 @@
+{
+ "_doc": "Fins conditionnelles. early = vérifiée chaque soir (défaite/victoire anticipée). Sinon évaluée au soir du jour 30, par priorité décroissante. {ami} = meilleure relation du héros, {rival} = pire, {leader} = chef.",
+ "endings": [
+  {
+   "id": "sauvetage_radio",
+   "prio": 100,
+   "early": false,
+   "cond": "false",
+   "title": "Le sauvetage par radio",
+   "reason": "Tu as cru au bon message radio et émis votre position au bon moment.",
+   "text": [
+    "L'hélicoptère s'élève au-dessus des ruines. Dix-huit personnes serrées comme des sardines.",
+    "{ami} te tient la main tout le vol. {rival} se plaint du siège. Rien ne change.",
+    "Martine a emporté sa casserole. Jean-Pierre croit qu'on part à l'apéro. Il n'a pas tout à fait tort."
+   ]
+  },
+  {
+   "id": "fuite_tunnel",
+   "prio": 99,
+   "early": false,
+   "cond": "false",
+   "title": "La fuite par le tunnel",
+   "reason": "La pièce interdite cachait la carte d'un tunnel vers une vallée épargnée.",
+   "text": [
+    "Au bout du tunnel : de l'herbe. Du ciel. Un ruisseau.",
+    "La famille s'installe dans la vallée. On construit des cabanes. {ami} construit la plus belle.",
+    "Le bunker reste là-bas, sous terre, avec ses secrets. Et le carnet de 1987."
+   ]
+  },
+  {
+   "id": "mutinerie",
+   "prio": 90,
+   "early": true,
+   "defeat": true,
+   "cond": "morale <= 0 || counter(\"moral_bas_jours\") >= 2",
+   "title": "La mutinerie",
+   "reason": "Le moral est resté au plus bas trop longtemps : la famille ne te suit plus.",
+   "text": [
+    "Un matin, la porte de la réserve se verrouille derrière toi. Avec les conserves.",
+    "{rival} a pris la tête de la révolte. « C'est pour ton bien. »",
+    "Le bunker survivra peut-être. Sans toi aux commandes. Tu as au moins accès aux raviolis."
+   ]
+  },
+  {
+   "id": "dernier_ravioli",
+   "prio": 89,
+   "early": true,
+   "defeat": true,
+   "cond": "counter(\"faim_jours\") >= 3",
+   "title": "Le dernier ravioli",
+   "reason": "Trois jours sans nourriture : il faut quitter le bunker, affamés.",
+   "text": [
+    "Il reste un ravioli. Un seul. Dix-huit fourchettes se lèvent.",
+    "Après un duel épique, c'est {ami} qui le mange, et le partage en dix-huit miettes.",
+    "Le lendemain, la famille quitte le bunker, le ventre vide mais unie. Direction : n'importe où avec un supermarché."
+   ]
+  },
+  {
+   "id": "exode_rate",
+   "prio": 88,
+   "early": true,
+   "defeat": true,
+   "cond": "counter(\"soif_jours\") >= 2 || security <= 0 || hp(hero) <= 0",
+   "title": "L'exode raté",
+   "reason": "Plus d'eau, plus de porte ou plus de forces : le bunker n'est plus tenable.",
+   "text": [
+    "Il faut partir. Maintenant. Avec ce qu'on peut porter.",
+    "La colonne familiale avance dans la poussière. {rival} a oublié la carte. {ami} porte ton sac.",
+    "On raconte qu'ils ont trouvé un autre abri. Moins confortable. Mais avec du café."
+   ]
+  },
+  {
+   "id": "gouvernement_marche_noir",
+   "prio": 80,
+   "cond": "flag(\"marche_noir_pouvoir\")",
+   "title": "Le gouvernement du marché noir",
+   "reason": "Tu as laissé le commerce acheter le pouvoir.",
+   "text": [
+    "Le bunker est devenu une république marchande. Tout se vend : l'air, la lumière, les blagues de Didier.",
+    "{leader} règne depuis le fauteuil-trône. La TVA est à 40 %.",
+    "Vous avez survécu 30 jours. Riches, pour certains. Fauchés, pour tous les autres."
+   ]
+  },
+  {
+   "id": "ordinateur",
+   "prio": 79,
+   "cond": "flag(\"ordinateur_actif\") && counter(\"ordinateur\") >= 6",
+   "title": "L'ordinateur a pris le pouvoir",
+   "reason": "L'ordinateur est resté allumé et a fini par tout gérer.",
+   "text": [
+    "« SURVIE : OPTIMALE. MORAL : NON PERTINENT. »",
+    "L'ordinateur a tout réglé : les rations, les douches, les sourires autorisés (deux par jour).",
+    "Vous avez survécu 30 jours. Très efficacement. Plus personne ne rit, mais tout le monde est en vie."
+   ]
+  },
+  {
+   "id": "dictature_meme",
+   "prio": 78,
+   "cond": "leader == char(\"martine\") && flag(\"regle_cuisine\")",
+   "title": "La dictature de Mémé",
+   "reason": "Martine a pris le pouvoir et imposé sa constitution culinaire.",
+   "text": [
+    "Article unique de la Constitution : « On mange ce que Mémé dit. »",
+    "Personne n'a faim. Personne n'ose critiquer la cuisson. Le bunker n'a jamais été aussi bien nourri.",
+    "Trente jours de dictature… délicieuse. On en redemande, en silence."
+   ]
+  },
+  {
+   "id": "noel_malgre_tout",
+   "prio": 70,
+   "cond": "flag(\"reveillon_reussi\") && morale >= 55",
+   "title": "Noël malgré tout",
+   "reason": "Le réveillon a réussi et le moral a tenu jusqu'au bout.",
+   "text": [
+    "Trente jours plus tard, on parle encore du réveillon du 31.",
+    "{ami} a gardé une guirlande en souvenir. {rival} prétend ne pas avoir dansé. Il y a des témoins.",
+    "Le monde est fini. La famille, elle, vient de commencer."
+   ]
+  },
+  {
+   "id": "famille_parfaite",
+   "prio": 69,
+   "cond": "morale >= 82 && relAvg(hero) >= 5",
+   "title": "La famille parfaite",
+   "reason": "Moral au sommet et une famille soudée autour de toi.",
+   "text": [
+    "Trente jours. Pas une dispute grave. Enfin, si, mais réglée à chaque fois.",
+    "{ami} propose de graver vos noms sur la porte blindée. Tout le monde signe.",
+    "La famille parfaite n'existe pas. Celle-là s'en approche dangereusement."
+   ]
+  },
+  {
+   "id": "communaute_autonome",
+   "prio": 68,
+   "cond": "(flag(\"autonomie\") || flag(\"potager_recolte\")) && food >= 30 && water >= 25",
+   "title": "La communauté autonome",
+   "reason": "Le potager a nourri le bunker : vous n'avez plus besoin du dehors.",
+   "text": [
+    "Les tomates poussent. Les champignons éclairent. L'eau est recyclée.",
+    "Nathalie est nommée ministre de l'Agriculture. Elle parle aux plantes et elles répondent.",
+    "Le bunker est devenu un village. Sous terre. Avec du basilic."
+   ]
+  },
+  {
+   "id": "grand_mensonge",
+   "prio": 67,
+   "cond": "flag(\"cave_secrete_cachee\")",
+   "title": "Le grand mensonge",
+   "reason": "Tu as gardé la cave secrète pour toi jusqu'au bout.",
+   "text": [
+    "Trente jours. Tu as survécu, et ta cave secrète aussi.",
+    "Le soir, tu descends seul manger une conserve de 1987. Elle a un goût de culpabilité.",
+    "{ami} te regarde parfois bizarrement. Sait-{ami|il|elle} ? Tu ne le sauras jamais."
+   ]
+  },
+  {
+   "id": "bunker_sans_cafe",
+   "prio": 60,
+   "cond": "flag(\"cafe_disparu\") && !flag(\"cafe_retrouve\") && morale < 50",
+   "title": "Le bunker sans café",
+   "reason": "Trente jours sans café ont eu raison de la bonne humeur.",
+   "text": [
+    "Trente jours sans café. Les yeux sont cernés, les nerfs à vif.",
+    "Clément a fait un plan pour trouver du café. Il l'a oublié. Faute de café.",
+    "Vous avez survécu. Techniquement. Personne n'est vraiment réveillé."
+   ]
+  },
+  {
+   "id": "survivants",
+   "prio": 0,
+   "cond": "true",
+   "title": "Les survivants",
+   "reason": "Trente jours sont passés : la famille est toujours là.",
+   "text": [
+    "Trente jours. La porte blindée s'ouvre enfin sur un ciel gris mais calme.",
+    "{ami} sort le premier. {rival} râle qu'il fait froid. Rien n'a changé, et c'est rassurant.",
+    "La famille a survécu à la fin du monde. Et, plus difficile encore, à elle-même."
+   ]
+  },
+  {
+   "id": "gardien_du_bunker",
+   "prio": 77,
+   "cond": "flag(\"monstre_gardien\") && morale >= 40",
+   "title": "Le gardien du bunker",
+   "reason": "Tu as apprivoisé la créature des murs et découvert qu'elle veillait sur le bunker depuis 1987.",
+   "text": [
+    "Au matin du trentième jour, la porte s'ouvre. Gros Grrr s'assoit sur le seuil, comme un vieux chien de garde.",
+    "{ami} lui gratte la tête. Il ronronne. Le monstre des murs était le meilleur ami de la famille depuis le début.",
+    "Le bunker a désormais un gardien. Et la famille, un secret que personne ne croira jamais."
+   ]
+  },
+  {
+   "id": "alliance_voisins",
+   "prio": 76,
+   "cond": "(flag(\"allie_dehors\") || flag(\"voisins_tunnel\")) && security >= 30",
+   "title": "Les voisins d'en haut",
+   "reason": "Tu as tendu la main aux survivants de l'extérieur au lieu de te barricader.",
+   "text": [
+    "Le trentième jour, ce ne sont pas des pillards qui attendent devant la porte. Ce sont les voisins, avec des fleurs et une soupe.",
+    "{ami} serre la main de leur chef. {rival} se méfie encore. Ça passera.",
+    "Le monde d'après commence par un grand repas partagé entre deux familles qui ne se connaissaient pas."
+   ]
+  },
+  {
+   "id": "bunker_autonome",
+   "prio": 75,
+   "cond": "flag(\"bunker_autonome\") && energy >= 40",
+   "title": "Le bunker du futur",
+   "reason": "L'expérience de Dr Léonie a réussi : le bunker produit sa propre énergie.",
+   "text": [
+    "Grâce à l'invention de Léonie, le bunker brille comme une ville miniature. Plus besoin de générateur.",
+    "Éric pleure de jalousie et d'admiration. Léonie note ses larmes dans son carnet.",
+    "La famille décide de rester. Pourquoi partir, quand on vit dans le bunker le plus moderne du monde ?"
+   ]
+  },
+  {
+   "id": "famille_elargie",
+   "prio": 74,
+   "cond": "(flag(\"contamine_famille\") || flag(\"leonie_alliee\")) && relAvg(hero) >= 3 && morale >= 50",
+   "title": "La famille élargie",
+   "reason": "Tu as accueilli des inconnus et ils sont devenus de la famille.",
+   "text": [
+    "Trente jours plus tard, la famille compte plus de membres qu'au départ. Personne ne se souvient exactement quand c'est arrivé.",
+    "{ami} a mis une assiette de plus. Puis deux. Puis une gamelle géante pour le monstre.",
+    "On était dix-huit dans un bunker. On en ressort plus nombreux, et plus bruyants."
+   ]
+  }
+ ]
+}

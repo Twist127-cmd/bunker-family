@@ -1,0 +1,7 @@
+{
+  "_doc": "Exemple pour tools/tune_balance.mjs : chaque entrée surcharge des clés de data/config/balance.json (objets fusionnés clé par clé). « actuel » = aucun changement.",
+  "actuel": {},
+  "sans_rythme_ni_memoire": { "pacing": { "stalePct": 0, "finaleMul": 1 }, "variety": { "arcPenalty": [], "eventWeightPct": [] } },
+  "usure_douce": { "mutiny": { "fatigue": [[22, 1]] } },
+  "plus_d_intrigues": { "arcsSecondary": [3, 4] }
+}

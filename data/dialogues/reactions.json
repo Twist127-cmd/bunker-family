@@ -1,0 +1,1038 @@
+{
+ "_doc": "Réactions des autres membres après une décision. Déclenchées par les tags de l'événement/du choix ET une condition. line = chaîne ou TABLEAU de variantes (le moteur choisit la moins utilisée de la partie). cooldown = jours avant que la même réaction revienne (défaut 2). who=null : réaction générique, locuteur x tiré parmi les éligibles.",
+ "reactions": [
+  {
+   "key": "eric_panne",
+   "who": "eric",
+   "on": [
+    "panne",
+    "reparation"
+   ],
+   "prio": 3,
+   "cooldown": 3,
+   "expr": "hilare",
+   "effects": "counter(\"cables_eric\") += 1",
+   "line": [
+    "« Attends, j'ai une idée ! On pourrait aussi ajouter un petit module… »",
+    "Éric sort un carnet : « Version 2 du générateur. Avec un bouton. Et un deuxième bouton. »",
+    "« C'est réparé ? Parfait. Maintenant on l'améliore. » Personne n'a dit oui.",
+    "Éric caresse le générateur : « Toi et moi, on a encore de grandes choses à vivre. »",
+    "« Ce bruit-là, c'est normal. Celui d'après, un peu moins. »"
+   ]
+  },
+  {
+   "key": "didier_panne",
+   "who": "didier",
+   "on": [
+    "panne",
+    "fuite"
+   ],
+   "prio": 3,
+   "cooldown": 3,
+   "cond": "!flag(\"panne_active\")",
+   "expr": "mefiant",
+   "line": [
+    "« Moi j'aurais mis du scotch. Mais bon. »",
+    "Didier tapote sa clé de 13 : « La prochaine fois, appelez le spécialiste. »",
+    "« Ça tient ? Ça tiendra. Enfin, ça devrait. »",
+    "Didier inspecte la réparation, plisse les yeux, et ne dit rien. C'est pire."
+   ]
+  },
+  {
+   "key": "didier_blague",
+   "who": "didier",
+   "on": [
+    "reparation",
+    "fete",
+    "humour"
+   ],
+   "prio": 2,
+   "cooldown": 3,
+   "expr": "hilare",
+   "effects": "morale += 1",
+   "line": [
+    "« J'en ai une bonne : c'est un générateur qui rentre dans un bar… » Il ne connaît pas la fin.",
+    "« Tu sais pourquoi les bunkers sont tristes ? Parce qu'ils sont sous-terre… sous-terre… SOUS-TERRÉS. » Silence.",
+    "« Quelle est la différence entre un tuyau et Pierre ? Le tuyau, lui, ne fuit pas devant la vaisselle. »",
+    "Didier rit tout seul à sa propre blague. C'est contagieux. Un peu.",
+    "« Elle est où, la clé de 13 ? Dans la serrure de 12 ! » Personne ne comprend. Lui non plus."
+   ]
+  },
+  {
+   "key": "pierre_fete",
+   "who": "pierre",
+   "on": [
+    "fete",
+    "humour"
+   ],
+   "prio": 3,
+   "cooldown": 3,
+   "expr": "hilare",
+   "effects": "morale += 1",
+   "line": [
+    "« Ça passe, tranquille ! Qui veut un apéro ? »",
+    "Pierre soulève une table pour faire de la place. Avec les assiettes encore dessus.",
+    "« La fin du monde, c'est l'excuse parfaite pour faire la fête un mardi. »",
+    "Pierre lance un concours de pompes. Il le gagne. Il était le seul inscrit.",
+    "« Mettez de la musique ! N'importe laquelle ! Même Radio Gratin ! »"
+   ]
+  },
+  {
+   "key": "pierre_crise",
+   "who": "pierre",
+   "on": [
+    "crise",
+    "moral_bas"
+   ],
+   "prio": 2,
+   "cooldown": 3,
+   "expr": "hilare",
+   "effects": "morale += 1",
+   "line": [
+    "« C'est l'histoire d'un bunker… non attendez, elle est drôle ! »",
+    "Pierre, pendant la crise : « Bon, au moins on n'a plus à payer les impôts. »",
+    "« Qui veut voir ma blague ? Non, ma blague À VOIR. Je fais une grimace. » Il fait une grimace.",
+    "Pierre tente une blague. Puis une deuxième, pour rattraper la première."
+   ]
+  },
+  {
+   "key": "valerie_plainte",
+   "who": "valerie",
+   "on": [
+    "crise",
+    "soin",
+    "plainte",
+    "triste"
+   ],
+   "prio": 3,
+   "cooldown": 3,
+   "expr": "heureux",
+   "effects": "allMood(1)",
+   "line": [
+    "« Laisse-moi essayer, tu vas voir ! » Valérie masse les épaules de tout le monde.",
+    "Valérie distribue des câlins comme d'autres distribuent des rations. Efficacement.",
+    "« Respire. Tu inspires le calme, tu expires le générateur. » Ça marche presque.",
+    "Valérie pose une main sur ton épaule : « Ça va aller. Je l'ai senti dans mes mains. »"
+   ]
+  },
+  {
+   "key": "valerie_bienveillant",
+   "who": "valerie",
+   "on": [
+    "bienveillant",
+    "partage"
+   ],
+   "prio": 2,
+   "cooldown": 3,
+   "cond": "rel(x, hero) >= 2",
+   "expr": "heureux",
+   "effects": "rel(x, hero) += 1",
+   "line": [
+    "« Je suis fière de toi. Viens là, un câlin. »",
+    "Valérie a les larmes aux yeux : « C'est ça, une famille. »",
+    "« Tu vois que tu as bon fond. Je l'ai toujours dit. Enfin, souvent. »"
+   ]
+  },
+  {
+   "key": "valerie_conflit",
+   "who": "valerie",
+   "on": [
+    "conflit",
+    "accusation"
+   ],
+   "prio": 2,
+   "cooldown": 3,
+   "expr": "triste",
+   "line": [
+    "« On ne pourrait pas tous se calmer avec une petite tisane ? »",
+    "Valérie tente de prendre tout le monde dans ses bras en même temps. Physiquement impossible.",
+    "« Les mauvaises ondes, ça se sent jusqu'ici, hein. »"
+   ]
+  },
+  {
+   "key": "clement_plan",
+   "who": "clement",
+   "on": [
+    "crise",
+    "panne",
+    "organisation",
+    "reunion"
+   ],
+   "prio": 3,
+   "cooldown": 3,
+   "expr": "heureux",
+   "line": [
+    "« Attends, j'ai une meilleure idée. » Il sort un feutre.",
+    "Clément trace un tableau à trois colonnes. Puis une quatrième, « au cas où ».",
+    "« Si on optimise les rotations, on gagne vingt minutes par jour. » Pour faire quoi ? Personne ne sait.",
+    "« Plan A : on garde notre calme. Plan B : je vous explique le plan C. »",
+    "Clément regarde sa montre morte : « On est en retard sur le planning. »"
+   ]
+  },
+  {
+   "key": "clement_autoritaire",
+   "who": "clement",
+   "on": [
+    "liberte"
+   ],
+   "prio": 2,
+   "cooldown": 3,
+   "expr": "mefiant",
+   "effects": "rel(x, hero) -= 1",
+   "line": [
+    "« Sans plan, c'est le chaos. Le chaos, c'est pas optimisé. »",
+    "Clément soupire : « La liberté, d'accord. Mais avec un ordre du jour. »",
+    "« Personne ne veut de réunion ? Très bien. Je ferai une réunion sur le sujet. »"
+   ]
+  },
+  {
+   "key": "marie_mystere",
+   "who": "marie",
+   "on": [
+    "mystere",
+    "bruit",
+    "tunnel",
+    "horreur"
+   ],
+   "prio": 3,
+   "cooldown": 3,
+   "expr": "panique",
+   "line": [
+    "« Dans les films, ils meurent tous ici. Je dis ça. »",
+    "Marie baisse la voix : « C'est exactement le début de « La Cave 3 ». Le pire de la saga. »",
+    "« Quelqu'un a entendu ? Non ? C'est encore plus flippant quand personne n'entend. »",
+    "Marie allume sa lampe torche sous son menton. Pour l'ambiance.",
+    "« Règle numéro un : on ne se sépare JAMAIS. Règle numéro deux : je passe derrière. »"
+   ]
+  },
+  {
+   "key": "marie_blesse",
+   "who": "marie",
+   "on": [
+    "danger",
+    "force",
+    "sortie"
+   ],
+   "prio": 2,
+   "cooldown": 3,
+   "expr": "mefiant",
+   "line": [
+    "« Si quelqu'un saigne, c'est pour moi. Si quelqu'un devient zombie, c'est pour Hatim. »",
+    "Marie prépare déjà sa trousse : « Je ne veux pas être pessimiste, mais je compte les pansements. »",
+    "« Revenez entiers. Ou au moins en gros morceaux. »"
+   ]
+  },
+  {
+   "key": "hatim_annonce",
+   "who": "hatim",
+   "on": [
+    "espoir",
+    "vote",
+    "fete",
+    "radio"
+   ],
+   "prio": 3,
+   "cooldown": 3,
+   "expr": "hilare",
+   "effects": "morale += 2; security -= 1",
+   "line": [
+    "« MY BOOOOY ! C'EST INCROYABLE ! »",
+    "Hatim soulève la personne la plus proche dans les airs. « MY BOY ! »",
+    "« ÇA, C'EST DU TRAVAIL D'ÉQUIPE, MY BOYS ! » Les murs vibrent.",
+    "Hatim applaudit. On l'entend probablement depuis la surface.",
+    "« Je le savais ! JE LE SAVAIS ! » Il ne savait pas."
+   ]
+  },
+  {
+   "key": "hatim_silence",
+   "who": "hatim",
+   "on": [
+    "silence"
+   ],
+   "prio": 3,
+   "cooldown": 3,
+   "expr": "heureux",
+   "line": [
+    "(Hatim chuchote) « …my boy. » C'est le plus petit « MY BOY » de l'histoire.",
+    "Hatim mime un « MY BOY » sans le son. C'est presque pire.",
+    "Hatim se bouche la bouche avec les deux mains. Il tient. Il tient. Il tient."
+   ]
+  },
+  {
+   "key": "hatim_crise",
+   "who": "hatim",
+   "on": [
+    "crise",
+    "danger"
+   ],
+   "prio": 2,
+   "cooldown": 3,
+   "expr": "furieux",
+   "line": [
+    "« PERSONNE NE TOUCHE À MA FAMILLE, MY BOY ! » Ça rassure. Ça fait aussi peur.",
+    "Hatim retrousse ses manches : « On va gérer ça. Fort. Très fort. »",
+    "« Restez derrière moi. Je suis grand. C'est mon super-pouvoir. »"
+   ]
+  },
+  {
+   "key": "maelle_rumeur",
+   "who": "maelle",
+   "on": [
+    "accusation",
+    "conflit",
+    "rumeur"
+   ],
+   "prio": 3,
+   "cooldown": 3,
+   "expr": "mefiant",
+   "effects": "counter(\"clans\") += 1",
+   "line": [
+    "« Je dis ça, je dis rien… mais j'ai entendu des choses. »",
+    "Maëlle note quelque chose dans son carnet. Elle refuse de dire quoi.",
+    "« Intéressant. Très intéressant. » Elle s'éloigne en souriant.",
+    "Maëlle chuchote à l'oreille de quelqu'un. Cette personne regarde soudain {hero} bizarrement."
+   ]
+  },
+  {
+   "key": "maelle_vote",
+   "who": "maelle",
+   "on": [
+    "vote",
+    "pouvoir"
+   ],
+   "prio": 2,
+   "cooldown": 3,
+   "expr": "mefiant",
+   "line": [
+    "« Les votes, c'est comme les rumeurs : il suffit de bien les lancer. »",
+    "Maëlle compte déjà les voix sur ses doigts. Elle manque de doigts.",
+    "« Le pouvoir ? Ça ne m'intéresse pas. Mais je sais qui l'aura. »"
+   ]
+  },
+  {
+   "key": "maelle_fatigue",
+   "who": "maelle",
+   "on": [
+    "fete",
+    "reunion",
+    "bruit"
+   ],
+   "prio": 2,
+   "cooldown": 4,
+   "cond": "mood(x) <= 5",
+   "expr": "triste",
+   "line": [
+    "Maëlle disparaît derrière un rideau : « Batterie sociale à 3 %. Ne me parlez pas. »",
+    "« Il y a trop de gens. Il y a toujours trop de gens. »",
+    "Maëlle met un casque sans musique. Juste pour qu'on la laisse tranquille."
+   ]
+  },
+  {
+   "key": "xavier_sortie",
+   "who": "xavier",
+   "on": [
+    "sortie",
+    "risque",
+    "danger"
+   ],
+   "prio": 3,
+   "cooldown": 2,
+   "expr": "heureux",
+   "line": [
+    "« Mais si, ça passe ! J'y vais, moi ! » Il a déjà ses chaussures.",
+    "Xavier fait des étirements. « Une petite sortie, ça décrasse. »",
+    "« Le danger ? Je l'ai déjà croisé. On se fait la bise. »",
+    "Xavier vérifie son mousqueton fétiche. Il ne sait pas à quoi il servira, mais il est prêt.",
+    "« Trop risqué ? C'est ce qu'on disait pour le parapente. Et regardez-moi. » Il boite un peu."
+   ]
+  },
+  {
+   "key": "xavier_prudence",
+   "who": "xavier",
+   "on": [
+    "prudence"
+   ],
+   "prio": 2,
+   "cooldown": 3,
+   "expr": "mefiant",
+   "line": [
+    "« Prudence, prudence… La prudence n'a jamais sauvé personne. Enfin si, parfois. »",
+    "Xavier soupire et retire ses chaussures. Très, très lentement.",
+    "« D'accord. Mais si ça tourne mal, je sors. Par principe. »"
+   ]
+  },
+  {
+   "key": "caroline_compte",
+   "who": "caroline",
+   "on": [
+    "nourriture",
+    "vol",
+    "commerce",
+    "partage"
+   ],
+   "prio": 3,
+   "cooldown": 2,
+   "expr": "mefiant",
+   "line": [
+    "« Il manque exactement… attends, je recompte. »",
+    "Caroline note la transaction dans son carnet. Avec la date, l'heure et un commentaire.",
+    "« Ça fait 3,5 rations. Arrondi à 4. Non, je n'arrondis jamais. 3,5. »",
+    "Caroline te fixe : « Je le saurai si tu as pris un biscuit. Je le sais toujours. »",
+    "« Bon. Je mets ça dans la colonne « dépenses exceptionnelles ». Encore. »"
+   ]
+  },
+  {
+   "key": "caroline_mensonge",
+   "who": "caroline",
+   "on": [
+    "mensonge"
+   ],
+   "prio": 4,
+   "cooldown": 2,
+   "cond": "rel(x, hero) < 6",
+   "expr": "mefiant",
+   "effects": "rel(x, hero) -= 2",
+   "line": [
+    "Caroline te fixe. Elle sait. Elle sait toujours.",
+    "« Tes chiffres ne tombent pas juste. Tes histoires non plus. »",
+    "Caroline ne dit rien. Elle ouvre juste son carnet à une nouvelle page, avec ton nom en haut."
+   ]
+  },
+  {
+   "key": "louis_urgence",
+   "who": "louis",
+   "on": [
+    "sortie",
+    "crise",
+    "eau"
+   ],
+   "prio": 2,
+   "cooldown": 2,
+   "expr": "heureux",
+   "line": [
+    "« Deux minutes, je reviens ! » Il est déjà parti. Personne ne sait où.",
+    "Louis fait des montées de genoux sur place : « Dites-moi juste où courir. »",
+    "« Je porte ! Qu'est-ce que je porte ? Je porte tout ! »",
+    "Louis part en courant, revient, demande ce qu'il fallait chercher, et repart."
+   ]
+  },
+  {
+   "key": "louis_fete",
+   "who": "louis",
+   "on": [
+    "fete"
+   ],
+   "prio": 2,
+   "cooldown": 3,
+   "expr": "hilare",
+   "effects": "morale += 1",
+   "line": [
+    "Louis lance un concours de danse. Il gagne. Il était seul inscrit.",
+    "Louis fait une roue. Dans un bunker. Il y a des dégâts.",
+    "« Apéro ? APÉRO ! » Louis ne sait dire que ça, mais avec conviction."
+   ]
+  },
+  {
+   "key": "sacha_style",
+   "who": "sacha",
+   "on": [
+    "fete",
+    "commerce",
+    "noel"
+   ],
+   "prio": 2,
+   "cooldown": 3,
+   "expr": "heureux",
+   "line": [
+    "« Attends, ça peut être stylé. » Sacha ajuste un col imaginaire.",
+    "Sacha transforme une nappe en cape. Tout le monde en veut une.",
+    "« Le post-apocalyptique, c'est tendance. Mais il faut l'assumer. »",
+    "Sacha te regarde de haut en bas : « Pour l'occasion, tu aurais pu faire un effort. »"
+   ]
+  },
+  {
+   "key": "sacha_critique",
+   "who": "sacha",
+   "on": [
+    "sortie",
+    "danger"
+   ],
+   "prio": 1,
+   "cooldown": 3,
+   "expr": "mefiant",
+   "line": [
+    "« Sortir ? Avec CETTE tenue ? »",
+    "Sacha tend un foulard : « Si tu meurs, meurs élégant. »",
+    "« Le kaki ne te va pas du tout. Je dis ça pour la survie. »"
+   ]
+  },
+  {
+   "key": "salome_injustice",
+   "who": "salome",
+   "on": [
+    "accusation",
+    "injustice",
+    "autoritaire"
+   ],
+   "prio": 4,
+   "cooldown": 2,
+   "cond": "rel(x, hero) < 7",
+   "expr": "furieux",
+   "effects": "rel(x, hero) -= 2",
+   "line": [
+    "« Je suis gentille, pas idiote. » Salomé croise les bras. Le bunker baisse la voix.",
+    "Salomé sourit. Ce n'est pas un bon sourire. Pas du tout.",
+    "« On en reparlera. » Trois mots. Tout le monde a froid dans le dos.",
+    "Salomé pose sa tisane, très calmement. C'est le geste le plus menaçant de la journée."
+   ]
+  },
+  {
+   "key": "salome_bienveillant",
+   "who": "salome",
+   "on": [
+    "bienveillant",
+    "justice"
+   ],
+   "prio": 3,
+   "cooldown": 3,
+   "expr": "heureux",
+   "effects": "rel(x, hero) += 2",
+   "line": [
+    "Salomé te sourit. Un vrai sourire, pas celui qui fait peur.",
+    "« Ça, c'était juste. Merci. »",
+    "Salomé te glisse une tisane : « Pour la personne la plus raisonnable du bunker aujourd'hui. »"
+   ]
+  },
+  {
+   "key": "nathalie_rire",
+   "who": "nathalie",
+   "on": [
+    "humour",
+    "fete"
+   ],
+   "prio": 3,
+   "cooldown": 3,
+   "expr": "hilare",
+   "effects": "morale += 2; security -= 2",
+   "line": [
+    "« Ah non, mais attends ! HAHAHAHA ! » Dehors, on croit entendre une sirène.",
+    "Nathalie rit tellement qu'elle doit s'asseoir. Puis s'allonger.",
+    "Le rire de Nathalie fait trembler les conserves sur les étagères.",
+    "Nathalie essaie de ne pas rire. Elle échoue. Bruyamment.",
+    "Nathalie rit si fort que Jadis l'imite. Maintenant, elles sont deux. Le bunker tremble.",
+    "Nathalie se tient les côtes : « Arrête, je vais faire pipi ! » Personne n'a rien fait.",
+    "Nathalie éclate d'un rire qui ricoche dans tous les conduits. Quelque part, quelque chose grogne en réponse."
+   ]
+  },
+  {
+   "key": "nathalie_jardin",
+   "who": "nathalie",
+   "on": [
+    "jardin",
+    "nourriture"
+   ],
+   "prio": 2,
+   "cooldown": 3,
+   "expr": "heureux",
+   "line": [
+    "« Et si on plantait des noyaux d'olive ? » Elle a déjà un pot.",
+    "Nathalie récupère les épluchures : « Ça, c'est de l'engrais. Ça, c'est de l'avenir. »",
+    "« Une graine, un peu d'eau, beaucoup d'amour. Et parfois une lampe chauffante. »"
+   ]
+  },
+  {
+   "key": "antonin_mission",
+   "who": "antonin",
+   "on": [
+    "sortie",
+    "risque",
+    "fete",
+    "technique"
+   ],
+   "prio": 2,
+   "cooldown": 2,
+   "expr": "hilare",
+   "line": [
+    "« Vas-y, j'suis chaud ! » Antonin suit le mouvement, quel qu'il soit.",
+    "Antonin enfile son masque de soudure. Personne ne lui a rien demandé.",
+    "« C'est quoi le plan ? Peu importe, j'en suis. »",
+    "Antonin lève la main avant même de savoir pour quoi il se porte volontaire."
+   ]
+  },
+  {
+   "key": "antonin_odeur",
+   "who": "antonin",
+   "on": [
+    "air",
+    "nourriture"
+   ],
+   "prio": 2,
+   "cooldown": 3,
+   "cond": "status(x, 'malade') == 0",
+   "expr": "panique",
+   "line": [
+    "Antonin pâlit. « C'est quoi cette odeur ? » Il court vers les toilettes, par précaution.",
+    "« Ne me parlez pas de chou. Ne prononcez même pas le mot. »",
+    "Antonin respire par la bouche, puis arrête de respirer tout court."
+   ]
+  },
+  {
+   "key": "lise_ordre",
+   "who": "lise",
+   "on": [
+    "autoritaire",
+    "reunion",
+    "pouvoir"
+   ],
+   "prio": 4,
+   "cooldown": 2,
+   "expr": "furieux",
+   "effects": "rel(x, hero) -= 1",
+   "line": [
+    "« Mais laissez-moi vivre ! » Lise claque le rideau. Il n'y a pas de porte.",
+    "Lise lève les yeux au ciel si fort qu'on entend presque le bruit.",
+    "« C'est pas juste. C'est jamais juste. Et en plus c'est nul. »",
+    "Lise met sa capuche. C'est le signal universel du désaccord."
+   ]
+  },
+  {
+   "key": "lise_liberte",
+   "who": "lise",
+   "on": [
+    "liberte",
+    "rebellion"
+   ],
+   "prio": 3,
+   "cooldown": 3,
+   "expr": "heureux",
+   "effects": "rel(x, hero) += 2",
+   "line": [
+    "Lise lève le pouce. C'est le plus grand compliment possible.",
+    "« Ok. Toi, t'es pas comme les autres adultes. »",
+    "Lise te propose un biscuit de sa réserve secrète. Tu fais partie de la résistance."
+   ]
+  },
+  {
+   "key": "jp_mange",
+   "who": "jean_pierre",
+   "on": [
+    "nourriture",
+    "fete",
+    "radio"
+   ],
+   "prio": 3,
+   "cooldown": 2,
+   "expr": "hilare",
+   "line": [
+    "« HEIN ? ON MANGE ? »",
+    "Jean-Pierre tend son verre vide : « Et pour moi, ce sera ? »",
+    "« Ah, ça me rappelle le mariage de ta tante. Ou celui de la voisine. Bref, un mariage. »",
+    "Jean-Pierre dessine la scène sur un coin de carton. Il a mis un apéritif qui n'existe pas.",
+    "« Quoi ? L'apéro ? Où ça ? » Il n'y a pas d'apéro."
+   ]
+  },
+  {
+   "key": "jp_inconnu",
+   "who": "jean_pierre",
+   "on": [
+    "inconnu"
+   ],
+   "prio": 3,
+   "cooldown": 3,
+   "expr": "heureux",
+   "line": [
+    "« Il a l'air sympathique, ce monsieur. On l'invite à l'apéro ? »",
+    "Jean-Pierre fait coucou par la fente de la porte. Personne n'a dit qu'il fallait faire coucou.",
+    "« Tout le monde mérite un petit verre. Même les pillards. Surtout les pillards. »"
+   ]
+  },
+  {
+   "key": "martine_nourriture",
+   "who": "martine",
+   "on": [
+    "nourriture",
+    "faim"
+   ],
+   "prio": 3,
+   "cooldown": 2,
+   "expr": "heureux",
+   "line": [
+    "« Mange d'abord, discute après ! »",
+    "Martine te met une assiette dans les mains sans demander : « Tu as une petite mine. »",
+    "« De mon temps, on faisait une soupe pour vingt avec une patate et de la bonne volonté. »",
+    "Martine goûte, ajoute du sel, regoûte, et fusille du regard ceux qui la regardent.",
+    "« Personne ne sort de table avant d'avoir fini. Même à la fin du monde. »"
+   ]
+  },
+  {
+   "key": "martine_confiscation",
+   "who": "martine",
+   "on": [
+    "confiscation",
+    "egoiste"
+   ],
+   "prio": 3,
+   "cooldown": 2,
+   "cond": "rel(x, hero) < 5",
+   "expr": "furieux",
+   "effects": "rel(x, hero) -= 1",
+   "line": [
+    "« De mon temps, on ne touchait pas aux casseroles des autres. »",
+    "Martine serre sa louche un peu trop fort.",
+    "« On en reparlera au dîner. Si tu as un dîner. »"
+   ]
+  },
+  {
+   "key": "generic_soutien",
+   "on": [
+    "bienveillant",
+    "partage",
+    "courage"
+   ],
+   "prio": 1,
+   "cooldown": 1,
+   "cond": "rel(x, hero) >= 5",
+   "expr": "heureux",
+   "effects": "rel(x, hero) += 1",
+   "line": [
+    "{x} : « Je savais qu'on pouvait compter sur toi. »",
+    "{x} te tape dans le dos : « Bien joué. Vraiment. »",
+    "{x} sourit : « Ça, c'est la famille. »",
+    "{x} lève le pouce depuis l'autre bout de la pièce.",
+    "{x} : « Tu remontes dans mon estime. Elle était déjà haute, mais là… »"
+   ]
+  },
+  {
+   "key": "generic_jalousie",
+   "on": [
+    "choix_camp"
+   ],
+   "prio": 1,
+   "cooldown": 1,
+   "cond": "rel(x, hero) <= 2",
+   "expr": "mefiant",
+   "effects": "rel(x, hero) -= 1",
+   "line": [
+    "{x} marmonne : « Toujours les mêmes qui sont choisis… »",
+    "{x} : « Et moi, je compte pour du beurre ? »",
+    "{x} croise les bras et regarde ailleurs. Très ostensiblement.",
+    "{x} : « Pas de souci. Je m'en souviendrai, c'est tout. »"
+   ]
+  },
+  {
+   "key": "generic_rancune",
+   "on": [
+    "autoritaire",
+    "confiscation"
+   ],
+   "prio": 1,
+   "cooldown": 1,
+   "cond": "rel(x, hero) <= 0",
+   "expr": "furieux",
+   "effects": "rel(x, hero) -= 1",
+   "line": [
+    "{x} : « Pour qui tu te prends ? »",
+    "{x} : « Tu n'es pas le chef. Enfin, pas encore. »",
+    "{x} claque sa cuillère sur la table. Le message est clair.",
+    "{x} : « On a fui l'apocalypse pour tomber sur un petit dictateur. Super. »"
+   ]
+  },
+  {
+   "key": "generic_peur",
+   "on": [
+    "danger",
+    "intrusion",
+    "crise"
+   ],
+   "prio": 1,
+   "cooldown": 1,
+   "cond": "mood(x) <= 4",
+   "expr": "panique",
+   "line": [
+    "{x} tremble dans un coin. « On va s'en sortir, hein ? »",
+    "{x} serre une conserve contre {x|lui|elle} comme une peluche.",
+    "{x} : « Je veux rentrer à la maison. Ah oui. Il n'y a plus de maison. »",
+    "{x} respire dans un sac en papier. C'était le sac du pain."
+   ]
+  },
+  {
+   "key": "generic_rire",
+   "on": [
+    "humour",
+    "fete"
+   ],
+   "prio": 1,
+   "cooldown": 1,
+   "cond": "mood(x) >= 5",
+   "expr": "hilare",
+   "line": [
+    "{x} pleure de rire.",
+    "{x} rit si fort qu'{x|il|elle} s'étouffe avec un biscuit.",
+    "{x} : « Arrête, j'ai mal aux côtes ! »",
+    "{x} tape sur la table en riant. La table n'a rien demandé."
+   ]
+  },
+  {
+   "key": "generic_mensonge",
+   "on": [
+    "mensonge"
+   ],
+   "prio": 1,
+   "cooldown": 1,
+   "cond": "tag(x, 'detecte_mensonge') || stat(x, 'intelligence') >= 8",
+   "expr": "mefiant",
+   "effects": "rel(x, hero) -= 1",
+   "line": [
+    "{x} plisse les yeux. « Hmm. »",
+    "{x} : « Ton histoire tient debout. Comme une chaise à deux pieds. »",
+    "{x} ne dit rien, mais range ses biscuits un peu plus loin de toi."
+   ]
+  },
+  {
+   "key": "generic_surprise",
+   "on": [
+    "mystere",
+    "secret",
+    "espoir"
+   ],
+   "prio": 1,
+   "cooldown": 1,
+   "cond": "mood(x) >= 3",
+   "expr": "surpris",
+   "line": [
+    "{x} : « Attends… QUOI ? »",
+    "{x} en lâche sa tasse. Heureusement, elle était vide. Comme toutes les tasses.",
+    "{x} : « Je ne m'attendais pas à ça. Personne ne s'attendait à ça. »",
+    "{x} reste bouche bée. C'est rare. Profitez-en."
+   ]
+  },
+  {
+   "key": "generic_tristesse",
+   "on": [
+    "sacrifice",
+    "triste",
+    "perte"
+   ],
+   "prio": 1,
+   "cooldown": 2,
+   "expr": "triste",
+   "line": [
+    "{x} soupire longuement. Le bunker soupire avec {x|lui|elle}.",
+    "{x} : « On n'avait pas vraiment le choix, hein ? »",
+    "{x} regarde ses chaussures. Elles ne répondent pas."
+   ]
+  },
+  {
+   "key": "abou_mange",
+   "who": "abou",
+   "on": [
+    "nourriture",
+    "fete",
+    "faim"
+   ],
+   "prio": 2,
+   "cooldown": 2,
+   "expr": "heureux",
+   "effects": "attr(x, \"faim\") -= 1; sfx(\"whine\")",
+   "line": [
+    "Abou s'assoit, très droit, en fixant ton assiette. Il ne dit rien. Il n'en a pas besoin.",
+    "Abou pose une patte sur ton genou. Puis l'autre. Puis le reste du chien.",
+    "Abou attrape une miette au vol. Le bunker applaudit l'exploit.",
+    "Abou soupire bruyamment sous la table. Le soupir d'un chien affamé depuis… vingt minutes."
+   ]
+  },
+  {
+   "key": "abou_peur",
+   "who": "abou",
+   "on": [
+    "danger",
+    "crise",
+    "alarme",
+    "intrusion"
+   ],
+   "prio": 2,
+   "cooldown": 2,
+   "expr": "panique",
+   "line": [
+    "Abou se cache sous le lit le plus proche. Seules ses oreilles dépassent.",
+    "Abou gémit et se colle contre les jambes de {hero}.",
+    "Abou aboie très fort contre la porte. Puis va se cacher. Il a fait sa part."
+   ]
+  },
+  {
+   "key": "abou_monstre",
+   "who": "abou",
+   "on": [
+    "monstre"
+   ],
+   "prio": 3,
+   "cooldown": 2,
+   "expr": "furieux",
+   "effects": "sfx(\"bark\")",
+   "line": [
+    "Abou grogne, le poil hérissé, en direction des conduits.",
+    "Abou aboie comme jamais. Il a senti quelque chose que les humains ne sentent pas.",
+    "Abou se place devant la famille, tremblant mais héroïque."
+   ]
+  },
+  {
+   "key": "abou_joie",
+   "who": "abou",
+   "on": [
+    "bienveillant",
+    "partage",
+    "amitie"
+   ],
+   "prio": 1,
+   "cooldown": 2,
+   "expr": "hilare",
+   "line": [
+    "Abou remue la queue si fort que tout son arrière-train suit.",
+    "Abou lèche la main de {hero}. Approbation canine officielle.",
+    "Abou fait le tour de la pièce en courant, oreilles au vent. Il est content. Pourquoi ? Personne ne sait."
+   ]
+  },
+  {
+   "key": "jadis_repete_reac",
+   "who": "jadis",
+   "on": [
+    "accusation",
+    "rumeur",
+    "secret",
+    "conflit",
+    "mensonge"
+   ],
+   "prio": 3,
+   "cooldown": 2,
+   "expr": "hilare",
+   "effects": "sfx(\"chirp\")",
+   "line": [
+    "Jadis bat des ailes et répète : {echo} Silence gêné.",
+    "« Cuicui ! » Jadis imite {echo_qui} à la perfection : {echo} Ce n'était vraiment pas le moment.",
+    "Jadis tourne la tête et déclare : « MENTEUR ! Cuicui ! » Personne ne sait à qui elle parle. Tout le monde se sent visé."
+   ]
+  },
+  {
+   "key": "jadis_fete",
+   "who": "jadis",
+   "on": [
+    "fete",
+    "humour",
+    "noel"
+   ],
+   "prio": 2,
+   "cooldown": 2,
+   "expr": "hilare",
+   "effects": "sfx(\"chirp\")",
+   "line": [
+    "Jadis siffle un air de fête. Faux, mais avec enthousiasme.",
+    "Jadis danse sur son perchoir en hochant la tête. La perruche a du rythme.",
+    "Jadis crie « APÉRO ! ». Jean-Pierre se réveille d'un coup."
+   ]
+  },
+  {
+   "key": "jadis_peur",
+   "who": "jadis",
+   "on": [
+    "danger",
+    "crise",
+    "monstre",
+    "bruit"
+   ],
+   "prio": 2,
+   "cooldown": 2,
+   "expr": "panique",
+   "line": [
+    "Jadis hérisse toutes ses plumes et crie « AU SECOURS ! » avec la voix de Marie.",
+    "Jadis se cache sous son aile. On l'entend murmurer « my boy… my boy… ».",
+    "Jadis imite une sirène d'alarme. Tout le monde panique encore plus."
+   ]
+  },
+  {
+   "key": "cont_reac_danger",
+   "who": "contamine",
+   "on": [
+    "danger",
+    "sortie",
+    "crise",
+    "intrusion"
+   ],
+   "prio": 2,
+   "cooldown": 2,
+   "expr": "panique",
+   "effects": "sfx(\"cough\")",
+   "line": [
+    "Le Contaminé met ses lunettes : « J'ai déjà vu ça. Dans le Nord. Ou dans un rêve. »",
+    "Le Contaminé tousse, ajuste son masque : « Restez calmes. Moi, je ne le suis pas, mais vous, restez calmes. »",
+    "« La dernière fois que j'ai vu ça, j'ai dû manger une chaussure. » Il ne précise pas laquelle."
+   ]
+  },
+  {
+   "key": "cont_reac_espoir",
+   "who": "contamine",
+   "on": [
+    "espoir",
+    "fete",
+    "partage"
+   ],
+   "prio": 1,
+   "cooldown": 2,
+   "expr": "hilare",
+   "line": [
+    "Le Contaminé a les larmes aux yeux : « Ça fait si longtemps que je n'avais pas vu des gens… gentils. »",
+    "Le Contaminé lève sa gourde : « À la famille ! » Il n'est pas de la famille. Personne ne le corrige."
+   ]
+  },
+  {
+   "key": "leonie_reac",
+   "who": "leonie",
+   "on": [
+    "mystere",
+    "science",
+    "monstre",
+    "champignons"
+   ],
+   "prio": 3,
+   "cooldown": 2,
+   "expr": "surpris",
+   "effects": "sfx(\"beep\")",
+   "line": [
+    "Léonie sort son carnet : « Fascinant. Je peux avoir un échantillon ? »",
+    "« J'ai une théorie », annonce Léonie. Tout le monde soupire. Elle en a toujours une.",
+    "Léonie ajuste ses lunettes : « Statistiquement, nous devrions tous être morts. Fascinant. »"
+   ]
+  },
+  {
+   "key": "leonie_reac_soin",
+   "who": "leonie",
+   "on": [
+    "soin",
+    "danger"
+   ],
+   "prio": 1,
+   "cooldown": 3,
+   "expr": "mefiant",
+   "line": [
+    "Léonie observe la scène : « Intéressant. Continuez, je prends des notes. » Ce n'est pas aidant.",
+    "« Pour info, j'ai un doctorat. Pas en médecine. Mais j'ai un doctorat. »"
+   ]
+  },
+  {
+   "key": "monstre_reac",
+   "who": "monstre",
+   "on": [
+    "nourriture",
+    "fete"
+   ],
+   "prio": 2,
+   "cooldown": 3,
+   "expr": "hilare",
+   "effects": "sfx(\"growl\")",
+   "line": [
+    "Gros Grrr sort la tête du conduit et renifle. Il a senti la nourriture. Il la sent toujours.",
+    "Un « Grrr…? » plein d'espoir monte de sous l'escalier.",
+    "Gros Grrr tape doucement le sol avec sa queue. C'est sa façon d'applaudir."
+   ]
+  }
+ ]
+}

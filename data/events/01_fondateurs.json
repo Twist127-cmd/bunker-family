@@ -1,0 +1,1791 @@
+{
+ "_doc": "Intrigues fondatrices : générateur, radio, guerre du pouvoir (+ élections), pièce interdite. Rôles affectés aux personnages réels éligibles.",
+ "events": [
+  {
+   "id": "cafe_disparu",
+   "title": "Le dernier café",
+   "cat": "main",
+   "prio": 1,
+   "once": true,
+   "dayMax": 1,
+   "bg": "cuisine",
+   "roles": {
+    "plaignant": {
+     "any": [
+      "martine",
+      "caroline",
+      "clement",
+      "valerie"
+     ],
+     "pick": "random"
+    },
+    "suspect": {
+     "cond": "tag(x,'fetard') || tag(x,'vendeur') || tag(x,'blagueur')",
+     "pick": "random"
+    }
+   },
+   "speaker": "plaignant",
+   "expr": "furieux",
+   "tags": [
+    "enquete",
+    "nourriture",
+    "ouverture"
+   ],
+   "text": [
+    "Premier matin. Le dernier paquet de café a disparu.",
+    "{plaignant} fixe tout le monde : « Personne ne sort d'ici tant que le coupable ne s'est pas dénoncé. » Personne ne peut sortir d'ici de toute façon."
+   ],
+   "choices": [
+    {
+     "label": "Lancer une enquête",
+     "effects": "set(\"cafe_disparu\"); schedule(\"cafe_piste\", 3); rel(plaignant, hero) += 2",
+     "text": "Tu sors un carnet. Tout le monde se sent soudain très suspect.",
+     "expr": "mefiant",
+     "tags": [
+      "enquete"
+     ]
+    },
+    {
+     "label": "« On s'en passera. Sobriété ! »",
+     "effects": "set(\"cafe_disparu\"); morale -= 4; rel(plaignant, hero) -= 2",
+     "text": "Un silence glacial. Quelqu'un murmure : « Le monde est fini, et en plus sans café. »",
+     "expr": "triste",
+     "tags": [
+      "egoiste"
+     ]
+    },
+    {
+     "label": "Accuser {suspect}, pour rire",
+     "effects": "set(\"cafe_disparu\"); morale += 3; rel(suspect, hero) -= 3; memory(suspect, hero, \"accusation\"); schedule(\"cafe_piste\", 3)",
+     "text": "Tout le monde rit. Sauf {suspect}, qui note ton nom quelque part.",
+     "speaker": "suspect",
+     "expr": "mefiant",
+     "tags": [
+      "accusation",
+      "humour"
+     ]
+    }
+   ],
+   "weight": 10
+  },
+  {
+   "id": "cafe_piste",
+   "title": "La piste du café",
+   "cat": "main",
+   "scheduledOnly": true,
+   "prio": 2,
+   "once": true,
+   "bg": "reserve",
+   "roles": {
+    "coupable": {
+     "any": [
+      "sacha",
+      "pierre",
+      "louis",
+      "jean_pierre"
+     ],
+     "pick": "random"
+    }
+   },
+   "speaker": "coupable",
+   "expr": "mefiant",
+   "tags": [
+    "enquete"
+   ],
+   "text": [
+    "Une odeur trahit tout : derrière le chauffe-eau, {coupable} sirote un café en cachette.",
+    "« Quoi ? C'est… de la tisane. Très foncée. Très caféinée. »"
+   ],
+   "choices": [
+    {
+     "label": "Le dénoncer devant tout le monde",
+     "effects": "set(\"cafe_retrouve\"); morale += 4; rel(coupable, hero) -= 3; memory(coupable, hero, \"humiliation\")",
+     "text": "Le café est rendu à la communauté. {coupable} est conspué une matinée entière.",
+     "expr": "triste",
+     "tags": [
+      "autoritaire",
+      "justice"
+     ]
+    },
+    {
+     "label": "Négocier en privé (une tasse par jour)",
+     "effects": "set(\"cafe_retrouve\"); secret(\"cafe_coupable\"); rel(coupable, hero) += 3",
+     "text": "Marché conclu. Tu sais un secret, et tu as du café. La vie est belle.",
+     "expr": "heureux",
+     "tags": [
+      "mensonge"
+     ]
+    },
+    {
+     "label": "Laisser tomber",
+     "effects": "rel(coupable, hero) += 1",
+     "text": "{coupable} t'adresse un clin d'œil reconnaissant. Le café ne reviendra pas.",
+     "expr": "heureux"
+    }
+   ]
+  },
+  {
+   "id": "gen_tousse",
+   "title": "Le générateur tousse",
+   "cat": "main",
+   "arc": "generateur",
+   "prio": 2,
+   "once": true,
+   "dayMin": 2,
+   "bg": "generateur",
+   "sfx": "weird",
+   "cond": "arc(\"generateur\") == 0",
+   "roles": {
+    "fixer": {
+     "cond": "stat(x,'bricolage') >= 6",
+     "pick": "max:bricolage"
+    }
+   },
+   "speaker": "fixer",
+   "expr": "mefiant",
+   "tags": [
+    "panne",
+    "technique"
+   ],
+   "text": [
+    [
+     "Le générateur fait « teuf… teuf… pfff ». Les lampes clignotent.",
+     "Les lumières baissent, remontent, rebaissent. Le générateur émet un « blorp » qui ne présage rien de bon.",
+     "Un nuage de fumée grise sort du générateur, accompagné d'une odeur de toast brûlé. Les lampes vacillent."
+    ],
+    "{fixer} remonte déjà ses manches : « Laissez-moi faire, je connais ce modèle. » {fixer} ne connaît pas ce modèle."
+   ],
+   "choices": [
+    {
+     "label": "Laisser {fixer} réparer",
+     "check": {
+      "who": "fixer",
+      "stat": "bricolage",
+      "dc": 6
+     },
+     "effects": "arc(\"generateur\") = 1",
+     "success": {
+      "text": "Deux coups de clé, un juron : ça ronronne. Énergie +15.",
+      "effects": "energy += 15; rel(fixer, hero) += 2",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Ça ronronne… trente secondes. Puis une odeur de brûlé. Ça reviendra.",
+      "effects": "energy -= 5; schedule(\"gen_panne\", 3)",
+      "expr": "panique"
+     },
+     "tags": [
+      "reparation",
+      "confiance"
+     ]
+    },
+    {
+     "label": "Réparer toi-même",
+     "check": {
+      "who": "hero",
+      "stat": "bricolage",
+      "dc": 6
+     },
+     "effects": "arc(\"generateur\") = 1; rel(fixer, hero) -= 1",
+     "success": {
+      "text": "Tu as tout compris. Enfin, presque. Mais ça marche ! Énergie +15.",
+      "effects": "energy += 15; relAll(hero, 1)",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Tu as compris l'essentiel : il ne fallait pas toucher ce fil-là. Ça reviendra.",
+      "effects": "energy -= 8; schedule(\"gen_panne\", 2)",
+      "expr": "panique"
+     },
+     "tags": [
+      "reparation"
+     ]
+    },
+    {
+     "label": "Réparer sans pièce",
+     "skill": [
+      "repair",
+      "repair_big",
+      "repair_small"
+     ],
+     "effects": "arc(\"generateur\") = 1; energy += 20; relAll(hero, 1)",
+     "text": "Ta compétence fait des merveilles : le générateur ronronne comme un chat repu. Énergie +20.",
+     "expr": "heureux",
+     "tags": [
+      "reparation"
+     ]
+    },
+    {
+     "label": "Couper la lumière la nuit",
+     "effects": "arc(\"generateur\") = 1; set(\"rationnement_elec\"); morale -= 5; energy += 6",
+     "text": "Le couvre-feu électrique est décrété. On se cogne partout, mais on économise.",
+     "expr": "triste",
+     "tags": [
+      "autoritaire",
+      "economie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gen_duel",
+   "title": "Duel de bricoleurs",
+   "cat": "main",
+   "arc": "generateur",
+   "once": true,
+   "dayMin": 5,
+   "bg": "generateur",
+   "cond": "arc(\"generateur\") >= 1",
+   "roles": {
+    "a": {
+     "cond": "tag(x,'bricoleur') || tag(x,'mecano')",
+     "pick": "max:bricolage"
+    },
+    "b": {
+     "cond": "(tag(x,'bricoleur') || tag(x,'mecano') || tag(x,'metal')) && x != a",
+     "pick": "max:bricolage"
+    }
+   },
+   "speaker": "a",
+   "expr": "furieux",
+   "tags": [
+    "conflit",
+    "technique"
+   ],
+   "text": [
+    [
+     "Devant le générateur, {a} et {b} se disputent une clé à molette.",
+     "Au pied du générateur, {a} et {b} s'invectivent, une clé à molette dans chaque main.",
+     "{a} accuse {b} d'avoir déréglé le générateur. {b} accuse {a} de l'avoir « amélioré »."
+    ],
+    "« C'est MA méthode. » — « Ta méthode a cassé trois lampes. » Il faut un responsable technique."
+   ],
+   "choices": [
+    {
+     "label": "Nommer {a}",
+     "effects": "arc(\"generateur\") = 2; rel(a, hero) += 3; rel(b, hero) -= 3; memory(b, hero, \"vexe\"); counter(\"gen_qualite\") += stat(a, 'bricolage') - 5",
+     "text": "{a} prend les commandes. {b} boude à côté, une clé à la main.",
+     "expr": "heureux",
+     "tags": [
+      "choix_camp"
+     ]
+    },
+    {
+     "label": "Nommer {b}",
+     "effects": "arc(\"generateur\") = 2; rel(b, hero) += 3; rel(a, hero) -= 3; memory(a, hero, \"vexe\"); counter(\"gen_qualite\") += stat(b, 'bricolage') - 5",
+     "text": "{b} jubile. {a} annonce qu'il ne fera « plus rien ». Il tient deux heures.",
+     "speaker": "b",
+     "expr": "heureux",
+     "tags": [
+      "choix_camp"
+     ]
+    },
+    {
+     "label": "Les obliger à travailler ensemble",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 6
+     },
+     "effects": "arc(\"generateur\") = 2",
+     "success": {
+      "text": "Miracle : ils finissent par rigoler. Le générateur n'a jamais été aussi bien réglé.",
+      "effects": "relm(a, b) += 3; energy += 10; counter(\"gen_qualite\") += 3",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Ils démontent chacun la moitié du générateur. Puis vont dormir.",
+      "effects": "energy -= 10; relm(a, b) -= 2; schedule(\"gen_panne\", 3)",
+      "expr": "furieux"
+     },
+     "tags": [
+      "diplomatie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gen_panne",
+   "title": "Panne majeure",
+   "cat": "crisis",
+   "arc": "generateur",
+   "prio": 3,
+   "cooldown": 4,
+   "bg": "generateur",
+   "sfx": "alarm",
+   "cond": "energy < 22 || pending(\"gen_panne\") == 0 && flag(\"panne_active\")",
+   "roles": {
+    "fixer": {
+     "cond": "stat(x,'bricolage') >= 5",
+     "pick": "max:bricolage",
+     "optional": true
+    },
+    "peureux": {
+     "cond": "tag(x,'dramatique') || tag(x,'horreur') || tag(x,'ado')",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "peureux",
+   "expr": "panique",
+   "tags": [
+    "panne",
+    "crise"
+   ],
+   "text": [
+    [
+     "CLAC. Noir total. Le générateur s'arrête net.",
+     "Un bruit de casserole qui tombe dans un puits, puis plus rien : le générateur vient de rendre l'âme. Encore.",
+     "Les lampes clignotent trois fois, comme un dernier au revoir. Puis le noir.",
+     "Le générateur tousse, crache, hoquette… et se tait. Le silence est assourdissant."
+    ],
+    [
+     "Dans l'obscurité, une voix : « Dans les films, c'est là que le premier meurt. »",
+     "Quelqu'un allume une lampe de poche sous son menton. Personne ne rit.",
+     "On entend {peureux?quelqu'un} murmurer : « Je n'ai pas peur du noir. J'ai peur de ce qu'il y a dedans. »"
+    ]
+   ],
+   "choices": [
+    {
+     "label": "Tout le monde aide à relancer",
+     "check": {
+      "who": "hero",
+      "stat": "bricolage",
+      "dc": 5,
+      "bonus": 10
+     },
+     "effects": "set(\"panne_active\"); arc(\"generateur\") = max(arc(\"generateur\"), 3)",
+     "success": {
+      "text": "À dix mains, on y arrive. Énergie +18. Le bunker applaudit.",
+      "effects": "energy += 18; morale += 4; unset(\"panne_active\")",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Ça repart à moitié. Les lampes font la gueule.",
+      "effects": "energy += 6; morale -= 4",
+      "expr": "triste"
+     },
+     "tags": [
+      "reparation",
+      "collectif"
+     ]
+    },
+    {
+     "label": "Confier ça à {fixer}",
+     "cond": "bound(fixer)",
+     "check": {
+      "who": "fixer",
+      "stat": "bricolage",
+      "dc": 6
+     },
+     "effects": "arc(\"generateur\") = max(arc(\"generateur\"), 3)",
+     "success": {
+      "text": "{fixer} plonge dans la machine. Énergie +22. Héroïque.",
+      "effects": "energy += 22; rel(fixer, hero) += 2; unset(\"panne_active\")",
+      "expr": "heureux",
+      "speaker": "fixer"
+     },
+     "fail": {
+      "text": "{fixer} ressort couvert de suie : « C'est pire, mais c'est normal. »",
+      "effects": "energy += 4; security -= 5; set(\"panne_active\")",
+      "expr": "panique",
+      "speaker": "fixer"
+     },
+     "tags": [
+      "reparation",
+      "confiance"
+     ]
+    },
+    {
+     "label": "Réparer sans pièce",
+     "skill": [
+      "repair",
+      "repair_big"
+     ],
+     "effects": "energy += 25; unset(\"panne_active\"); morale += 3",
+     "text": "Personne ne sait comment tu as fait. Toi non plus. Mais la lumière revient.",
+     "expr": "heureux",
+     "tags": [
+      "reparation"
+     ]
+    },
+    {
+     "label": "Utiliser les pièces détachées",
+     "cond": "item(\"pieces\") > 0",
+     "effects": "item(\"pieces\") -= 1; energy += 28; unset(\"panne_active\")",
+     "text": "Le carton de pièces sauve la situation. Énergie +28.",
+     "expr": "heureux",
+     "tags": [
+      "reparation"
+     ]
+    },
+    {
+     "label": "Attendre à la bougie",
+     "effects": "morale -= 8; security -= 6; set(\"panne_active\")",
+     "text": "On raconte des histoires de fantômes. Mauvaise idée. Très mauvaise idée.",
+     "expr": "panique",
+     "tags": [
+      "passif"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gen_dernier_souffle",
+   "title": "Le dernier souffle",
+   "cat": "main",
+   "arc": "generateur",
+   "prio": 2,
+   "once": true,
+   "dayMin": 16,
+   "bg": "generateur",
+   "sfx": "alarm",
+   "cond": "arc(\"generateur\") >= 2",
+   "roles": {
+    "fixer": {
+     "cond": "stat(x,'bricolage') >= 5",
+     "pick": "max:bricolage",
+     "optional": true
+    }
+   },
+   "speaker": "fixer",
+   "expr": "triste",
+   "tags": [
+    "panne",
+    "sacrifice"
+   ],
+   "text": [
+    "Le générateur est à bout. Il faut cannibaliser une autre machine pour le sauver.",
+    "{fixer} soupire : « Le chauffage, le frigo ou la radio. Choisissez. »"
+   ],
+   "choices": [
+    {
+     "label": "Sacrifier le chauffage",
+     "effects": "arc(\"generateur\") = 4; energy += 25; morale -= 8; set(\"sans_chauffage\")",
+     "text": "Il fait froid. Tout le monde dort avec trois pulls. Mais la lumière reste.",
+     "expr": "triste",
+     "tags": [
+      "sacrifice"
+     ]
+    },
+    {
+     "label": "Sacrifier le frigo",
+     "effects": "arc(\"generateur\") = 4; energy += 25; food -= 12",
+     "text": "On mange tout ce qui risquait de tourner. Indigestion collective, énergie +25.",
+     "expr": "panique",
+     "tags": [
+      "sacrifice",
+      "nourriture"
+     ]
+    },
+    {
+     "label": "Sacrifier la radio",
+     "cond": "arc(\"radio\") < 4",
+     "effects": "arc(\"generateur\") = 4; energy += 30; arc(\"radio\") = 9; set(\"radio_detruite\")",
+     "text": "Plus de radio. Plus de nouvelles du dehors. Mais une lumière franche et stable.",
+     "expr": "triste",
+     "tags": [
+      "sacrifice",
+      "radio"
+     ]
+    },
+    {
+     "label": "Tenter une réparation de génie",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 8
+     },
+     "effects": "arc(\"generateur\") = 4",
+     "success": {
+      "text": "Une idée folle, un bout de fil, et le générateur repart pour cent ans.",
+      "effects": "energy += 35; morale += 6",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "L'idée était folle. Juste folle. Énergie −10.",
+      "effects": "energy -= 10; morale -= 4",
+      "expr": "panique"
+     },
+     "tags": [
+      "risque"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bruit_inquietant",
+   "title": "Blonk… blonk… fiiii",
+   "cat": "main",
+   "scheduledOnly": true,
+   "scheduledBy": "skill:repair (core/skills.js)",
+   "prio": 2,
+   "bg": "generateur",
+   "sfx": "weird",
+   "roles": {
+    "curieux": {
+     "cond": "tag(x,'curieuse') || tag(x,'horreur') || tag(x,'dramatique')",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "curieux",
+   "expr": "panique",
+   "tags": [
+    "panne",
+    "mystere"
+   ],
+   "text": [
+    "La machine réparée la dernière fois émet un bruit nouveau. Un bruit… vivant ?",
+    "« Ça respire. Je vous jure que ça respire. »"
+   ],
+   "choices": [
+    {
+     "label": "Taper dessus (méthode ancestrale)",
+     "check": {
+      "who": "hero",
+      "stat": "chance",
+      "dc": 5
+     },
+     "success": {
+      "text": "BONG. Le bruit s'arrête. La science, c'est surfait.",
+      "effects": "morale += 3",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "BONG. Le bruit s'arrête. L'énergie aussi.",
+      "effects": "energy -= 12; set(\"panne_active\")",
+      "expr": "panique"
+     },
+     "tags": [
+      "humour"
+     ]
+    },
+    {
+     "label": "Démonter proprement",
+     "effects": "energy -= 4; morale += 2",
+     "text": "Un mulot avait élu domicile dans le ventilateur. Il est relogé dans une boîte à chaussures.",
+     "expr": "surpris",
+     "tags": [
+      "technique"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "radio_gresille",
+   "title": "La radio grésille",
+   "cat": "main",
+   "arc": "radio",
+   "prio": 1,
+   "once": true,
+   "dayMin": 3,
+   "bg": "radio",
+   "sfx": "radio",
+   "roles": {
+    "papi": {
+     "any": [
+      "jean_pierre"
+     ],
+     "optional": true
+    },
+    "geek": {
+     "cond": "tag(x,'informaticien') || tag(x,'techno') || tag(x,'inventeur')",
+     "pick": "max:intelligence",
+     "optional": true
+    }
+   },
+   "speaker": "papi",
+   "expr": "heureux",
+   "tags": [
+    "radio",
+    "mystere"
+   ],
+   "text": [
+    [
+     "Une vieille radio militaire crachote dans un coin : « …KRRR… tous… KRRR… rassemblement… »",
+     "Un bruit de friture sort d'une caisse oubliée : une radio militaire, qui capte des bribes de voix.",
+     "Dans un coin poussiéreux, une vieille radio s'allume toute seule : « …KZZ… survivants… KZZ… »"
+    ],
+    "{papi?Quelqu'un} s'illumine : « HEIN ? Un apéritif général ? J'arrive ! »"
+   ],
+   "choices": [
+    {
+     "label": "Confier la radio à {geek}",
+     "cond": "bound(geek)",
+     "check": {
+      "who": "geek",
+      "stat": "intelligence",
+      "dc": 6
+     },
+     "effects": "arc(\"radio\") = 1",
+     "success": {
+      "text": "{geek} règle les fréquences. Le signal devient presque clair.",
+      "effects": "arc(\"radio\") = 2; rel(geek, hero) += 2; schedule(\"radio_messages\", 2)",
+      "expr": "heureux",
+      "speaker": "geek"
+     },
+     "fail": {
+      "text": "{geek} capte uniquement une émission de cuisine. En boucle.",
+      "effects": "schedule(\"radio_gratin\", 2)",
+      "expr": "triste",
+      "speaker": "geek"
+     },
+     "tags": [
+      "technique",
+      "confiance"
+     ]
+    },
+    {
+     "label": "Bricoler l'antenne toi-même",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 7
+     },
+     "effects": "arc(\"radio\") = 1; energy -= 3",
+     "success": {
+      "text": "Un cintre, du scotch, et la voix devient audible.",
+      "effects": "arc(\"radio\") = 2; schedule(\"radio_messages\", 2)",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Le cintre capte surtout tes cheveux. Radio Gratin FM, en boucle.",
+      "effects": "schedule(\"radio_gratin\", 2)",
+      "expr": "triste"
+     },
+     "tags": [
+      "technique"
+     ]
+    },
+    {
+     "label": "Ranger la radio, ça fait peur",
+     "effects": "morale += 2; schedule(\"radio_relance\", 5)",
+     "text": "Le silence revient. Rassurant. Pour l'instant.",
+     "expr": "neutre",
+     "tags": [
+      "passif"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "radio_relance",
+   "title": "La radio se rallume toute seule",
+   "cat": "main",
+   "arc": "radio",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "radio",
+   "sfx": "radio",
+   "roles": {},
+   "tags": [
+    "radio",
+    "mystere"
+   ],
+   "text": [
+    "3 h du matin. La radio rangée dans le placard se met à parler toute seule.",
+    "« …si vous m'entendez… répondez… »"
+   ],
+   "choices": [
+    {
+     "label": "La ressortir",
+     "effects": "arc(\"radio\") = 2; schedule(\"radio_messages\", 1)",
+     "text": "Bon. On ne peut pas fuir le destin. Ni les radios hantées.",
+     "expr": "panique"
+    },
+    {
+     "label": "Retirer les piles",
+     "effects": "arc(\"radio\") = 9; morale -= 3",
+     "text": "Plus de voix. Plus de nouvelles. Tu dors très mal.",
+     "expr": "triste"
+    }
+   ]
+  },
+  {
+   "id": "radio_gratin",
+   "title": "Radio Gratin FM",
+   "cat": "main",
+   "arc": "radio",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "radio",
+   "sfx": "radio",
+   "speaker": "cheffe",
+   "expr": "hilare",
+   "tags": [
+    "radio",
+    "humour",
+    "nourriture"
+   ],
+   "text": [
+    "La seule station captée : « Radio Gratin FM, la fréquence de la béchamel ».",
+    "{cheffe?Quelqu'un} note déjà les recettes. Le bunker n'a jamais aussi bien mangé en théorie."
+   ],
+   "choices": [
+    {
+     "label": "Écouter jusqu'au bout",
+     "effects": "morale += 6; secret(\"radio_gratin\"); arc(\"radio\") = 2; schedule(\"radio_messages\", 3)",
+     "text": "À la fin de l'émission, une voix chuchote une fréquence. Intéressant…",
+     "expr": "surpris",
+     "tags": [
+      "radio"
+     ]
+    },
+    {
+     "label": "Changer de fréquence",
+     "check": {
+      "who": "hero",
+      "stat": "chance",
+      "dc": 6
+     },
+     "success": {
+      "text": "Un vrai signal ! Des gens, dehors, qui parlent.",
+      "effects": "arc(\"radio\") = 2; schedule(\"radio_messages\", 1)",
+      "expr": "surpris"
+     },
+     "fail": {
+      "text": "Radio Gratin, encore. Ils font une spéciale tartiflette.",
+      "effects": "morale += 2",
+      "expr": "hilare"
+     }
+    }
+   ],
+   "roles": {
+    "cheffe": {
+     "any": [
+      "martine",
+      "nathalie",
+      "valerie"
+     ],
+     "optional": true,
+     "pick": "random"
+    }
+   }
+  },
+  {
+   "id": "radio_messages",
+   "title": "Messages contradictoires",
+   "cat": "main",
+   "arc": "radio",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "radio",
+   "sfx": "radio",
+   "roles": {
+    "sceptique": {
+     "cond": "tag(x,'detecte_mensonge') || tag(x,'calcul') || stat(x,'intelligence') >= 7",
+     "pick": "max:intelligence",
+     "optional": true
+    },
+    "naif": {
+     "cond": "tag(x,'confiante') || tag(x,'casse_cou') || tag(x,'presse')",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "sceptique",
+   "expr": "mefiant",
+   "tags": [
+    "radio",
+    "mystere"
+   ],
+   "text": [
+    "Deux voix se disputent la fréquence. L'une : « Restez cachés, la surface est dangereuse. »",
+    "L'autre : « Rendez-vous au pont, un convoi vous attend ! » {naif} met déjà son manteau. {sceptique} fronce les sourcils."
+   ],
+   "choices": [
+    {
+     "label": "Croire au convoi",
+     "effects": "arc(\"radio\") = 3; set(\"croit_convoi\"); morale += 6; schedule(\"radio_faux_secours\", 4)",
+     "text": "L'espoir revient dans le bunker. Peut-être un peu trop vite.",
+     "expr": "heureux",
+     "tags": [
+      "espoir",
+      "risque"
+     ]
+    },
+    {
+     "label": "Écouter {sceptique}",
+     "cond": "bound(sceptique)",
+     "effects": "arc(\"radio\") = 3; rel(sceptique, hero) += 2; schedule(\"radio_coordonnees\", 5)",
+     "text": "{sceptique} remarque que la voix du convoi lit un texte… avec des fautes de frappe. On attend.",
+     "expr": "mefiant",
+     "speaker": "sceptique",
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Répondre aux deux",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 7
+     },
+     "effects": "arc(\"radio\") = 3; energy -= 6",
+     "success": {
+      "text": "La première voix répond : elle est militaire, et note votre position.",
+      "effects": "set(\"contact_militaire\"); schedule(\"radio_coordonnees\", 3)",
+      "expr": "surpris"
+     },
+     "fail": {
+      "text": "Les deux voix se taisent. Bravo. Tu as vexé l'apocalypse.",
+      "effects": "morale -= 3; schedule(\"radio_coordonnees\", 6)",
+      "expr": "triste"
+     },
+     "tags": [
+      "risque",
+      "radio"
+     ]
+    },
+    {
+     "label": "Analyser les deux voix",
+     "skill": "audit",
+     "effects": "arc(\"radio\") = 3; schedule(\"radio_coordonnees\", 3); secret(\"faux_secours\")",
+     "text": "Tu compares les horaires, les fautes, les silences : la voix du « convoi » ment. L'autre est sincère.",
+     "expr": "mefiant",
+     "tags": [
+      "enquete"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "radio_faux_secours",
+   "title": "Le convoi",
+   "cat": "main",
+   "arc": "radio",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "sas",
+   "sfx": "door",
+   "roles": {
+    "naif": {
+     "cond": "tag(x,'confiante') || tag(x,'casse_cou') || tag(x,'presse') || tag(x,'sociable')",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "naif",
+   "expr": "panique",
+   "tags": [
+    "radio",
+    "danger",
+    "inconnu"
+   ],
+   "text": [
+    "Des coups contre la porte. « On est le convoi ! Ouvrez, on a des cadeaux ! »",
+    "Par la fente, tu vois surtout des sacs vides et des sourires inquiétants."
+   ],
+   "choices": [
+    {
+     "label": "Ne pas ouvrir",
+     "effects": "secret(\"faux_secours\"); security += 4; morale -= 3; schedule(\"radio_coordonnees\", 3)",
+     "text": "Ils repartent en jurant. Le vrai message était donc l'autre…",
+     "expr": "mefiant",
+     "tags": [
+      "prudence"
+     ]
+    },
+    {
+     "label": "Ouvrir quand même",
+     "effects": "secret(\"faux_secours\"); food -= 15; water -= 10; security -= 15; injure(naif, 3)",
+     "text": "Pillage express. {naif} prend un coup en voulant les retenir. La leçon coûte cher.",
+     "expr": "panique",
+     "tags": [
+      "risque",
+      "danger"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "radio_coordonnees",
+   "title": "Les coordonnées",
+   "cat": "main",
+   "arc": "radio",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "dayMin": 12,
+   "bg": "radio",
+   "sfx": "radio",
+   "expire": "schedule(\"radio_coordonnees_tard\", 2)",
+   "roles": {
+    "geek": {
+     "cond": "tag(x,'informaticien') || tag(x,'techno') || tag(x,'inventeur') || tag(x,'calcul')",
+     "pick": "max:intelligence",
+     "optional": true
+    }
+   },
+   "speaker": "geek",
+   "expr": "surpris",
+   "tags": [
+    "radio",
+    "espoir"
+   ],
+   "text": [
+    "Un vrai message, enfin : « Hélicoptère de ravitaillement. Émettez votre position cinq jours. »",
+    "Émettre demande beaucoup d'énergie. Et ça peut attirer d'autres oreilles."
+   ],
+   "choices": [
+    {
+     "label": "Émettre (énergie −20)",
+     "req": "energy >= 20",
+     "reqText": "Énergie insuffisante (20)",
+     "effects": "energy -= 20; arc(\"radio\") = 4; set(\"position_emise\"); schedule(\"radio_sauvetage\", 5)",
+     "text": "Le signal part. Maintenant, il faut tenir cinq jours.",
+     "expr": "heureux",
+     "tags": [
+      "espoir",
+      "risque"
+     ]
+    },
+    {
+     "label": "Émettre en morse, discrètement",
+     "cond": "bound(geek)",
+     "check": {
+      "who": "geek",
+      "stat": "intelligence",
+      "dc": 7
+     },
+     "effects": "energy -= 8; arc(\"radio\") = 4",
+     "success": {
+      "text": "{geek} tapote toute la nuit. Message reçu, et personne d'autre n'a compris.",
+      "effects": "set(\"position_emise\"); set(\"emission_discrete\"); schedule(\"radio_sauvetage\", 5)",
+      "expr": "heureux",
+      "speaker": "geek"
+     },
+     "fail": {
+      "text": "{geek} a envoyé « SOS » … ou peut-être « SOUPE ». On verra.",
+      "effects": "set(\"position_emise\"); schedule(\"radio_sauvetage\", 7)",
+      "expr": "panique",
+      "speaker": "geek"
+     },
+     "tags": [
+      "technique"
+     ]
+    },
+    {
+     "label": "Ne rien émettre",
+     "effects": "arc(\"radio\") = 9; morale -= 4",
+     "text": "On reste invisibles. En sécurité. Et seuls.",
+     "expr": "triste",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "radio_coordonnees_tard",
+   "title": "Dernier appel radio",
+   "cat": "main",
+   "arc": "radio",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "radio",
+   "roles": {},
+   "tags": [
+    "radio"
+   ],
+   "text": [
+    "La voix revient, plus faible : « Dernier passage de l'hélicoptère dans six jours. Émettez maintenant. »"
+   ],
+   "choices": [
+    {
+     "label": "Émettre (énergie −15)",
+     "req": "energy >= 15",
+     "reqText": "Énergie insuffisante (15)",
+     "effects": "energy -= 15; arc(\"radio\") = 4; set(\"position_emise\"); schedule(\"radio_sauvetage\", 6)",
+     "text": "Signal envoyé. Croisons les doigts.",
+     "expr": "heureux"
+    },
+    {
+     "label": "Tant pis",
+     "effects": "arc(\"radio\") = 9",
+     "text": "La radio se tait pour de bon.",
+     "expr": "triste"
+    }
+   ]
+  },
+  {
+   "id": "radio_sauvetage",
+   "title": "Un bruit de pales",
+   "cat": "main",
+   "arc": "radio",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 4,
+   "bg": "toit",
+   "sfx": "rescue",
+   "roles": {
+    "guetteur": {
+     "cond": "tag(x,'rapide') || tag(x,'casse_cou') || tag(x,'sportif')",
+     "pick": "max:physique",
+     "optional": true
+    }
+   },
+   "speaker": "guetteur",
+   "expr": "surpris",
+   "tags": [
+    "radio",
+    "espoir",
+    "sortie"
+   ],
+   "text": [
+    "Un vrombissement au-dessus du bunker. L'hélicoptère est là !",
+    "« Ils peuvent embarquer tout le monde, mais il faut sortir MAINTENANT. »"
+   ],
+   "choices": [
+    {
+     "label": "Évacuer tout le monde",
+     "req": "security >= 25 || flag(\"emission_discrete\")",
+     "reqText": "Trop dangereux : sécurité < 25",
+     "effects": "endGame(\"sauvetage_radio\")",
+     "text": "Un par un, la famille monte dans l'hélicoptère. Martine emporte sa casserole.",
+     "expr": "hilare",
+     "tags": [
+      "espoir"
+     ]
+    },
+    {
+     "label": "Envoyer {guetteur} parlementer",
+     "cond": "bound(guetteur)",
+     "check": {
+      "who": "guetteur",
+      "stat": "physique",
+      "dc": 6
+     },
+     "success": {
+      "text": "{guetteur} sécurise la zone. Tout le monde embarque !",
+      "effects": "endGame(\"sauvetage_radio\")",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "{guetteur} se fait mal en sautant. L'hélicoptère largue des vivres et repart.",
+      "effects": "injure(guetteur, 3); food += 25; water += 25; morale -= 6",
+      "expr": "panique"
+     },
+     "tags": [
+      "risque"
+     ]
+    },
+    {
+     "label": "Rester (on est bien ici)",
+     "effects": "food += 20; water += 20; morale -= 4; set(\"refus_sauvetage\")",
+     "text": "L'équipage largue des caisses de vivres et repart. Vous êtes fous, mais bien nourris.",
+     "expr": "surpris",
+     "tags": [
+      "passif"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pouvoir_qui_commande",
+   "title": "Qui commande ici ?",
+   "cat": "main",
+   "arc": "pouvoir",
+   "prio": 1,
+   "once": true,
+   "dayMin": 3,
+   "bg": "commune",
+   "roles": {
+    "orga": {
+     "any": [
+      "clement",
+      "martine",
+      "caroline",
+      "hatim"
+     ],
+     "pick": "random"
+    },
+    "rebelle": {
+     "cond": "tag(x,'insolente') || tag(x,'independante') || tag(x,'tetu')",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "orga",
+   "expr": "heureux",
+   "tags": [
+    "pouvoir",
+    "reunion"
+   ],
+   "text": [
+    [
+     "{orga} punaise un tableau sur le mur : « Plan de réorganisation du bunker, version 1. »",
+     "{orga} tape dans ses mains : « Il nous faut un responsable. Et un planning. Et un responsable du planning. »",
+     "Sur le mur de la salle commune, {orga} a affiché un organigramme. Son nom est en haut. En gros."
+    ],
+    "Il y a des flèches, des couleurs, et une réunion obligatoire à 7 h. {rebelle} lève déjà les yeux au ciel."
+   ],
+   "choices": [
+    {
+     "label": "Soutenir le plan de {orga}",
+     "effects": "arc(\"pouvoir\") = 1; rel(orga, hero) += 3; rel(rebelle, hero) -= 2; counter(\"efficacite\") += 2; morale -= 3; schedule(\"pouvoir_elections\", 4)",
+     "text": "Le bunker devient très organisé. Et très grognon.",
+     "expr": "heureux",
+     "tags": [
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Voter l'interdiction des réunions",
+     "effects": "arc(\"pouvoir\") = 1; rel(orga, hero) -= 4; memory(orga, hero, \"humiliation\"); morale += 5; schedule(\"pouvoir_elections\", 5)",
+     "text": "Adopté à l'unanimité moins une voix. {orga} range son tableau, très digne.",
+     "expr": "triste",
+     "tags": [
+      "liberte"
+     ]
+    },
+    {
+     "label": "Proposer de vraies élections",
+     "effects": "arc(\"pouvoir\") = 2; schedule(\"pouvoir_elections\", 2)",
+     "text": "Le mot « élections » fait briller des yeux. Beaucoup trop d'yeux.",
+     "expr": "surpris",
+     "tags": [
+      "vote"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pouvoir_elections",
+   "title": "Les élections du bunker",
+   "cat": "main",
+   "arc": "pouvoir",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "commune",
+   "sfx": "fanfare",
+   "roles": {
+    "c1": {
+     "cond": "tag(x,'autoritaire') || tag(x,'organisateur') || tag(x,'cheffe') || tag(x,'planificateur')",
+     "pick": "max:social"
+    },
+    "c2": {
+     "cond": "x != c1 && (tag(x,'persuasive') || tag(x,'motivateur') || tag(x,'rassembleur') || tag(x,'vendeur') || tag(x,'comptable'))",
+     "pick": "max:social"
+    }
+   },
+   "speaker": "c1",
+   "expr": "heureux",
+   "tags": [
+    "vote",
+    "pouvoir"
+   ],
+   "text": [
+    [
+     "Jour d'élection ! Deux bulletins faits main : {c1} et {c2}. Les affiches sont… créatives.",
+     "Le grand jour est arrivé. Une boîte à chaussures sert d'urne, et les bulletins sont des tickets de caisse. Candidats : {c1} et {c2}.",
+     "Élection au bunker ! Les affiches de campagne de {c1} et de {c2} couvrent le mur. L'une d'elles a déjà une moustache dessinée."
+    ],
+    "Chacun votera pour qui il apprécie le plus. Les rancunes comptent. Les promesses aussi."
+   ],
+   "choices": [
+    {
+     "label": "Te présenter toi aussi",
+     "effects": "arc(\"pouvoir\") = 3; counter(\"campagne\") += stat(hero, 'social') - 3; secret(\"campagne_absurde\"); election(hero, c1, c2)",
+     "text": "Ta campagne : « Plus de café, moins de réunions ». Le dépouillement commence…",
+     "expr": "heureux",
+     "tags": [
+      "vote",
+      "ambition"
+     ]
+    },
+    {
+     "label": "Soutenir {c1}",
+     "effects": "arc(\"pouvoir\") = 3; rel(c1, hero) += 3; relAll(c1, 1); election(c1, c2)",
+     "text": "Tu fais campagne pour {c1}. Le dépouillement commence…",
+     "expr": "heureux",
+     "tags": [
+      "vote"
+     ]
+    },
+    {
+     "label": "Soutenir {c2}",
+     "effects": "arc(\"pouvoir\") = 3; rel(c2, hero) += 3; relAll(c2, 1); election(c1, c2)",
+     "text": "Tu fais campagne pour {c2}. Le dépouillement commence…",
+     "expr": "heureux",
+     "speaker": "c2",
+     "tags": [
+      "vote"
+     ]
+    },
+    {
+     "label": "Faire campagne à coups de rumeurs",
+     "skill": "rumor",
+     "effects": "arc(\"pouvoir\") = 3; counter(\"campagne\") += 8; secret(\"campagne_absurde\"); election(hero, c1, c2)",
+     "text": "« On m'a dit que tes adversaires veulent supprimer le dessert… » Le dépouillement commence.",
+     "expr": "mefiant",
+     "tags": [
+      "rumeur",
+      "vote"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pouvoir_reglement",
+   "title": "Le nouveau règlement",
+   "cat": "main",
+   "arc": "pouvoir",
+   "prio": 2,
+   "once": true,
+   "bg": "commune",
+   "cond": "leader >= 0 && arc(\"pouvoir\") == 3 && seenAgo(\"pouvoir_elections\") >= 2",
+   "roles": {
+    "chef": {
+     "cond": "x == leader",
+     "allowHero": true
+    },
+    "rebelle": {
+     "cond": "tag(x,'insolente') || tag(x,'independante') || tag(x,'justice')",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "chef",
+   "expr": "heureux",
+   "tags": [
+    "pouvoir",
+    "autoritaire"
+   ],
+   "text": [
+    "Le chef {chef} affiche son règlement intérieur. Article 1 : le chef a raison.",
+    "Article 2 : {chef|il|elle} propose une règle selon ses goûts. Article 3 : voir article 1."
+   ],
+   "choices": [
+    {
+     "label": "Cuisine obligatoire selon Martine",
+     "cond": "is(chef, 'martine')",
+     "effects": "arc(\"pouvoir\") = 4; set(\"regle_cuisine\"); secret(\"constitution\"); food += 8; morale -= 4",
+     "text": "« Constitution du Bunker, article unique : on mange ce que Mémé dit. » Personne n'ose voter contre.",
+     "expr": "heureux",
+     "tags": [
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Accepter le règlement",
+     "effects": "arc(\"pouvoir\") = 4; counter(\"efficacite\") += 2; morale -= 3; security += 6; rel(rebelle, hero) -= 2",
+     "text": "L'ordre règne. Le désordre aussi, mais en silence.",
+     "expr": "neutre",
+     "tags": [
+      "autoritaire"
+     ]
+    },
+    {
+     "label": "Exiger un couvre-feu plus doux",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 6
+     },
+     "effects": "arc(\"pouvoir\") = 4",
+     "success": {
+      "text": "Le chef cède sur le couvre-feu. Tu passes pour un héros des libertés.",
+      "effects": "morale += 5; relAll(hero, 1)",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Le chef n'apprécie pas. Tu es nommé « responsable des toilettes ».",
+      "effects": "rel(chef, hero) -= 3; morale -= 2",
+      "expr": "triste"
+     },
+     "tags": [
+      "liberte"
+     ]
+    },
+    {
+     "label": "Refuser l'ordre idiot",
+     "skill": "defy",
+     "effects": "arc(\"pouvoir\") = 4; morale += 6; rel(chef, hero) -= 2; schedule(\"pouvoir_resistance\", 3)",
+     "text": "« Mais laissez-moi vivre ! » La résistance des couvertures est née.",
+     "expr": "mefiant",
+     "tags": [
+      "liberte",
+      "rebellion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pouvoir_resistance",
+   "title": "La résistance des couvertures",
+   "cat": "main",
+   "arc": "pouvoir",
+   "once": true,
+   "bg": "dortoir",
+   "cond": "leader >= 0 && arc(\"pouvoir\") >= 4 && (morale < 50 || pending(\"pouvoir_resistance\") == 0 && seenAgo(\"pouvoir_reglement\") >= 3)",
+   "roles": {
+    "meneur": {
+     "any": [
+      "lise",
+      "antonin",
+      "salome",
+      "louis",
+      "pierre"
+     ],
+     "pick": "random"
+    },
+    "chef": {
+     "cond": "x == leader",
+     "allowHero": true
+    }
+   },
+   "speaker": "meneur",
+   "expr": "mefiant",
+   "tags": [
+    "rebellion",
+    "pouvoir"
+   ],
+   "text": [
+    "Un fort en couvertures s'est dressé au fond du dortoir. Drapeau : une chaussette.",
+    "{meneur} : « On ne sortira pas tant que le chef ne lève pas le couvre-feu. Et on a des biscuits. »"
+   ],
+   "choices": [
+    {
+     "label": "Rejoindre la résistance",
+     "cond": "!isHero(chef)",
+     "effects": "rel(meneur, hero) += 3; rel(chef, hero) -= 4; counter(\"opposition\") += 2; schedule(\"pouvoir_coup\", 3)",
+     "text": "Tu rampes dans le fort. Il y fait chaud et ça sent le biscuit.",
+     "expr": "hilare",
+     "tags": [
+      "rebellion"
+     ]
+    },
+    {
+     "label": "Négocier la paix",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 6
+     },
+     "success": {
+      "text": "Couvre-feu assoupli contre la restitution des biscuits. Traité signé.",
+      "effects": "morale += 6; relm(meneur, chef) += 3",
+      "expr": "heureux"
+     },
+     "fail": {
+      "text": "Les deux camps t'accusent de trahison. Joli travail.",
+      "effects": "rel(meneur, hero) -= 2; rel(chef, hero) -= 2",
+      "expr": "triste"
+     },
+     "tags": [
+      "diplomatie"
+     ]
+    },
+    {
+     "label": "Laisser le chef gérer",
+     "effects": "counter(\"opposition\") += 1; morale -= 4; schedule(\"pouvoir_coup\", 4)",
+     "text": "Le chef confisque les biscuits. La rancune, elle, ne se confisque pas.",
+     "expr": "furieux",
+     "tags": [
+      "autoritaire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pouvoir_coup",
+   "title": "Coup d'État familial",
+   "cat": "main",
+   "arc": "pouvoir",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "commune",
+   "sfx": "alarm",
+   "roles": {
+    "chef": {
+     "cond": "x == leader",
+     "allowHero": true
+    },
+    "putschiste": {
+     "cond": "x != leader && (tag(x,'persuasive') || tag(x,'autoritaire') || tag(x,'insolente') || tag(x,'vendeur') || tag(x,'clans'))",
+     "pick": "minrel:chef"
+    }
+   },
+   "speaker": "putschiste",
+   "expr": "furieux",
+   "tags": [
+    "pouvoir",
+    "conflit"
+   ],
+   "text": [
+    "{putschiste} monte sur une chaise : « Le chef a confisqué les biscuits. Le peuple a faim de justice ! »",
+    "La moitié du bunker applaudit. L'autre moitié cherche les biscuits."
+   ],
+   "choices": [
+    {
+     "label": "Soutenir le coup",
+     "cond": "!isHero(chef)",
+     "effects": "leader = putschiste; rel(putschiste, hero) += 3; rel(chef, hero) -= 4; memory(chef, hero, \"trahison\"); arc(\"pouvoir\") = 5",
+     "text": "{putschiste} prend le pouvoir. Premier décret : biscuits pour tous.",
+     "expr": "heureux",
+     "speaker": "putschiste",
+     "tags": [
+      "rebellion"
+     ]
+    },
+    {
+     "label": "Défendre le chef",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 7
+     },
+     "effects": "arc(\"pouvoir\") = 5",
+     "success": {
+      "text": "Ton discours calme la foule. Le chef reste, mais rend les biscuits.",
+      "effects": "rel(chef, hero) += 4; morale += 3",
+      "expr": "heureux",
+      "speaker": "chef"
+     },
+     "fail": {
+      "text": "La foule te hue. Le chef tombe quand même. Et toi avec.",
+      "effects": "leader = putschiste; rel(putschiste, hero) -= 3; morale -= 4",
+      "expr": "panique"
+     },
+     "tags": [
+      "loyaute"
+     ]
+    },
+    {
+     "label": "Proposer de tirer à la courte paille",
+     "effects": "arc(\"pouvoir\") = 5; morale += 4; leader = -1",
+     "text": "Plus de chef du tout. Anarchie douce : chacun fait la vaisselle quand il veut. Personne ne la fait.",
+     "expr": "hilare",
+     "tags": [
+      "liberte"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "piece_porte",
+   "title": "La porte verrouillée",
+   "cat": "main",
+   "arc": "piece",
+   "prio": 1,
+   "once": true,
+   "dayMin": 4,
+   "bg": "piece",
+   "sfx": "door",
+   "roles": {
+    "curieux": {
+     "cond": "tag(x,'curieuse') || tag(x,'horreur') || tag(x,'ado') || tag(x,'casse_cou')",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "curieux",
+   "expr": "surpris",
+   "tags": [
+    "mystere",
+    "piece"
+   ],
+   "text": [
+    [
+     "Au fond du couloir, une porte rouillée marquée « P.I. ». Verrouillée.",
+     "En explorant le fond du couloir, quelqu'un tombe sur une lourde porte métallique. Deux lettres peintes : « P.I. ». Fermée à clé.",
+     "Une porte que personne n'avait remarquée, derrière des cartons. Rouillée, cadenassée, marquée « P.I. »."
+    ],
+    "{curieux} colle son oreille contre le métal : « J'entends… rien. C'est encore plus flippant. »"
+   ],
+   "choices": [
+    {
+     "label": "Forcer la porte",
+     "check": {
+      "who": "hero",
+      "stat": "physique",
+      "dc": 8
+     },
+     "effects": "arc(\"piece\") = 1",
+     "success": {
+      "text": "CRAC. La serrure cède. Derrière : une seconde porte. Avec un cadenas à code. Évidemment.",
+      "effects": "arc(\"piece\") = 2; schedule(\"piece_carnet\", 2)",
+      "expr": "surpris"
+     },
+     "fail": {
+      "text": "La porte gagne. Ton épaule perd.",
+      "effects": "hp(hero) -= 2",
+      "expr": "triste"
+     },
+     "tags": [
+      "force"
+     ]
+    },
+    {
+     "label": "Chercher une clé (fouiller)",
+     "effects": "arc(\"piece\") = 1",
+     "text": "Une porte « P.I. » mérite une clé « P.I. ». Elle doit traîner quelque part. (Fouille le bunker.)",
+     "expr": "mefiant",
+     "tags": [
+      "enquete"
+     ]
+    },
+    {
+     "label": "Ne pas y toucher",
+     "effects": "arc(\"piece\") = 1; morale += 1",
+     "text": "Certaines portes sont fermées pour une raison. Généralement idiote, mais quand même.",
+     "expr": "neutre",
+     "tags": [
+      "prudence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "piece_cle",
+   "title": "La clé rouillée",
+   "cat": "main",
+   "arc": "piece",
+   "prio": 2,
+   "once": true,
+   "bg": "piece",
+   "cond": "item(\"cle_rouillee\") > 0 && arc(\"piece\") < 2",
+   "roles": {},
+   "tags": [
+    "mystere",
+    "piece"
+   ],
+   "text": [
+    "La clé rouillée entre parfaitement dans la serrure « P.I. ». Clic.",
+    "Derrière, une étroite pièce poussiéreuse, une étagère, et un carnet."
+   ],
+   "choices": [
+    {
+     "label": "Entrer",
+     "effects": "arc(\"piece\") = 2; schedule(\"piece_carnet\", 1)",
+     "text": "Tu fais un pas. La poussière fait trois pas vers ton nez.",
+     "expr": "surpris"
+    }
+   ]
+  },
+  {
+   "id": "piece_carnet",
+   "title": "Le carnet de 1987",
+   "cat": "main",
+   "arc": "piece",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "piece",
+   "roles": {
+    "papi": {
+     "any": [
+      "jean_pierre",
+      "martine"
+     ],
+     "optional": true
+    }
+   },
+   "speaker": "papi",
+   "expr": "mefiant",
+   "tags": [
+    "mystere",
+    "secret"
+   ],
+   "text": [
+    "Un carnet daté de 1987 : « Achat du bunker. Ne rien dire aux enfants. Code du cadenas : l'année du premier apéro. »",
+    "{papi?Quelqu'un} toussote très fort et regarde ailleurs."
+   ],
+   "choices": [
+    {
+     "label": "Interroger {papi}",
+     "cond": "bound(papi)",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 5
+     },
+     "effects": "unlockArc(\"secret_famille\")",
+     "success": {
+      "text": "{papi} avoue : le bunker était leur cave secrète. Le code : 1972. Clic.",
+      "effects": "arc(\"piece\") = 3; schedule(\"piece_ouverte\", 1); rel(papi, hero) += 2",
+      "expr": "hilare",
+      "speaker": "papi"
+     },
+     "fail": {
+      "text": "« HEIN ? Quel carnet ? » {papi} change de sujet trois fois.",
+      "effects": "schedule(\"piece_code\", 3)",
+      "expr": "mefiant",
+      "speaker": "papi"
+     },
+     "tags": [
+      "secret"
+     ]
+    },
+    {
+     "label": "Deviner le code",
+     "check": {
+      "who": "hero",
+      "stat": "intelligence",
+      "dc": 7
+     },
+     "effects": "unlockArc(\"secret_famille\")",
+     "success": {
+      "text": "1972 ! Le cadenas s'ouvre.",
+      "effects": "arc(\"piece\") = 3; schedule(\"piece_ouverte\", 1)",
+      "expr": "surpris"
+     },
+     "fail": {
+      "text": "Tu essaies 1234. Puis 0000. Puis ta date de naissance. Le cadenas se moque de toi.",
+      "effects": "schedule(\"piece_code\", 3)",
+      "expr": "triste"
+     }
+    }
+   ]
+  },
+  {
+   "id": "piece_code",
+   "title": "Le code, enfin",
+   "cat": "main",
+   "arc": "piece",
+   "scheduledOnly": true,
+   "once": true,
+   "bg": "piece",
+   "roles": {
+    "aide": {
+     "cond": "tag(x,'memoire') || tag(x,'calcul') || tag(x,'maligne') || tag(x,'informaticien')",
+     "pick": "max:intelligence",
+     "optional": true
+    }
+   },
+   "speaker": "aide",
+   "expr": "heureux",
+   "tags": [
+    "mystere"
+   ],
+   "text": [
+    "{aide?Quelqu'un} a trouvé : une photo jaunie d'un premier apéro, au dos : « 1972 ».",
+    "Le cadenas n'attend que toi."
+   ],
+   "choices": [
+    {
+     "label": "Ouvrir",
+     "effects": "arc(\"piece\") = 3; schedule(\"piece_ouverte\", 1)",
+     "text": "Clic. La porte grince comme dans un film d'horreur.",
+     "expr": "surpris"
+    }
+   ]
+  },
+  {
+   "id": "piece_ouverte",
+   "title": "Ce qu'il y avait derrière",
+   "cat": "main",
+   "arc": "piece",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "piece",
+   "sfx": "secret",
+   "roles": {
+    "temoin": {
+     "cond": "tag(x,'curieuse') || tag(x,'sociable') || tag(x,'horreur')",
+     "pick": "random",
+     "optional": true
+    }
+   },
+   "speaker": "temoin",
+   "expr": "surpris",
+   "tags": [
+    "secret",
+    "nourriture"
+   ],
+   "text": [
+    "Derrière la porte : une cave secrète. Des bocaux, des conserves, des bouteilles… et une carte dessinée à la main.",
+    "La carte montre un tunnel sous le bunker. {temoin?Personne} n'a encore rien vu. Pour l'instant."
+   ],
+   "choices": [
+    {
+     "label": "Tout partager",
+     "effects": "set(\"piece_ouverte\"); secret(\"cave_1987\"); secret(\"carte_tunnel\"); unlockArc(\"tunnel\"); food += 22; water += 10; morale += 10; relAll(hero, 1)",
+     "text": "Le bunker fait la fête. Les conserves de 1987 ont un goût… d'histoire.",
+     "expr": "hilare",
+     "tags": [
+      "partage",
+      "fete"
+     ]
+    },
+    {
+     "label": "Garder la cave pour toi",
+     "effects": "set(\"piece_ouverte\"); set(\"cave_secrete_cachee\"); secret(\"cave_1987\"); secret(\"carte_tunnel\"); unlockArc(\"tunnel\"); item(\"reserve_secrete\") += 3; schedule(\"grand_mensonge\", 6)",
+     "text": "Tu refermes la porte. Personne ne sait. Pour l'instant.",
+     "expr": "mefiant",
+     "tags": [
+      "egoiste",
+      "mensonge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grand_mensonge",
+   "title": "Le grand mensonge",
+   "cat": "main",
+   "scheduledOnly": true,
+   "once": true,
+   "prio": 2,
+   "bg": "piece",
+   "roles": {
+    "detective": {
+     "cond": "tag(x,'detecte_mensonge') || tag(x,'curieuse') || tag(x,'memoire')",
+     "pick": "max:intelligence",
+     "optional": true
+    }
+   },
+   "speaker": "detective",
+   "expr": "furieux",
+   "tags": [
+    "mensonge",
+    "accusation"
+   ],
+   "text": [
+    "{detective?Quelqu'un} a vu de la lumière sous la porte P.I. Et des miettes de 1987 sur ton pull.",
+    "« Tu nous caches quelque chose ? »"
+   ],
+   "choices": [
+    {
+     "label": "Avouer et tout partager",
+     "effects": "unset(\"cave_secrete_cachee\"); food += 12 * item(\"reserve_secrete\") / 3; item(\"reserve_secrete\") = 0; morale += 4; relAll(hero, -1)",
+     "text": "Honte, puis soulagement. On te pardonne… presque.",
+     "expr": "triste",
+     "tags": [
+      "honnete"
+     ]
+    },
+    {
+     "label": "Nier en bloc",
+     "check": {
+      "who": "hero",
+      "stat": "sang_froid",
+      "dc": 7
+     },
+     "success": {
+      "text": "Ton aplomb est parfait. Le mensonge grandit.",
+      "effects": "counter(\"mensonges\") += 1",
+      "expr": "mefiant"
+     },
+     "fail": {
+      "text": "Tu rougis, tu bégaies, tu fais tomber une conserve de 1987. Démasqué.",
+      "effects": "unset(\"cave_secrete_cachee\"); relAll(hero, -3); morale -= 6; item(\"reserve_secrete\") = 0; food += 10",
+      "expr": "panique"
+     },
+     "tags": [
+      "mensonge"
+     ]
+    }
+   ]
+  }
+ ]
+}

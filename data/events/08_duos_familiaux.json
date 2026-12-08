@@ -1,0 +1,621 @@
+{
+ "_doc": "Seconde série de scènes à deux : liens parent-enfant, fratries et couples des fiches V3.",
+ "events": [
+  {
+   "id": "duo_jp_martine",
+   "title": "Les vieux amoureux",
+   "cat": "main",
+   "once": true,
+   "dayMin": 9,
+   "weight": 8,
+   "bg": "commune",
+   "roles": {
+    "papi": {
+     "id": "jean_pierre"
+    },
+    "meme": {
+     "id": "martine"
+    }
+   },
+   "speaker": "meme",
+   "expr": "mefiant",
+   "tags": [
+    "couple",
+    "famille",
+    "humour"
+   ],
+   "text": [
+    "Jean-Pierre a « oublié » leur anniversaire de rencontre. Martine ne dit rien. Martine ne dit rien très fort.",
+    "Jean-Pierre te glisse : « Aide-moi. Je ne sais même plus quel jour on est. »"
+   ],
+   "choices": [
+    {
+     "label": "Organiser une surprise en urgence",
+     "effects": "relm(papi, meme) += 3; rel(papi, hero) += 3; morale += 4; food -= 3",
+     "text": "Bougie, conserve de pêches au sirop, et Jean-Pierre qui chante faux. Martine fait semblant d'être fâchée. Puis rit.",
+     "expr": "hilare",
+     "tags": [
+      "amour",
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "Lui souffler qu'elle adore qu'on parle de 1972",
+     "effects": "relm(papi, meme) += 2; rel(meme, hero) += 2",
+     "text": "Jean-Pierre raconte leur premier apéro de 1972 pendant une heure. Martine corrige tous les détails. Ils sont aux anges.",
+     "expr": "heureux",
+     "tags": [
+      "famille"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_hatim_clement",
+   "title": "Le duel technologique",
+   "cat": "main",
+   "once": true,
+   "dayMin": 7,
+   "weight": 7,
+   "bg": "radio",
+   "roles": {
+    "hatim": {
+     "id": "hatim"
+    },
+    "clement": {
+     "id": "clement"
+    }
+   },
+   "speaker": "clement",
+   "expr": "mefiant",
+   "tags": [
+    "technique",
+    "conflit",
+    "humour"
+   ],
+   "text": [
+    "Hatim et Clément se disputent sur la meilleure façon d'optimiser le bunker. Hatim : « Un algorithme, MY BOY ! » Clément : « Un tableau, avec des couleurs. »",
+    "Ils te demandent d'arbitrer. Ils ont chacun préparé une présentation."
+   ],
+   "choices": [
+    {
+     "label": "Équipe Hatim",
+     "effects": "rel(hatim, hero) += 3; rel(clement, hero) -= 1; energy += 4",
+     "text": "L'algorithme de Hatim calcule les rations avec précision. Il le présente en hurlant les chiffres.",
+     "speaker": "hatim",
+     "expr": "hilare",
+     "tags": [
+      "choix_camp"
+     ]
+    },
+    {
+     "label": "Équipe Clément",
+     "effects": "rel(clement, hero) += 3; rel(hatim, hero) -= 1; counter(\"efficacite\") += 1",
+     "text": "Le tableau de Clément, en sept couleurs, est affiché au mur. Personne ne comprend la légende.",
+     "expr": "heureux",
+     "tags": [
+      "choix_camp"
+     ]
+    },
+    {
+     "label": "Fusionner les deux",
+     "effects": "relm(hatim, clement) += 3; counter(\"efficacite\") += 2; energy += 4",
+     "text": "Un algorithme qui produit un tableau en couleurs. Hatim et Clément se tapent dans la main. Le bunker n'a jamais été aussi optimisé.",
+     "expr": "hilare",
+     "tags": [
+      "diplomatie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_maelle_salome",
+   "title": "Rumeur contre justice",
+   "cat": "main",
+   "once": true,
+   "dayMin": 8,
+   "weight": 7,
+   "bg": "commune",
+   "roles": {
+    "maelle": {
+     "id": "maelle"
+    },
+    "salome": {
+     "id": "salome"
+    },
+    "victime": {
+     "cond": "!is(x,'maelle') && !is(x,'salome')",
+     "pick": "lowmood"
+    }
+   },
+   "speaker": "salome",
+   "expr": "furieux",
+   "tags": [
+    "rumeur",
+    "injustice",
+    "conflit"
+   ],
+   "text": [
+    "Une rumeur court sur {victime}. Salomé a remonté la piste : elle mène à Maëlle.",
+    "Maëlle hausse les épaules : « Je n'ai rien inventé. J'ai juste… arrangé. » Salomé sourit. Le sourire qui fait peur."
+   ],
+   "choices": [
+    {
+     "label": "Soutenir Salomé",
+     "effects": "rel(salome, hero) += 3; rel(maelle, hero) -= 2; rel(victime, hero) += 2; counter(\"clans\") -= 1",
+     "text": "Maëlle présente des excuses publiques à {victime}. Courtes, mais sincères. Presque.",
+     "expr": "heureux",
+     "tags": [
+      "justice"
+     ]
+    },
+    {
+     "label": "Calmer les deux",
+     "check": {
+      "who": "hero",
+      "stat": "social",
+      "dc": 6
+     },
+     "success": {
+      "text": "Elles finissent par rire ensemble. Maëlle promet de n'utiliser ses talents que pour le bien. Salomé surveillera.",
+      "effects": "relm(maelle, salome) += 3; morale += 3",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Elles se retournent contre toi. Tu deviens le sujet de la rumeur suivante.",
+      "effects": "rel(maelle, hero) -= 1; rel(salome, hero) -= 1",
+      "expr": "panique"
+     },
+     "tags": [
+      "diplomatie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_xavier_louis",
+   "title": "Tel père, tel fils",
+   "cat": "main",
+   "once": true,
+   "dayMin": 9,
+   "weight": 7,
+   "bg": "sas",
+   "roles": {
+    "xavier": {
+     "id": "xavier"
+    },
+    "louis": {
+     "id": "louis"
+    },
+    "caroline": {
+     "id": "caroline",
+     "optional": true
+    }
+   },
+   "speaker": "louis",
+   "expr": "heureux",
+   "tags": [
+    "famille",
+    "sortie",
+    "risque"
+   ],
+   "text": [
+    "Xavier et Louis ont décidé de faire « une petite course jusqu'au lampadaire » à la surface. Pour le sport.",
+    "{caroline?Quelqu'un} les fixe, bras croisés : « Vous êtes exactement pareils. C'est terrifiant. »"
+   ],
+   "choices": [
+    {
+     "label": "Les laisser faire la course",
+     "check": {
+      "who": "louis",
+      "stat": "physique",
+      "dc": 5
+     },
+     "success": {
+      "text": "Louis gagne d'une tête. Xavier réclame une revanche. Ils rapportent même un bidon d'eau trouvé en route.",
+      "effects": "water += 8; relm(xavier, louis) += 2; morale += 3",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Ils se cognent l'un dans l'autre au départ. Deux bosses, une même fierté.",
+      "effects": "injure(louis, 1); morale += 3",
+      "expr": "triste"
+     },
+     "tags": [
+      "sortie",
+      "humour"
+     ]
+    },
+    {
+     "label": "Proposer la course dans le couloir",
+     "effects": "relm(xavier, louis) += 2; rel(caroline, hero) += 2; morale += 3",
+     "text": "Course dans le couloir, Caroline au chronomètre. Égalité. Ils demandent une photo-finish. Il n'y a pas d'appareil.",
+     "expr": "heureux",
+     "tags": [
+      "prudence",
+      "famille"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_caroline_sacha",
+   "title": "La comptable et le commerçant",
+   "cat": "main",
+   "once": true,
+   "dayMin": 7,
+   "weight": 7,
+   "bg": "dortoir",
+   "roles": {
+    "caroline": {
+     "id": "caroline"
+    },
+    "sacha": {
+     "id": "sacha"
+    }
+   },
+   "speaker": "caroline",
+   "expr": "mefiant",
+   "tags": [
+    "famille",
+    "commerce",
+    "humour"
+   ],
+   "text": [
+    "Caroline a découvert la comptabilité de son fils Sacha. Il n'y en a pas. Il y a des chiffres sur un carton, et un dessin de cœur.",
+    "« Tu as vendu un pull 4 biscuits et tu l'as racheté 6 ? » — « C'était un investissement émotionnel. »"
+   ],
+   "choices": [
+    {
+     "label": "Laisser Caroline lui apprendre la comptabilité",
+     "effects": "rel(caroline, hero) += 2; counter(\"influence_mn\") += 1; food += 3",
+     "text": "Trois heures de cours. Sacha ressort avec un vrai registre. Et une migraine. Ses affaires explosent.",
+     "expr": "heureux",
+     "tags": [
+      "famille",
+      "organisation"
+     ]
+    },
+    {
+     "label": "Défendre le « talent commercial » de Sacha",
+     "effects": "rel(sacha, hero) += 3; rel(caroline, hero) -= 1",
+     "text": "« Le style ne se compte pas, maman ! » Caroline soupire, puis achète un foulard. Au prix fort.",
+     "speaker": "sacha",
+     "expr": "hilare",
+     "tags": [
+      "liberte"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_pierre_clement",
+   "title": "Les frères ennemis",
+   "cat": "main",
+   "once": true,
+   "dayMin": 6,
+   "weight": 7,
+   "bg": "generateur",
+   "roles": {
+    "pierre": {
+     "id": "pierre"
+    },
+    "clement": {
+     "id": "clement"
+    }
+   },
+   "speaker": "pierre",
+   "expr": "hilare",
+   "tags": [
+    "fratrie",
+    "conflit",
+    "humour"
+   ],
+   "text": [
+    "Pierre a « emprunté » le tableau de Clément pour en faire une table de ping-pong. Avec le plan de réorganisation dessus.",
+    "Clément est blême : « C'était la version 14. » Pierre : « Elle avait des bons rebonds. »"
+   ],
+   "choices": [
+    {
+     "label": "Exiger des excuses de Pierre",
+     "effects": "rel(clement, hero) += 3; rel(pierre, hero) -= 1",
+     "text": "Pierre s'excuse. Puis propose un match à Clément. Clément accepte « pour l'honneur ». Il perd. Il refait un plan pour gagner.",
+     "expr": "heureux",
+     "tags": [
+      "justice"
+     ]
+    },
+    {
+     "label": "Organiser un tournoi de ping-pong sur le tableau",
+     "effects": "relm(pierre, clement) += 2; morale += 6",
+     "text": "Le plan de réorganisation devient la table officielle. Clément gagne le tournoi. Il a calculé tous les angles.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_valerie_martine",
+   "title": "Mère et fille",
+   "cat": "main",
+   "once": true,
+   "dayMin": 10,
+   "weight": 7,
+   "bg": "cuisine",
+   "roles": {
+    "valerie": {
+     "id": "valerie"
+    },
+    "martine": {
+     "id": "martine"
+    }
+   },
+   "speaker": "valerie",
+   "expr": "triste",
+   "tags": [
+    "famille",
+    "conflit",
+    "nourriture"
+   ],
+   "text": [
+    "Valérie a ajouté des « herbes énergétiques » dans la soupe de Martine. Martine a goûté. Martine a posé sa louche.",
+    "« Ma fille. Dans MA soupe. » Le bunker entier retient son souffle."
+   ],
+   "choices": [
+    {
+     "label": "Goûter et dire que c'est délicieux",
+     "check": {
+      "who": "hero",
+      "stat": "sang_froid",
+      "dc": 6
+     },
+     "success": {
+      "text": "Ton visage ne trahit rien. Martine regoûte… « Bon. Ce n'est pas mauvais. » Valérie pleure de joie.",
+      "effects": "relm(valerie, martine) += 3; rel(valerie, hero) += 2; morale += 4",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "Tu grimaces. Valérie est vexée, Martine est vengée. La soupe originale revient dès demain.",
+      "effects": "rel(valerie, hero) -= 2; rel(martine, hero) += 1",
+      "expr": "panique"
+     },
+     "tags": [
+      "famille"
+     ]
+    },
+    {
+     "label": "Proposer qu'elles cuisinent ensemble",
+     "effects": "relm(valerie, martine) += 3; morale += 5; food += 2",
+     "text": "Une soupe à quatre mains : la recette de Martine, le réconfort de Valérie. On n'a jamais aussi bien mangé.",
+     "expr": "heureux",
+     "tags": [
+      "diplomatie",
+      "famille"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_didier_antonin",
+   "title": "Le père et le soudeur",
+   "cat": "main",
+   "once": true,
+   "dayMin": 8,
+   "weight": 7,
+   "bg": "generateur",
+   "roles": {
+    "didier": {
+     "id": "didier"
+    },
+    "antonin": {
+     "id": "antonin"
+    }
+   },
+   "speaker": "antonin",
+   "expr": "heureux",
+   "tags": [
+    "famille",
+    "technique"
+   ],
+   "text": [
+    "Didier veut réparer la porte « à l'ancienne », avec une clé de 13. Antonin veut la souder « à la moderne ».",
+    "« Papa, la soudure, c'est mieux. » — « Le scotch, ça a fait ses preuves. » Ils te regardent."
+   ],
+   "choices": [
+    {
+     "label": "La méthode de Didier",
+     "effects": "rel(didier, hero) += 2; security += 5",
+     "text": "Scotch, clé de 13 et fierté paternelle. La porte tient. Antonin admet que « c'est pas mal, pour un vieux ».",
+     "expr": "heureux",
+     "tags": [
+      "choix_camp"
+     ]
+    },
+    {
+     "label": "La méthode d'Antonin",
+     "effects": "rel(antonin, hero) += 2; security += 8; sicken(antonin)",
+     "text": "Soudure parfaite. Antonin va vomir juste après, à cause de l'odeur. Didier lui tient la tête, fier.",
+     "expr": "triste",
+     "tags": [
+      "choix_camp"
+     ]
+    },
+    {
+     "label": "Les deux méthodes ensemble",
+     "effects": "relm(didier, antonin) += 3; security += 10",
+     "text": "Soudé ET scotché. La porte la plus solide de l'histoire des bunkers. Père et fils posent devant, bras dessus bras dessous.",
+     "expr": "hilare",
+     "tags": [
+      "famille",
+      "diplomatie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_nathalie_lise",
+   "title": "Le jardin de Lise",
+   "cat": "main",
+   "once": true,
+   "dayMin": 9,
+   "weight": 7,
+   "bg": "reserve",
+   "roles": {
+    "nathalie": {
+     "id": "nathalie"
+    },
+    "lise": {
+     "id": "lise"
+    }
+   },
+   "speaker": "lise",
+   "expr": "mefiant",
+   "tags": [
+    "famille",
+    "jardin",
+    "ado"
+   ],
+   "text": [
+    "Nathalie veut absolument apprendre le jardinage à Lise. Lise veut absolument ne rien apprendre du tout.",
+    "« C'est nul, les plantes. Ça ne fait rien. » Nathalie : « Justement ! C'est reposant ! » Elle rit déjà."
+   ],
+   "choices": [
+    {
+     "label": "Proposer à Lise un cactus « rebelle »",
+     "effects": "rel(lise, hero) += 2; relm(nathalie, lise) += 2",
+     "text": "Lise accepte un cactus « qui pique tout le monde ». Elle l'appelle « Mais-laissez-moi-vivre ». Elle l'arrose en secret.",
+     "expr": "hilare",
+     "tags": [
+      "famille",
+      "humour"
+     ]
+    },
+    {
+     "label": "Laisser Nathalie insister",
+     "effects": "relm(nathalie, lise) -= 1; food += 2",
+     "text": "Lise plante une graine en levant les yeux au ciel. Trois jours plus tard, elle vérifie la pousse toutes les heures. Sans l'avouer.",
+     "expr": "mefiant",
+     "tags": [
+      "jardin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_eric_pierre",
+   "title": "Père et fils mécanos",
+   "cat": "main",
+   "once": true,
+   "dayMin": 7,
+   "weight": 7,
+   "bg": "generateur",
+   "roles": {
+    "eric": {
+     "id": "eric"
+    },
+    "pierre": {
+     "id": "pierre"
+    }
+   },
+   "speaker": "eric",
+   "expr": "heureux",
+   "tags": [
+    "famille",
+    "technique",
+    "humour"
+   ],
+   "text": [
+    "Éric veut transmettre ses secrets de bricolage à Pierre. Premier secret : « Toujours garder un câble en trop. » Pierre en a déjà quarante.",
+    "Ils décident de construire ensemble « un truc ». Ils ne savent pas encore quoi."
+   ],
+   "choices": [
+    {
+     "label": "Leur suggérer une douche chaude",
+     "check": {
+      "who": "eric",
+      "stat": "bricolage",
+      "dc": 6
+     },
+     "success": {
+      "text": "Un chauffe-eau bricolé avec un radiateur et un bidon : la première douche chaude du bunker ! Ovation générale.",
+      "effects": "morale += 9; energy -= 4; relm(eric, pierre) += 2",
+      "expr": "hilare"
+     },
+     "fail": {
+      "text": "La douche est chaude. Très chaude. Puis froide. Puis elle fait « blonk ».",
+      "effects": "morale += 3; water -= 4",
+      "expr": "panique"
+     },
+     "tags": [
+      "technique"
+     ]
+    },
+    {
+     "label": "Les laisser improviser",
+     "effects": "relm(eric, pierre) += 3; counter(\"cables_eric\") += 2; energy += 3",
+     "text": "Ils construisent un robot qui sert l'apéro. Il renverse tout, mais avec beaucoup d'enthousiasme.",
+     "expr": "hilare",
+     "tags": [
+      "fete",
+      "humour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duo_marie_valerie_hatim",
+   "title": "Les présentations officielles",
+   "cat": "main",
+   "once": true,
+   "dayMin": 6,
+   "weight": 7,
+   "bg": "commune",
+   "roles": {
+    "marie": {
+     "id": "marie"
+    },
+    "hatim": {
+     "id": "hatim"
+    },
+    "valerie": {
+     "id": "valerie"
+    }
+   },
+   "speaker": "valerie",
+   "expr": "heureux",
+   "tags": [
+    "famille",
+    "couple",
+    "humour"
+   ],
+   "text": [
+    "Valérie veut faire « un vrai repas de famille » avec Marie et Hatim, comme avant. Nappe, couverts, et questions gênantes.",
+    "Hatim a mis sa plus belle chemise. Il essaie de parler doucement. Il échoue dès le bonjour."
+   ],
+   "choices": [
+    {
+     "label": "Aider à préparer le repas",
+     "effects": "rel(valerie, hero) += 2; relm(hatim, valerie) += 3; food -= 3; morale += 4",
+     "text": "Repas réussi. Valérie adore Hatim, Hatim adore la cuisine de Valérie, Marie est soulagée. Fin heureuse.",
+     "expr": "hilare",
+     "tags": [
+      "famille",
+      "bienveillant"
+     ]
+    },
+    {
+     "label": "S'inviter pour détendre l'atmosphère",
+     "effects": "morale += 5; rel(marie, hero) += 2",
+     "text": "Tu racontes des anecdotes sur l'enfance de Marie. Marie te déteste. Hatim pleure de rire. C'était parfait.",
+     "expr": "hilare",
+     "tags": [
+      "humour"
+     ]
+    }
+   ]
+  }
+ ]
+}
