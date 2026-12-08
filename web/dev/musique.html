@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bande originale — essai</title>
+<style>body{background:#120d0b;color:#ece0c4;font:16px system-ui;margin:16px;max-width:640px}button{font:inherit;padding:10px 14px;margin:4px;border-radius:10px;border:0;background:#2c3236;color:#ece0c4}button.on{background:#c08a3e;color:#120d0b}h2{color:#ffc94a;font-size:1rem;margin-top:22px}#pos{font:14px ui-monospace,monospace;color:#9a9890}</style></head>
+<body><h1 style="color:#ffc94a">Bande originale</h1><p>Touche un morceau pour l'écouter (casque conseillé). <span id="pos"></span></p>
+<h2>Morceaux</h2><div id="tracks"></div><button id="stop">■ Arrêter</button>
+<h2>Bruitages de la cinématique</h2><div id="fx"></div>
+<h2>Murmures des personnages</h2><div id="voices"></div>
+<script type="module">
+import { Score, TRACKS } from '../score.js';
+import content from '../generated/content.js';
+let a, sc;
+const ctx = () => { a = a || new AudioContext(); a.resume(); sc = sc || new Score(a); return sc; };
+const T = { ouverture: 'Ouverture (cinématique, 90 s)', titre: 'Thème du titre', bunker: 'Le bunker (calme)', tension: 'Tension (crise)', nuit: 'La nuit (transition)', victoire: 'Victoire', defaite: 'Défaite' };
+for (const k of Object.keys(TRACKS)) { const b = document.createElement('button'); b.textContent = T[k] || k; b.onclick = () => { document.querySelectorAll('#tracks button').forEach((x) => x.classList.remove('on')); b.classList.add('on'); ctx().play(k); }; document.getElementById('tracks').appendChild(b); }
+document.getElementById('stop').onclick = () => sc && sc.stop(0.5);
+for (const k of ['impact', 'tinnitus', 'riser', 'heartbeat', 'static', 'siren', 'whoosh', 'clang', 'creak', 'click', 'bark', 'glass', 'flicker']) { const b = document.createElement('button'); b.textContent = k; b.onclick = () => { const s = ctx(); s.F[k](a.currentTime + 0.05); }; document.getElementById('fx').appendChild(b); }
+setInterval(() => { if (sc && sc.playing) document.getElementById('pos').textContent = `${sc.playing} · ${sc.pos().toFixed(1)} s`; }, 200);
+const pf = await import('../platform.js');
+const V = content.voices.voices || {};
+for (const [id, v] of Object.entries(V)) { if (!v || typeof v !== 'object' || !v.pitch) continue; const b = document.createElement('button'); b.textContent = id; b.onclick = () => { pf.unlockAudio(); for (let k = 0; k < 14; k++) setTimeout(() => pf.platform.voice(v, 2, k), k * 75); }; document.getElementById('voices').appendChild(b); }
+</script></body></html>

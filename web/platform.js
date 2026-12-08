@@ -1,5 +1,6 @@
 // Plateforme navigateur commune aux deux interfaces (console 240×280 : main.js ; téléphone : tel.js) :
 // destinataire du cadeau, stockage local, audio synthétisé (effets, voix, musique, ambiances), déblocage du son.
+import { Score, TRACKS } from './score.js';
 let app = null;
 let actx = null, muted = false;
 export function bindApp(a) { app = a; }
@@ -17,7 +18,7 @@ export const platform = {
   load: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
   save: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
   sfx: (id, vol) => playSfx(id, vol),
-  music: (track, name, vol) => playMusic(track, vol),
+  music: (track, name, vol) => playMusic(track, vol, name),
   voice: (v, vol, k) => playVoice(v, vol, k),
   gift: gift || null,
   ambience: (a, vol) => playAmbience(a, vol),
@@ -47,17 +48,30 @@ const SFX = {
   beep: [[1320, 0.05, 'square'], [0, 0.04], [1760, 0.06, 'square']], coins: [[1500, 0.04, 'triangle'], [2000, 0.04, 'triangle'], [2500, 0.08, 'triangle']], computer: [[1500, 0.03, 'square'], [1700, 0.03, 'square'], [1300, 0.03, 'square'], [1900, 0.05, 'square']], burst: [[100, 0.3, 'sawtooth']], angry: [[200, 0.08, 'sawtooth'], [180, 0.12, 'sawtooth']],
 };
 // Voix : un petit bip par syllabe, timbre et hauteur propres au personnage (data/audio/voices.json)
+// Murmures : une syllabe chuchotée (souffle filtré sur deux formants de voyelle) + un voisement très doux à la
+// hauteur du personnage. Plus feutré que les bips d'arcade ; le timbre reste propre à chacun.
+const VOWELS = [[730, 1090], [530, 1840], [270, 2290], [570, 840], [300, 870], [440, 1020], [390, 1990]];
+let voiceBus = null;
 function playVoice(v, vol = 2, k = 0) {
   if (muted || !vol) return;
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
-    const jitter = 1 + (v.var || 0) * (((k * 7919) % 100) / 50 - 1); // variation reproductible
-    o.type = v.wave || 'square'; o.frequency.value = (v.pitch || 330) * jitter;
-    const d = (v.ms || 45) / 1000;
-    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.035 * vol * (v.vol || 0.5), t + 0.005);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + d + 0.02);
+    if (!voiceBus) { voiceBus = actx.createGain(); const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3800; voiceBus.connect(lp).connect(actx.destination); }
+    const t = actx.currentTime, h = ((k * 7919) % 100) / 100;
+    const pitch = (v.pitch || 330) * (1 + (v.var || 0.1) * (h * 2 - 1));
+    const shift = Math.min(1.35, Math.max(0.8, pitch / 260)); // voix aiguë → formants plus hauts
+    const [f1, f2] = VOWELS[(k * 3 + Math.floor(h * 7)) % VOWELS.length];
+    const d = Math.max(0.07, (v.ms || 50) / 1000 * 1.6), lvl = 0.05 * vol * Math.min(1, (v.vol || 0.5) + 0.3);
+    const src = actx.createBufferSource(); src.buffer = noise();
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(lvl, t + 0.018); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    for (const [f, q, a] of [[f1 * shift, 7, 1], [f2 * shift, 9, 0.6]]) { const bp = actx.createBiquadFilter(), ga = actx.createGain(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; ga.gain.value = a * 3; src.connect(bp).connect(ga).connect(g); }
+    const o = actx.createOscillator(), og = actx.createGain(), olp = actx.createBiquadFilter();
+    o.type = 'triangle'; o.frequency.setValueAtTime(pitch * 0.5, t); o.frequency.linearRampToValueAtTime(pitch * 0.5 * (0.94 + h * 0.1), t + d);
+    olp.type = 'lowpass'; olp.frequency.value = 700; og.gain.value = 0.35;
+    o.connect(olp).connect(og).connect(g);
+    g.connect(voiceBus);
+    src.start(t, Math.random()); src.stop(t + d + 0.02); o.start(t); o.stop(t + d + 0.02);
   } catch {}
 }
 function playSfx(id, vol = 2) {
@@ -83,7 +97,18 @@ const NOTE = { C: 0, 'C#': 1, D: 2, 'D#': 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8,
 const freqOf = (n) => { const m = /^([A-G]#?)(\d)$/.exec(n); if (!m) return 0; return 440 * Math.pow(2, (NOTE[m[1]] + (+m[2] + 1) * 12 - 69) / 12); };
 let mus = null;
 function parseVoice(v) { return v.notes.trim().split(/\s+/).map((t) => { const [n, d] = t.split('/'); return { f: n === '-' ? 0 : freqOf(n), d: +d || 1 }; }); }
-function playMusic(track, vol = 2) {
+let score = null;
+export function getScore() { const a = getAudio(); if (!a) return null; if (!score) score = new Score(a); return score; }
+const scoreVol = (v) => [0, 0.5, 0.75, 1][v] ?? 0.75;
+function playMusic(track, vol = 2, name = null) {
+  if (score && (!name || !TRACKS[name] || muted || !vol)) score.stop(1.5);
+  if (name && TRACKS[name] && !muted && vol) {
+    if (mus) { clearInterval(mus.timer); mus.gain.disconnect(); mus = null; }
+    const sc = getScore(); if (!sc) return;
+    sc.setVolume(scoreVol(vol));
+    if (sc.playing !== name) sc.play(name, { fade: 2, fadeIn: 1.2 });
+    return;
+  }
   if (mus) { clearInterval(mus.timer); mus.gain.gain.setTargetAtTime(0, actx.currentTime, 0.15); const old = mus.gain; setTimeout(() => old.disconnect(), 600); mus = null; }
   if (!track || muted || !vol) return;
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
@@ -147,7 +172,7 @@ export function unlockAudio() {
   if (muted) return;
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
   if (actx.state !== 'running') actx.resume().catch(() => {});
-  if (app && !mus && app.curMusic) { app.curMusic = undefined; app.curPlace = undefined; app.updateMusic(); }
+  if (app && !mus && !(score && score.playing) && app.curMusic) { app.curMusic = undefined; app.curPlace = undefined; app.updateMusic(); }
 }
 for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) window.addEventListener(ev, unlockAudio, { passive: true });
 // Téléphone verrouillé ou autre appli : on coupe le son, il reprend au retour.
