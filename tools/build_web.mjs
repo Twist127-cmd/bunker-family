@@ -19,12 +19,12 @@ const files = [];
 function copy(rel) {
   const src = path.join(ROOT, rel), dst = path.join(DIST, rel);
   if (fs.statSync(src).isDirectory()) { for (const f of fs.readdirSync(src)) copy(path.join(rel, f)); return; }
-  if (!/\.(js|html|webmanifest|png)$/.test(rel)) return;
+  if (!/\.(js|css|html|webmanifest|png)$/.test(rel)) return;
   fs.mkdirSync(path.dirname(dst), { recursive: true });
   fs.copyFileSync(src, dst);
   files.push(rel.split(path.sep).join('/'));
 }
-for (const f of ['web/index.html', 'web/main.js', 'web/manifest.webmanifest', 'web/icons', 'web/generated', 'ui', 'core']) copy(f);
+for (const f of ['web', 'ui', 'core']) copy(f);
 
 // Identifiant de version = empreinte du contenu : le service worker change dès qu'un fichier change.
 const h = crypto.createHash('sha256');

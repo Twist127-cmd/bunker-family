@@ -10,12 +10,12 @@ import { wrap, measure } from './font.js';
 import { drawBackground } from './backgrounds.js';
 import { normalizeExpr } from '../core/expressions.js';
 
-const STAT_LABEL = { bricolage: 'Bricolage', intelligence: 'Intelligence', social: 'Social', physique: 'Physique', chance: 'Chance', sang_froid: 'Sang-froid' };
-const STAT_SHORT = { bricolage: 'BRI', intelligence: 'INT', social: 'SOC', physique: 'PHY', chance: 'CHA', sang_froid: 'S-F' };
-const ITEM_LABEL = { cafe: 'Café', chocolat: 'Chocolat', piles: 'Piles', medicaments: 'Médicaments', pieces: 'Pièces détachées', bibelot: 'Bibelot chat', dictaphone: 'Dictaphone', cle_rouillee: 'Clé « P.I. »', fauteuil: 'Fauteuil', trophee: 'Trophée de pétanque', nain_jardin: 'Nain de jardin', reserve_secrete: 'Réserve secrète', buche: 'Bûche de Noël', page_carnet: 'Page du carnet', cables: 'Câbles' };
+export const STAT_LABEL = { bricolage: 'Bricolage', intelligence: 'Intelligence', social: 'Social', physique: 'Physique', chance: 'Chance', sang_froid: 'Sang-froid' };
+export const STAT_SHORT = { bricolage: 'BRI', intelligence: 'INT', social: 'SOC', physique: 'PHY', chance: 'CHA', sang_froid: 'S-F' };
+export const ITEM_LABEL = { cafe: 'Café', chocolat: 'Chocolat', piles: 'Piles', medicaments: 'Médicaments', pieces: 'Pièces détachées', bibelot: 'Bibelot chat', dictaphone: 'Dictaphone', cle_rouillee: 'Clé « P.I. »', fauteuil: 'Fauteuil', trophee: 'Trophée de pétanque', nain_jardin: 'Nain de jardin', reserve_secrete: 'Réserve secrète', buche: 'Bûche de Noël', page_carnet: 'Page du carnet', cables: 'Câbles' };
 const LINK_LABEL = { partenaire: 'partenaire', enfant: 'enfant', parent: 'parent', fratrie: 'fratrie', maitre: 'maître' };
-const ST_LABEL = { present: 'Dans le bunker', invite: 'Invité', cache: '???', dehors: '???', parti: 'Reparti', chasse: 'Chassé', hostile: 'Hostile !' };
-const SPEEDS = [{ n: 'Lente', v: 30 }, { n: 'Normale', v: 60 }, { n: 'Rapide', v: 120 }, { n: 'Instantanée', v: 99999 }];
+export const ST_LABEL = { present: 'Dans le bunker', invite: 'Invité', cache: '???', dehors: '???', parti: 'Reparti', chasse: 'Chassé', hostile: 'Hostile !' };
+export const SPEEDS = [{ n: 'Lente', v: 30 }, { n: 'Normale', v: 60 }, { n: 'Rapide', v: 120 }, { n: 'Instantanée', v: 99999 }];
 const BOX_Y = 131, BOX_H = H - BOX_Y, TXT_X = 8, TXT_W = W - 16, LINE = 11;
 
 export function dateLabel(day) { // jour d'histoire
@@ -919,13 +919,16 @@ export class App {
     if (b === BTN.RIGHT) { this.sc.page = Math.min((this.sc.pages || 1) - 1, this.sc.page + 1); this.sfx('click'); }
     if (b === BTN.BACK || b === BTN.OK) this.back();
   }
+  // Contenu des écrans-listes : aussi utilisé par l'interface téléphone (web/tel.js)
+  journalLines() { return this.game.state.log.slice().reverse().map((e) => ({ t: e.t, c: COL.paper })); }
   draw_journal(fb) {
     const lines = [];
-    for (const e of this.game.state.log.slice().reverse()) for (const [k, l] of wrap(e.t, W - 12).entries()) lines.push({ t: l, c: k ? COL.paper2 : COL.paper });
+    for (const e of this.journalLines()) for (const [k, l] of wrap(e.t, W - 12).entries()) lines.push({ t: l, c: k ? COL.paper2 : COL.paper });
     this.listScreen(fb, 'JOURNAL', lines);
   }
   in_journal(b) { this.in_list(b); }
-  draw_arcs(fb) {
+  draw_arcs(fb) { this.listScreen(fb, 'INTRIGUES', this.arcsLines()); }
+  arcsLines() {
     const s = this.game.state, lines = [];
     for (const id of s.arcsOn) {
       const a = this.C.arcsById[id], st = s.arcs[id] || 0;
@@ -936,10 +939,12 @@ export class App {
     }
     const pend = s.sched.length;
     lines.push({ t: '' }, { t: `Conséquences en attente : ${pend}`, c: COL.orange });
-    this.listScreen(fb, 'INTRIGUES', lines);
+    return lines;
   }
   in_arcs(b) { this.in_list(b); }
-  draw_inventory(fb) {
+  draw_inventory(fb) { this.listScreen(fb, 'INVENTAIRE', this.inventoryLines(W - 20)); }
+  // width = Infinity : lignes non coupées (interface téléphone)
+  inventoryLines(width = Infinity) {
     const s = this.game.state, lines = [{ t: 'OBJETS', c: COL.yellow }];
     const items = Object.entries(s.items);
     if (!items.length) lines.push({ t: '  (rien… à part des poches vides)', c: COL.grey });
@@ -950,19 +955,22 @@ export class App {
     lines.push({ t: '' }, { t: 'SECRETS DÉCOUVERTS', c: COL.yellow });
     const sec = Object.keys(s.secrets);
     if (!sec.length) lines.push({ t: '  aucun pour l\'instant', c: COL.grey });
-    for (const k of sec) for (const l of wrap('★ ' + (this.C.secretsById[k]?.titre || k), W - 20)) lines.push({ t: '  ' + l, c: COL.amber });
-    this.listScreen(fb, 'INVENTAIRE', lines);
+    const cut = (t) => (width === Infinity ? [t] : wrap(t, width));
+    for (const k of sec) for (const l of cut('★ ' + (this.C.secretsById[k]?.titre || k))) lines.push({ t: '  ' + l, c: COL.amber });
+    return lines;
   }
   in_inventory(b) { this.in_list(b); }
-  draw_secrets(fb) {
+  draw_secrets(fb) { this.listScreen(fb, 'COLLECTION', this.secretsLines(W - 20)); }
+  secretsLines(width = Infinity) {
+    const cut = (t) => (width === Infinity ? [t] : wrap(t, width));
     const lines = [{ t: `FINS : ${Object.keys(this.meta.endings).length}/${this.C.endings.length}`, c: COL.yellow }];
     for (const e of this.C.endings) lines.push({ t: this.meta.endings[e.id] ? '  ✓ ' + e.title : '  ? ???', c: this.meta.endings[e.id] ? COL.phos : COL.steel3 });
     lines.push({ t: '' }, { t: `SECRETS : ${Object.keys(this.meta.secrets).length}/${this.C.secrets.length}`, c: COL.yellow });
     for (const s of this.C.secrets) {
       if (this.meta.secrets[s.id]) lines.push({ t: '  ★ ' + s.titre, c: COL.amber });
-      else for (const [k, l] of wrap('? ' + s.indice, W - 20).entries()) lines.push({ t: '  ' + l, c: COL.steel3 });
+      else for (const l of cut('? ' + s.indice)) lines.push({ t: '  ' + l, c: COL.steel3 });
     }
-    this.listScreen(fb, 'COLLECTION', lines);
+    return lines;
   }
   in_secrets(b) { this.in_list(b); }
   diffKeys() { return Object.keys(this.C.balance.difficulty || {}).filter((k) => k[0] !== '_'); }

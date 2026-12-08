@@ -143,7 +143,7 @@ test('portraits : 18 personnages × 8 expressions dessinées distinctes, mapping
 
 test('voix : les 24 personnages ont une voix et chaque son de signature existe', async () => {
   const fs = await import('node:fs');
-  const main = fs.readFileSync(new URL('../web/main.js', import.meta.url), 'utf8');
+  const main = fs.readFileSync(new URL('../web/platform.js', import.meta.url), 'utf8');
   const sfxIds = new Set([...main.matchAll(/^\s+(\w+): \[\[/gm), ...main.matchAll(/ (\w+): \[\[/g)].map((m) => m[1]));
   for (const c of content.characters) {
     const v = content.voices.voices[c.id];

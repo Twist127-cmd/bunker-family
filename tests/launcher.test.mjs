@@ -30,7 +30,7 @@ test('reconstruction du contenu puis serveur : la page répond, les fichiers pri
     });
     const get = async (u) => (await fetch(`http://127.0.0.1:${port}${u}`, { redirect: 'manual' })).status;
     assert.equal(await get('/'), 302);
-    for (const u of ['/web/', '/web/main.js', '/web/generated/content.js', '/ui/app.js', '/core/engine.js']) assert.equal(await get(u), 200, u);
+    for (const u of ['/web/', '/web/main.js', '/web/tel.html', '/web/tel.js', '/web/tel.css', '/web/platform.js', '/web/generated/content.js', '/ui/app.js', '/core/engine.js']) assert.equal(await get(u), 200, u);
     for (const u of ['/Info/Pixelart.png', '/assets/source/private/contact_sheet.png', '/web/%2e%2e/Info/Pixelart.png']) assert.equal(await get(u), 403, u);
   } finally {
     srv.kill();

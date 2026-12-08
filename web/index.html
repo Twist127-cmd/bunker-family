@@ -2,6 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>
+  // Téléphone / tablette : interface tactile dédiée (tel.html). « ?console » garde l'écran 240×280 à 4 boutons.
+  if (!/[?&]console\b/.test(location.search) && (matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && innerWidth < 900)))
+    location.replace('tel.html' + location.search + location.hash);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>BUNKER FAMILY</title>
 <meta name="description" content="Survivre à la fin du monde, c'est facile. Survivre à sa famille, beaucoup moins.">

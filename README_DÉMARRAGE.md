@@ -88,7 +88,8 @@ node tools/morale_report.mjs                 # moral au plus bas (réglage de la
 ## Version en ligne (téléphone)
 
 * Adresse : **https://twist127-cmd.github.io/bunker-family/web/** (ajouter `?pour=marie` pour la version cadeau). Liens des porte-clés : `docs/LIENS_NFC.md`.
-* Sur téléphone, la page passe en plein écran avec 4 gros boutons sous les pouces (paysage : ◀ ▶ à gauche, ✕ ● à droite). Maintenir ✕ ouvre la pause.
+* **Sur téléphone**, le jeu s'ouvre automatiquement dans l'interface tactile (`web/tel.html`, `tel.js`, `tel.css`) : plein écran, on touche directement les choix, les visages et les menus ; ☰ en haut = pause (équipe, journal, intrigues, options) ; geste « retour » d'Android = ‹ ou pause. Taille du texte réglable dans Options. Même moteur et mêmes sauvegardes que la version console.
+* Sur PC, l'adresse ouvre la version « console » (écran 240×280, clavier ou 4 boutons). `tel.html` marche aussi à la souris ; `?console` force la version console sur téléphone.
 * **iPhone** : installer le jeu (Partager → « Sur l'écran d'accueil ») *avant* de commencer une partie : Safari peut effacer les données d'un site non installé, et l'appli installée a sa propre mémoire. Un conseil s'affiche à la première ouverture.
 * **Android** : bouton « Installer » en haut à droite (Chrome).
 * Une fois ouvert, le jeu fonctionne sans connexion.
