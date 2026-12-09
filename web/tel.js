@@ -14,7 +14,7 @@ import { playNight, cineActive } from './cine.js';
 import { playOpening, preloadOpening, openingActive } from './opening.js';
 import { drawTitle, preloadTitle } from './title.js';
 import { drawFace, realReady, preloadReal } from './real.js';
-import { drawRealRoom, roomReady, preloadRooms } from './rooms.js';
+import { drawRealRoom, roomReady, preloadRooms, roomFor, PIX } from './rooms.js';
 
 const $ = (id) => document.getElementById(id);
 const head = $('head'), main = $('main'), foot = $('foot');
@@ -71,7 +71,7 @@ function drawBg(canvas, name, h) {
   const base = canvas._base || (canvas._base = [canvas.width, canvas.height]), real = roomReady(name), k = real ? 2.25 : 1;
   if (canvas.width !== Math.round(base[0] * k)) { canvas.width = Math.round(base[0] * k); canvas.height = Math.round(base[1] * k); canvas.classList.toggle('real', real); }
   const ctx = canvas.getContext('2d');
-  if (!real || !drawRealRoom(ctx, name, canvas.width, canvas.height, app.t, envOf(app), { reduced })) drawRoom(ctx, name, canvas.width, canvas.height, app.t, envOf(app), { reduced });
+  if (!real || !drawRealRoom(ctx, name, canvas.width, canvas.height, app.t, envOf(app), { reduced })) drawRoom(ctx, PIX[name] || name, canvas.width, canvas.height, app.t, envOf(app), { reduced });
 }
 function bigText(ctx, str, cx, y, col, s) {
   const x = Math.round(cx - ptextW(str, s) / 2);
@@ -275,7 +275,7 @@ S.event = () => {
   let footer = '';
   if (sc.confirm) footer = `<button class="btn" data-act="back">Annuler</button><button class="btn primary" data-act="ok">Valider ${LETTERS[sc.sel]}</button>`;
   else if (!showChoices) footer = `<button class="btn primary" data-act="ok">${sc.typing ? 'Passer' : 'Suite'}</button>`;
-  return { head: hud(), main: scene(v.bg, v.speaker, v.expr, v.title) + `<div class="card story">${text}</div>` + choices, foot: footer, tap: !showChoices, scroll: showChoices && !sc.confirm ? 'choices' : sc.confirm ? 'keep' : 'top' };
+  return { head: hud(), main: scene(roomFor(v.bg, v.id), v.speaker, v.expr, v.title) + `<div class="card story">${text}</div>` + choices, foot: footer, tap: !showChoices, scroll: showChoices && !sc.confirm ? 'choices' : sc.confirm ? 'keep' : 'top' };
 };
 S.result = () => {
   const sc = app.sc, cur = sc.steps[sc.step];
@@ -293,7 +293,7 @@ S.result = () => {
     ? '<button class="btn" data-act="planb:0">Continuer</button><button class="btn gold" data-act="planb:1">★ Plan B</button>'
     : `<button class="btn primary" data-act="ok">${sc.typing ? 'Passer' : 'Continuer'}</button>`;
   const pb = lastStep && app.game.canPlanB() && !sc.typing ? '<p class="hintline">Plan B : annule ce choix (une fois par partie).</p>' : '';
-  return { head: hud(), main: scene(v.bg || 'commune', cur.speaker, cur.expr, cur.reaction ? 'Réaction' : 'Conséquences') + cards + pb, foot: footer, tap: true, scroll: 'bottom' };
+  return { head: hud(), main: scene(roomFor(v.bg, v.id) || 'commune', cur.speaker, cur.expr, cur.reaction ? 'Réaction' : 'Conséquences') + cards + pb, foot: footer, tap: true, scroll: 'bottom' };
 };
 S.free = () => {
   const s = app.game.state, items = app.freeItems();
