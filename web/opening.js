@@ -119,8 +119,8 @@ export async function playOpening(o) {
   document.body.appendChild(el);
   const cv = el.querySelector('canvas'), cap = el.querySelector('.cap p'), load = el.querySelector('.load');
   el.classList.add('full');
-  let done = false, raf = 0, src = null;
-  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); try { src && src.stop(); } catch {} el.classList.add('out'); setTimeout(() => el.remove(), 400); cur = null; resolveEnd(); };
+  let done = false, raf = 0, src = null, synth = false;
+  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); try { src && src.stop(); } catch {} if (synth) getScore()?.stop(0.6); el.classList.add('out'); setTimeout(() => el.remove(), 400); cur = null; resolveEnd(); };
   let resolveEnd; const finished = new Promise((r) => (resolveEnd = r));
   el.querySelector('.skip').addEventListener('click', (e) => { e.stopPropagation(); end(); });
   cur = { end };
@@ -137,8 +137,10 @@ export async function playOpening(o) {
       src = a.createBufferSource(); src.buffer = store.audio;
       const g = a.createGain(); g.gain.value = [0, 0.55, 0.8, 1][o.vol] ?? 0.8; src.connect(g).connect(a.destination);
       const t = a.currentTime + 0.15; src.start(t); clock = () => a.currentTime - t;
-    } catch (e) { console.error(e); }
+    } catch (e) { console.warn('ouverture.m4a illisible ici (AAC absent ?) : musique synthétisée en direct', e); src = null; }
   }
+  // secours : navigateur sans AAC (aperçu de VS Code, certains Chromium) → la même musique, jouée par le synthétiseur
+  if (a && !src) { const sc = getScore(); sc?.setVolume([0, 0.5, 0.75, 1][o.vol] ?? 0.75); if (sc?.play('ouverture', { fade: 0 })) { const st = sc.cur; synth = window.__bfOpenSynth = true; clock = () => a.currentTime - st.t0; } }
   const F = a ? getScore()?.F : null;
 
   // ── surfaces ──
