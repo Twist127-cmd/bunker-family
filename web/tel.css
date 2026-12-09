@@ -300,3 +300,14 @@ canvas.real { image-rendering: auto; }
 .tip { background: #1a0f0c; color: #f3dccd; border: 1px solid var(--rim2); box-shadow: 0 0 22px rgba(255, 40, 20, .25), 0 8px 30px #000c; }
 .tip button { background: linear-gradient(#a4231a, #6e120c); border: 1px solid #ff6a4a; }
 @media (prefers-reduced-motion: reduce) { .btn.primary { animation: none; } }
+
+/* passage de nuit en photo : « JOUR N » en néon */
+.cine.night-hd canvas { object-fit: cover; image-rendering: auto; }
+.cine.night-hd .nd { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; pointer-events: none; opacity: 0; transform: scale(1.08); transition: opacity .25s, transform .5s cubic-bezier(.2, .8, .3, 1); }
+.cine.night-hd .nd.on { opacity: 1; transform: none; }
+.cine.night-hd .nd b { font: 900 3.2rem/1 ui-monospace, "Cascadia Mono", Menlo, monospace; letter-spacing: 6px; color: #ffe3d6; text-shadow: 0 0 6px #ff6a4a, 0 0 18px #ff2a14, 0 0 40px #c0120a, 0 0 80px #8a0a04; }
+.cine.night-hd .nd span { color: #f1d9c6; font-size: 1rem; letter-spacing: 1px; text-shadow: 0 1px 3px #000, 0 0 12px #000; }
+.cine.night-hd .nd em { font-style: normal; font: 800 .95rem ui-monospace, Menlo, monospace; color: #fff; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 8px #ff2a14, 0 0 18px #ff2a14; animation: blink .8s steps(2) infinite; padding: 0 20px; text-align: center; }
+.cine.night-hd .nd em:empty { display: none; }
+.cine.night-hd .cap { top: auto !important; bottom: 0; padding: 60px 24px calc(28px + var(--safe-b)); background: linear-gradient(#0000, #000a 55%); }
+.cine.night-hd.fadeout { opacity: 0; transition: opacity .3s; }

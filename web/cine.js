@@ -3,6 +3,7 @@
 // façon cinéma), sous-titres en texte normal, sons synthétisés. Toucher = plan suivant, « Passer » = fin.
 import { drawRoom, ptext, ptextW, P, hash } from './hd.js';
 import { getAudio } from './platform.js';
+import { drawRealRoom, roomReady } from './rooms.js';
 
 const BW = 480, BH = 360; // bandeau image
 let cur = null;
@@ -273,6 +274,7 @@ export function playOpening(o) {
 // Passage d'un jour à l'autre : la nuit au dortoir, puis la lumière revient et « JOUR N ».
 // o = { vol, reduced, env, day, date, left, crises: [libellés] }
 export function playNight(o) {
+  if (roomReady('dortoir')) return playNightHD(o);
   const nightEnv = { ...o.env, night: true };
   const shots = [
     { dur: o.reduced ? 900 : 1500, cap: 'La nuit tombe sur le bunker…', capAt: 100, sound: SND.night,
@@ -296,4 +298,50 @@ export function playNight(o) {
       } },
   ];
   return player(shots, { ...o, tapNext: false });
+}
+
+// Même passage de nuit, en photo : le dortoir s'éteint, la lumière revient en grésillant, « JOUR N » en néon.
+function playNightHD(o) {
+  return new Promise((resolve) => {
+    const el = document.createElement('div'); el.className = 'cine night-hd';
+    el.innerHTML = '<canvas></canvas><div class="nd"><b></b><span></span><em></em></div><div class="cap"><p></p></div><button class="skip" type="button">Passer ›</button>';
+    document.body.appendChild(el);
+    const cv = el.querySelector('canvas'), cap = el.querySelector('.cap p'), nd = el.querySelector('.nd');
+    const dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const d1 = o.reduced ? 900 : 1600, d2 = o.crises.length ? 2700 : 2100, total = d1 + d2;
+    let done = false, raf = 0, t0 = performance.now(), phase = -1;
+    const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); el.classList.add('out'); setTimeout(() => el.remove(), 350); cur = null; resolve(); };
+    el.addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('.skip')) end(); });
+    const typeCap = (txt, t) => { const n = Math.max(0, Math.floor(t / 28)); const v = txt.slice(0, n); if (cap.textContent !== v) cap.textContent = v; };
+    const frame = (now) => {
+      if (done) return; raf = requestAnimationFrame(frame);
+      const t = now - t0;
+      if (t >= total) return end();
+      if (phase < 0) { phase = 0; try { SND.night(o); } catch {} }
+      if (t < d1) {
+        // la nuit tombe : les lampes s'éteignent une à une
+        const k = Math.min(1, t / (d1 * 0.7));
+        drawRealRoom(ctx, 'dortoir', W, H, t, { ...o.env, night: k > 0.5 }, { reduced: o.reduced, still: true });
+        ctx.fillStyle = `rgba(2,2,8,${0.2 + 0.42 * k})`; ctx.fillRect(0, 0, W, H);
+        typeCap('La nuit tombe sur le bunker…', t - 100);
+      } else {
+        const u = t - d1;
+        if (phase < 1) { phase = 1; cap.textContent = ''; try { SND.morning(o); if (o.crises.length) setTimeout(() => SND.alarm(o), 700); } catch {} }
+        // la lumière revient en grésillant
+        const on = u > 380 || (u > 140 && u < 200) || (u > 260 && u < 300);
+        drawRealRoom(ctx, 'dortoir', W, H, t, o.env, { reduced: o.reduced, still: o.reduced });
+        ctx.fillStyle = `rgba(2,2,8,${on ? 0.28 : 0.88})`; ctx.fillRect(0, 0, W, H);
+        if (on && !nd.classList.contains('on')) {
+          nd.querySelector('b').textContent = 'JOUR ' + o.day; nd.querySelector('span').textContent = o.date + ' — ' + o.left;
+          nd.querySelector('em').textContent = o.crises.length ? 'ALERTE : ' + o.crises.join(', ') : '';
+          nd.classList.add('on');
+        }
+        if (o.crises.length && u > 700) { const k = o.reduced ? 0.22 : 0.16 + 0.2 * Math.max(0, Math.sin(u / 130)); ctx.fillStyle = `rgba(200,20,10,${k})`; ctx.fillRect(0, 0, W, H); }
+        if (u > total - d1 - 300) el.classList.add('fadeout');
+      }
+    };
+    cur = { end };
+    raf = requestAnimationFrame(frame);
+  });
 }
