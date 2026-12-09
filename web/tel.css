@@ -200,3 +200,26 @@ table.kv td:last-child { text-align: right; font-weight: 700; }
 .cine .load { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; color: var(--paper2); font-size: .95rem; letter-spacing: 2px; text-align: center; }
 .cine .load i { display: block; width: 120px; height: 3px; margin: 0 auto; background: linear-gradient(90deg, #0000, var(--red), #0000); background-size: 200% 100%; animation: loadbar 1.2s linear infinite; }
 @keyframes loadbar { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* écran titre animé (affiche) */
+.title-wrap.tt { position: relative; isolation: isolate; padding-top: 0; }
+.tt-bg { image-rendering: auto; position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+.tt-space { width: 100%; height: 62vw; max-height: 340px; flex: none; margin-bottom: -22px; }
+.title-wrap.tt { gap: 10px; }
+.tt .plate { background: none; border: 0; color: #ffe3d6; font: 800 1.05rem ui-monospace, Menlo, monospace; letter-spacing: 5px; padding: 0 10px;
+  text-shadow: 0 0 4px #ff6a4a, 0 0 12px #ff2a14, 0 0 26px #c0120a; }
+.tt .quote { font-size: .88rem; color: #e8d6c6; text-shadow: 0 1px 3px #000, 0 0 10px #000; }
+.tt .trio { gap: 12px; align-items: center; }
+.tt .trio canvas { image-rendering: auto; width: 23vw; max-width: 120px; aspect-ratio: 4 / 5; border: 1px solid rgba(255, 110, 80, .55); border-radius: 10px; background: #120807;
+  box-shadow: 0 0 0 1px #000, 0 0 18px rgba(255, 40, 20, .35), 0 8px 18px rgba(0, 0, 0, .7); }
+.tt .trio canvas.dim { width: 17vw; max-width: 90px; opacity: .55; filter: saturate(.6); }
+.tt .menu .btn { background: rgba(18, 10, 9, .72); border-color: rgba(255, 120, 90, .28); color: #f1e2d4; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.tt .menu .btn.primary { background: linear-gradient(#a4231a, #6e120c); border-color: #ff6a4a; color: #fff3ec; text-shadow: 0 0 8px rgba(255, 120, 90, .8);
+  box-shadow: 0 0 18px rgba(255, 40, 20, .45), inset 0 1px 0 rgba(255, 200, 180, .35); }
+@media (max-height: 720px) {
+  .title-wrap.tt { gap: 7px; }
+  .tt .trio canvas { width: 18vw; } .tt .trio canvas.dim { width: 14vw; }
+  .tt .quote { font-size: .8rem; }
+  .tt .menu .btn { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+  .tt .menu { display: flex; flex-direction: column; gap: 6px; }
+}

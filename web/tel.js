@@ -12,6 +12,8 @@ import { platform, bindApp } from './platform.js';
 import { drawRoom, envOf, ptext, ptextW, P } from './hd.js';
 import { playNight, cineActive } from './cine.js';
 import { playOpening, preloadOpening, openingActive } from './opening.js';
+import { drawTitle, preloadTitle } from './title.js';
+import { drawReal, realReady, preloadReal } from './real.js';
 
 const $ = (id) => document.getElementById(id);
 const head = $('head'), main = $('main'), foot = $('foot');
@@ -67,6 +69,17 @@ function drawLogo(canvas) {
   ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(0, 0, 480, 192);
   bigText(ctx, 'BUNKER', 240, 28, P.amber, 7);
   bigText(ctx, 'FAMILY', 240, 104, P.yellow, 7);
+}
+// trio de l'écran titre : portraits réalistes qui défilent en fondu (repli : pixel art)
+function drawTrio(c, j) {
+  const n = app.fam.length, per = 2200, step = Math.floor(app.t / per), fr = (app.t % per) / per, base = Math.max(0, app.giftIdx);
+  const pick = (k) => app.fam[(((k + base + j) % n) + n) % n], idOf = (k) => ch(pick(k)).id, expr = j === 0 ? 'hilare' : 'neutre';
+  const cur = idOf(step), prev = idOf(step - 1);
+  preloadReal([cur, prev, idOf(step + 1)]);
+  if (!realReady(cur)) { drawPortrait(c, pick(step), expr, j === 0, false, j !== 0); return; }
+  const g = c.getContext('2d'), a = reduced ? 1 : Math.min(1, fr * 3.5);
+  g.globalAlpha = 1; if (a < 1 && realReady(prev)) drawReal(g, prev, expr, 0, 0, c.width, c.height); else { g.fillStyle = '#120807'; g.fillRect(0, 0, c.width, c.height); }
+  g.globalAlpha = a; drawReal(g, cur, expr, 0, 0, c.width, c.height); g.globalAlpha = 1;
 }
 // portrait fixe (cinématiques)
 const pcache = new Map();
@@ -142,10 +155,10 @@ S.title = () => {
   const items = app.titleItems();
   const gift = app.giftIdx >= 0 ? ch(app.fam[app.giftIdx]).prenom_affiche : null;
   return {
-    main: `<div class="title-wrap"><canvas class="logo" width="480" height="192" data-logo="1"></canvas>
+    main: `<div class="title-wrap tt"><canvas class="tt-bg" data-hero="1"></canvas><div class="tt-space"></div>
       <div class="plate">${gift ? 'POUR ' + esc(gift.toUpperCase()) : 'SURVIE FAMILIALE'}</div>
       <p class="quote">${gift && C.cadeau.message ? esc(C.cadeau.message) + '<br>' : ''}« Survivre à la fin du monde, c'est facile. Survivre à sa famille, beaucoup moins. »</p>
-      <div class="trio">${[-1, 0, 1].map((j) => `<canvas width="56" height="56" data-trio="${j}" class="${j ? 'dim' : ''}"></canvas>`).join('')}</div>
+      <div class="trio">${[-1, 0, 1].map((j) => `<canvas width="240" height="300" data-trio="${j}" class="${j ? 'dim' : ''}"></canvas>`).join('')}</div>
       <div class="menu">${items.map((it, i) => `<button class="btn ${i === 0 ? 'primary' : ''}" data-act="sel:${i}">${esc(it.l)}</button>`).join('')}</div></div>`,
   };
 };
@@ -392,15 +405,16 @@ function keyOf() {
 }
 function mount() {
   live = [];
-  for (const c of main.querySelectorAll('canvas[data-p], canvas[data-bg], canvas[data-logo], canvas[data-trio], canvas[data-unknown]')) {
+  for (const c of main.querySelectorAll('canvas[data-p], canvas[data-bg], canvas[data-logo], canvas[data-hero], canvas[data-trio], canvas[data-unknown]')) {
     if (c.dataset.p !== undefined) {
       const idx = +c.dataset.p, e = c.dataset.e;
       if (c.dataset.anim) { const talk = !!c.dataset.talk; live.push(() => drawPortrait(c, idx, e, true, talk && !!app.sc.typing)); } else drawPortrait(c, idx, e);
     } else if (c.dataset.bg !== undefined) { const h = +(c.dataset.h || 112); live.push(() => drawBg(c, c.dataset.bg, h)); }
     else if (c.dataset.logo) live.push(() => drawLogo(c));
+    else if (c.dataset.hero) { const sp = main.querySelector('.tt-space'); let lastH = -1; live.push(() => { const h = Math.round(drawTitle(c, app.t / 1000, reduced)); if (h && h !== lastH && sp) { lastH = h; sp.style.height = h + 'px'; } }); }
     else if (c.dataset.trio) {
       const j = +c.dataset.trio;
-      live.push(() => { const n = app.fam.length, k = (Math.floor(app.t / 1600) + Math.max(0, app.giftIdx)) % n; drawPortrait(c, app.fam[(k + j + n) % n], j === 0 ? 'hilare' : 'neutre', j === 0, false, j !== 0); });
+      live.push(() => drawTrio(c, j));
     } else { scratch.noClip(); scratch.fill(0, 0, 56, 56, COL.steel0); scratch.textC('?', 28, 22, COL.steel3, 2); blit(c, 56, 56); }
   }
   for (const f of live) f();
@@ -493,7 +507,7 @@ function opening() {
   const voices = C.voices.voices || {};
   return cinema(() => playOpening({ vol: vol(), reduced, fam: app.fam.map((i) => ch(i).id), gift: giftInfo(), voice: (id) => { const v = voices[id]; if (v) for (let k = 0; k < 16; k++) setTimeout(() => platform.voice(v, vol(), k), k * 70); } }));
 }
-setTimeout(() => preloadOpening(), 1500); // images et musique de l'ouverture chargées en avance
+setTimeout(() => preloadOpening(), 1500); preloadTitle(); // images et musique de l'ouverture chargées en avance
 function nightCine() {
   const s = app.game.state, b = app.sc.bilan;
   const left = app.game.len() - s.day;
