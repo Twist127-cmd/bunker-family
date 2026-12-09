@@ -226,3 +226,77 @@ table.kv td:last-child { text-align: right; font-weight: 700; }
 
 /* portraits réalistes */
 canvas.real { image-rendering: auto; }
+
+/* ═══ Direction artistique : rouille et néon (comme l'affiche) ═══
+   verre fumé sur fond sombre, liserés rouille, néon rouge pour l'action principale, néon ambre pour les compétences */
+:root {
+  --bg: #0c0807; --neon: #ff3b26; --neon2: #ff7a55; --rust: #8a3a1c; --rust2: #5a2614; --glass: rgba(20, 12, 10, .84); --glass2: rgba(30, 17, 13, .9);
+  --rim: rgba(255, 110, 70, .22); --rim2: rgba(255, 120, 80, .42);
+}
+#app { background: radial-gradient(120% 55% at 50% -5%, #2b0e09 0%, #140a08 45%, #0c0807 75%); }
+#head { background: linear-gradient(#170c09, #0e0807); border-bottom: 1px solid var(--rust2); box-shadow: 0 1px 0 rgba(255, 80, 40, .18), 0 6px 16px rgba(0, 0, 0, .6); position: relative; z-index: 2; }
+#foot { background: linear-gradient(rgba(12, 8, 7, 0), #0c0807 35%); }
+.bar h1 { color: #ffe3d6; letter-spacing: 4px; text-shadow: 0 0 4px #ff6a4a, 0 0 12px #ff2a14, 0 0 24px #c0120a; }
+.iconbtn { color: #f3dccd; }
+
+/* HUD : jour en néon ambre, jauges lumineuses */
+.hud .day b { color: #ffd27a; text-shadow: 0 0 6px rgba(255, 170, 60, .7); }
+.g .bar2 { background: #050303; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
+.g .bar2 i { box-shadow: 0 0 6px currentColor; }
+
+/* scène : fondu vers la page, portrait sous verre, plaque de nom en néon */
+.scene { background: #050303; }
+.scene::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 32%; background: linear-gradient(rgba(12, 8, 7, 0), rgba(12, 8, 7, .85)); pointer-events: none; z-index: 1; }
+.scene > canvas.bg { position: relative; z-index: 0; }
+.scene > :not(canvas.bg) { z-index: 2; }
+.scene .who { border: 1px solid var(--rim2); outline: 0; border-radius: 8px; background: #120807; box-shadow: 0 0 0 1px #000, 0 0 16px rgba(255, 50, 25, .35), 0 8px 18px rgba(0, 0, 0, .75); }
+.np b { background: rgba(14, 8, 7, .78); color: #fff1e8; border: 0; border-left: 3px solid var(--neon); padding: 3px 10px; letter-spacing: .5px; text-shadow: 0 0 8px rgba(255, 90, 60, .6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.np span { background: rgba(14, 8, 7, .62); color: #ffc27a; border-left: 3px solid var(--rust); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.scene .stitle { background: rgba(14, 8, 7, .8); border: 1px solid var(--rim2); border-radius: 6px; color: #ffe3d6; text-shadow: 0 0 6px rgba(255, 80, 50, .8); box-shadow: 0 0 12px rgba(255, 40, 20, .3); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.scene .big b { color: #ffe3d6; text-shadow: 0 0 6px #ff6a4a, 0 0 18px #ff2a14, 0 0 36px #c0120a; }
+
+/* cartes : verre fumé, liseré rouille, reflet en haut */
+.card { background: linear-gradient(rgba(255, 140, 90, .05), rgba(255, 140, 90, 0) 40%), var(--glass); border: 1px solid var(--rim); border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255, 190, 150, .08), 0 6px 18px rgba(0, 0, 0, .5); }
+.card h3, .lbl { color: #ffb37a; }
+.typed::after, .cont { color: var(--neon2); }
+.reaction canvas, .hero canvas, .center canvas { border: 1px solid var(--rim2); border-radius: 8px; background: #120807; box-shadow: 0 0 12px rgba(255, 50, 25, .3); }
+.chip { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .08); }
+.outcome.ok { background: rgba(60, 120, 50, .25); border: 1px solid rgba(125, 255, 122, .35); } .outcome.ko { background: rgba(160, 30, 20, .3); border: 1px solid rgba(255, 90, 78, .45); }
+
+/* boutons : verre fumé ; action principale en néon rouge */
+.btn { background: rgba(26, 15, 12, .86); border: 1px solid var(--rim); border-radius: 10px; color: #f3dccd; box-shadow: inset 0 1px 0 rgba(255, 190, 150, .1), 0 4px 12px rgba(0, 0, 0, .55); }
+.btn.primary { background: linear-gradient(#a4231a, #6e120c); border-color: #ff6a4a; color: #fff3ec; text-shadow: 0 0 8px rgba(255, 120, 90, .8);
+  box-shadow: 0 0 18px rgba(255, 40, 20, .45), inset 0 1px 0 rgba(255, 200, 180, .35); animation: neonpulse 3.2s ease-in-out infinite; }
+@keyframes neonpulse { 50% { box-shadow: 0 0 26px rgba(255, 40, 20, .65), inset 0 1px 0 rgba(255, 200, 180, .35); } }
+.btn.danger { background: linear-gradient(#5a1a12, #3a0e09); border-color: rgba(255, 90, 78, .5); }
+.btn.gold { background: linear-gradient(#6b4a1a, #3e2a0e); border-color: #ffb347; color: #ffe1a8; box-shadow: 0 0 14px rgba(255, 170, 60, .35); }
+
+/* choix : plaques de verre, repère rouille ; compétence en néon ambre */
+.choice { background: linear-gradient(90deg, rgba(255, 110, 60, .07), rgba(255, 110, 60, 0) 30%), var(--glass2); border: 1px solid var(--rim); border-left: 3px solid var(--rust); border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, .5); }
+.choice .l { background: transparent; color: var(--neon2); border: 1px solid var(--neon2); border-radius: 6px; line-height: 26px; text-shadow: 0 0 6px rgba(255, 110, 70, .8); box-shadow: 0 0 8px rgba(255, 60, 30, .35); }
+.choice .p { background: rgba(0, 0, 0, .45); color: #ffc27a; }
+.choice.skill { border-color: rgba(255, 190, 90, .5); border-left-color: #ffb347; box-shadow: 0 0 14px rgba(255, 170, 60, .25), 0 4px 12px rgba(0, 0, 0, .5); }
+.choice.skill .l { background: transparent; color: #ffd27a; border-color: #ffd27a; text-shadow: 0 0 6px rgba(255, 190, 90, .9); }
+.choice.sel { background: linear-gradient(90deg, rgba(255, 60, 30, .22), rgba(255, 60, 30, .05)), var(--glass2); border-color: #ff6a4a; border-left-color: var(--neon); box-shadow: 0 0 18px rgba(255, 40, 20, .4); }
+.choice:active { background: rgba(60, 22, 15, .92); }
+
+/* écrans de liste, fiches, réglages */
+.pc { background: var(--glass); border: 1px solid var(--rim); border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, .45); }
+.pc canvas { border-radius: 6px; background: #120807; }
+.pc small { color: #ffb37a; }
+.pc.gift { border-color: #ffb347; box-shadow: 0 0 14px rgba(255, 170, 60, .3); }
+.pc.sel { background: linear-gradient(rgba(255, 60, 30, .18), rgba(255, 60, 30, .04)), var(--glass); border-color: #ff6a4a; box-shadow: 0 0 18px rgba(255, 40, 20, .4); }
+.row { background: var(--glass2); border: 1px solid var(--rim); border-left: 3px solid var(--rust); border-radius: 10px; }
+.row span:last-child { color: #ffc27a; }
+.seg { background: rgba(0, 0, 0, .45); border: 1px solid rgba(255, 255, 255, .05); }
+.seg button.on { background: linear-gradient(#a4231a, #6e120c); color: #fff3ec; text-shadow: 0 0 6px rgba(255, 120, 90, .8); box-shadow: 0 0 12px rgba(255, 40, 20, .4); }
+.meter { background: #050303; }
+.hero .who span { color: #ffb37a; }
+.intro .box { background: rgba(10, 6, 5, .82); border: 1px solid var(--rim2); border-radius: 10px; box-shadow: 0 0 22px rgba(255, 40, 20, .2), 0 10px 30px rgba(0, 0, 0, .7); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.intro .when, .end-title { color: #ffe3d6; text-shadow: 0 0 6px #ff6a4a, 0 0 16px #ff2a14; }
+.end-banner.win { background: linear-gradient(90deg, #0000, rgba(255, 170, 60, .25), #0000); color: #ffe1a8; text-shadow: 0 0 8px rgba(255, 170, 60, .8); }
+.end-banner.lose { background: linear-gradient(90deg, #0000, rgba(200, 20, 10, .5), #0000); color: #fff; text-shadow: 0 0 8px #ff2a14; }
+.badge { color: #ffd27a; text-shadow: 0 0 8px rgba(255, 170, 60, .8); }
+.tip { background: #1a0f0c; color: #f3dccd; border: 1px solid var(--rim2); box-shadow: 0 0 22px rgba(255, 40, 20, .25), 0 8px 30px #000c; }
+.tip button { background: linear-gradient(#a4231a, #6e120c); border: 1px solid #ff6a4a; }
+@media (prefers-reduced-motion: reduce) { .btn.primary { animation: none; } }
