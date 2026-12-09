@@ -1,0 +1,89 @@
+// Portraits réalistes (version téléphone) : découpe des fiches d'expressions générées par IA.
+// assets/cine/Fiche d'expressions*.png (+ <Prénom>.png pour une fiche individuelle plus fine) →
+// web/generated/expr/<id>.webp : bande de 8 vignettes (neutre, heureux, hilare, surpris, mefiant, furieux, triste, panique).
+// Les cases sont repérées automatiquement grâce aux étiquettes crème placées sous chaque vignette.
+// Usage : node tools/build_expressions.mjs [--planche]   (--planche : écrit aussi une planche de contrôle)
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT } from './lib/root.mjs';
+import { openPage } from './lib/edge.mjs';
+
+const SRC = path.join(ROOT, 'assets', 'cine');
+const OUT = path.join(ROOT, 'web', 'generated', 'expr');
+const FW = 160, FH = 200; // taille d'une vignette (portrait 4:5)
+// rangées de chaque fiche, de haut en bas (fiches générées dans cet ordre)
+const SHEETS = [
+  [/bunker-1\.png$/, ['eric', 'valerie', 'clement', 'marie', 'pierre']],
+  [/bunker-2\.png$/, ['maelle', 'xavier', 'caroline', 'louis', 'sacha', 'salome']],
+  [/bunker-3\.png$/, ['didier', 'nathalie', 'antonin', 'lise', 'jean_pierre', 'martine']],
+  [/bunker-4\.png$/, ['monstre', 'contamine', 'abou', 'jadis', 'brocanteur', 'leonie']],
+  [/^Caroline\.png$/, ['caroline']], // fiche individuelle, plus fine : remplace la rangée de la fiche 2
+];
+fs.mkdirSync(OUT, { recursive: true });
+const files = fs.readdirSync(SRC);
+const page = await openPage('about:blank');
+const done = {};
+try {
+  for (const [re, ids] of SHEETS) {
+    const f = files.find((x) => re.test(x));
+    if (!f) { console.log('fiche absente :', re); continue; }
+    const b64 = fs.readFileSync(path.join(SRC, f)).toString('base64');
+    const res = await page.evaluate(`(async () => {
+      const img = new Image(); img.src = 'data:image/png;base64,${b64}'; await img.decode();
+      const W = img.naturalWidth, H = img.naturalHeight, c = new OffscreenCanvas(W, H), g = c.getContext('2d'); g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, W, H).data;
+      // étiquettes : pixels crème (clairs, chauds, peu saturés)
+      const m = new Uint8Array(W * H);
+      for (let i = 0; i < W * H; i++) { const r = d[i * 4], gg = d[i * 4 + 1], b = d[i * 4 + 2]; m[i] = r > 170 && gg > 140 && b > 110 && r - b < 95 && r - b > 15 && r >= gg && gg >= b ? 1 : 0; }
+      // composantes connexes (balayage + pile)
+      const lab = new Int32Array(W * H), boxes = []; let n = 0;
+      for (let i = 0; i < W * H; i++) if (m[i] && !lab[i]) {
+        n++; let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1, cnt = 0; const st = [i]; lab[i] = n;
+        while (st.length) { const j = st.pop(), x = j % W, y = (j / W) | 0; cnt++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+          for (const k of [j - 1, j + 1, j - W, j + W]) if (k >= 0 && k < W * H && m[k] && !lab[k] && Math.abs((k % W) - x) <= 1) { lab[k] = n; st.push(k); } }
+        const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+        if (bw > W * 0.05 && bw < W * 0.14 && bh > H * 0.012 && bh < H * 0.06 && cnt > bw * bh * 0.3) boxes.push({ x0, y0, x1, y1 });
+      }
+      // rangées : le BAS des étiquettes est aligné (le haut peut se coller à un vêtement clair au-dessus)
+      boxes.sort((a, b) => a.y1 - b.y1);
+      const rows = []; for (const b of boxes) { const r = rows.find((r) => Math.abs(r[0].y1 - b.y1) < H * 0.015); if (r) r.push(b); else rows.push([b]); }
+      return { W, H, rows: rows.filter((r) => r.length >= 3 && r[0].y1 > H * 0.12).map((r) => r.sort((a, b) => a.x0 - b.x0).map((b) => [b.x0, b.y0, b.x1, b.y1])) };
+    })()`);
+    // une fiche individuelle peut avoir d'autres étiquettes (vues de face, profil…) : on garde les premières rangées
+    // colonnes : médianes des rangées complètes ; une étiquette manquante ou déformée est reconstituée
+    const med = (a) => { const b = [...a].sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
+    const full = res.rows.filter((r) => r.length >= 8).map((r) => r.slice(-8));
+    if (!full.length) { console.log(f, ': aucune rangée complète — ignorée'); continue; }
+    const cols = [...Array(8)].map((_, i) => med(full.map((r) => (r[i][0] + r[i][2]) / 2)));
+    const lw = med(full.flat().map((b) => b[2] - b[0])), lh = med(full.flat().map((b) => b[3] - b[1]));
+    const rows = res.rows.map((r) => { const y1 = med(r.map((b) => b[3])); return cols.map((cx) => { const b = r.find((b) => Math.abs((b[0] + b[2]) / 2 - cx) < lw * 0.4 && b[2] - b[0] < lw * 1.2); return b && b[3] - b[1] < lh * 1.3 ? b : [cx - lw / 2, y1 - lh, cx + lw / 2, y1]; }); }).filter((r, i, a) => true).slice(0, ids.length);
+    if (rows.length < ids.length) { console.log(`${f} : ${rows.length} rangées trouvées sur ${ids.length} — ignorée`); continue; }
+    for (let r = 0; r < ids.length; r++) {
+      const row = rows[r];
+      // hauteur de la vignette : jusqu'à la rangée précédente (ou même pas que la rangée suivante pour la première)
+      const pitch = r > 0 ? row[0][1] - rows[r - 1][0][3] : (rows[1] ? rows[1][0][1] - rows[0][0][3] : (row[0][2] - row[0][0]) * 1.25);
+      const cells = row.map(([x0, y0, x1]) => { const w = x1 - x0, cx = (x0 + x1) / 2, top = y0 - pitch + pitch * 0.06, h = y0 - top + 2; const cw = Math.min(w * 1.02, h * 0.8); return [Math.round(cx - cw / 2), Math.round(top), Math.round(cw), Math.round(Math.min(h, cw * 1.25))]; });
+      const out = await page.evaluate(`(async () => {
+        const img = new Image(); img.src = 'data:image/png;base64,${b64}'; await img.decode();
+        const c = new OffscreenCanvas(${FW * 8}, ${FH}), g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+        ${JSON.stringify(cells)}.forEach(([x, y, w, h], i) => { const s = Math.max(${FW} / w, ${FH} / h); const dw = w * s, dh = h * s; g.save(); g.beginPath(); g.rect(i * ${FW}, 0, ${FW}, ${FH}); g.clip(); g.drawImage(img, x, y, w, h, i * ${FW} + (${FW} - dw) / 2, 0, dw, dh); g.restore(); });
+        const u = new Uint8Array(await (await c.convertToBlob({ type: 'image/webp', quality: 0.85 })).arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s);
+      })()`);
+      fs.writeFileSync(path.join(OUT, ids[r] + '.webp'), Buffer.from(out, 'base64'));
+      done[ids[r]] = `${f} (${cells[0][2]}×${cells[0][3]} px)`;
+    }
+  }
+  if (process.argv.includes('--planche')) {
+    const ids = Object.keys(done), strips = ids.map((id) => fs.readFileSync(path.join(OUT, id + '.webp')).toString('base64'));
+    const b = await page.evaluate(`(async () => {
+      const S = ${JSON.stringify(strips)}, c = new OffscreenCanvas(${FW * 8 / 2}, S.length * ${FH / 2}), g = c.getContext('2d');
+      for (let i = 0; i < S.length; i++) { const im = new Image(); im.src = 'data:image/webp;base64,' + S[i]; await im.decode(); g.drawImage(im, 0, i * ${FH / 2}, ${FW * 4}, ${FH / 2}); }
+      const u = new Uint8Array(await (await c.convertToBlob({ type: 'image/jpeg', quality: 0.85 })).arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s);
+    })()`);
+    fs.writeFileSync(path.join(ROOT, 'captures', 'expressions_planche.jpg'), Buffer.from(b, 'base64'));
+  }
+} finally { await page.close(); }
+const ids = Object.keys(done);
+fs.writeFileSync(path.join(ROOT, 'web', 'generated', 'expr.js'), `// GÉNÉRÉ par tools/build_expressions.mjs — portraits réalistes disponibles (web/generated/expr/<id>.webp, 8 vignettes ${FW}×${FH})\nexport default ${JSON.stringify({ w: FW, h: FH, frames: ['neutre', 'heureux', 'hilare', 'surpris', 'mefiant', 'furieux', 'triste', 'panique'], ids })};\n`);
+for (const id of ids) console.log(id.padEnd(12), done[id]);
+console.log(ids.length, 'personnages');

@@ -7,22 +7,34 @@ import { CUES } from './score.js';
 import { getAudio, getScore, platform } from './platform.js';
 import { drawRoom } from './hd.js';
 import FACES from './generated/faces.js';
+import EXPR from './generated/expr.js';
 
-const IMGS = ['01_ciel', '02_village', '03_maison', '04_fenetre', '05_tele', '06_guirlande', '07_horizon', '08_onde', '09_jardin', '10_escalier', '11_porte', '12_noir', '13_bunker', '14_neige_premier_plan', '15_debris'];
-// Réglages par image (coordonnées 0-1 dans l'image) : écran de télé, fenêtres allumées, ligne d'horizon…
-// À ajuster quand les vraies images sont là.
+const IMGS = ['01_ciel', '02_village', '03_maison', '04_fenetre', '05_tele', '06_guirlande', '07_horizon', '08_onde', '09_jardin', '10_escalier', '11_porte', '12_noir', '13_bunker', 'affiche', '14_neige_premier_plan', '15_debris'];
+// Réglages par image (coordonnées 0-1 dans l'image).
+//   lamps : [u, v, rayon (fraction de la largeur), couleur, scintillement 0-1] — halos additifs posés sur les lumières de l'image
+//   smoke : cheminée ; screen : écran de télé [u, v, w, h] ; blast : point de l'explosion ; gap : porte entrouverte
+//   torch : lampe torche de l'image [u, v] ; bolt : éclair de l'affiche
+const WARM = '255,185,100', MOON = '190,215,255', RED = '255,60,30';
 export const TUNE = {
-  '02_village': { glows: [[0.5, 0.55, 0.25, 'warm']] },
-  '03_maison': { glows: [[0.5, 0.62, 0.22, 'warm'], [0.3, 0.6, 0.12, 'warm']], smoke: [0.68, 0.28] },
-  '04_fenetre': { glows: [[0.5, 0.5, 0.45, 'warm']] },
-  '05_tele': { screen: [0.3, 0.36, 0.4, 0.26] },
-  '07_horizon': { horizon: 0.45, blast: [0.62, 0.44] },
-  '11_porte': { gap: [0.62, 0.48] },
+  '01_ciel': { lamps: [[0.89, 0.225, 0.16, MOON, 0], [0.4, 0.9, 0.2, WARM, 0.3]] },
+  '02_village': { lamps: [[0.39, 0.09, 0.1, MOON, 0], [0.8, 0.2, 0.12, WARM, 0.15], [0.52, 0.41, 0.06, WARM, 0.3], [0.64, 0.41, 0.06, WARM, 0.3], [0.78, 0.41, 0.06, WARM, 0.3], [0.64, 0.5, 0.05, WARM, 0.2], [0.77, 0.47, 0.09, WARM, 0.5]], smoke: [0.52, 0.29] },
+  '03_maison': { lamps: [[0.35, 0.09, 0.1, MOON, 0], [0.84, 0.17, 0.13, WARM, 0.15], [0.43, 0.42, 0.06, WARM, 0.3], [0.62, 0.42, 0.06, WARM, 0.3], [0.81, 0.42, 0.06, WARM, 0.3], [0.38, 0.56, 0.08, WARM, 0.25], [0.62, 0.51, 0.04, WARM, 0.2], [0.82, 0.52, 0.1, WARM, 0.5]], smoke: [0.44, 0.24] },
+  '04_fenetre': { lamps: [[0.58, 0.38, 0.12, WARM, 0.1], [0.6, 0.52, 0.12, WARM, 0.6], [0.81, 0.42, 0.12, WARM, 0.4]] },
+  '05_tele': { screen: [0.285, 0.315, 0.325, 0.215], lamps: [[0.17, 0.16, 0.16, WARM, 0.05], [0.92, 0.07, 0.06, MOON, 0]] },
+  '06_guirlande': { bulbs: [[0.31, 0.6, 0.3, '255,50,20'], [0.53, 0.24, 0.24, '255,160,30'], [0.72, 0.31, 0.18, '60,255,60'], [0.85, 0.23, 0.16, '60,120,255'], [0.93, 0.1, 0.16, '255,40,20'], [0.03, 0.11, 0.08, WARM]] },
+  '07_horizon': { blast: [0.62, 0.21], lamps: [[0.31, 0.09, 0.08, MOON, 0], [0.72, 0.55, 0.12, WARM, 0.3], [0.48, 0.38, 0.06, WARM, 0.3]] },
+  '08_onde': { blastAt: [0.7, 0.33], lamps: [[0.82, 0.15, 0.1, '255,140,70', 0.8], [0.1, 0.35, 0.14, '255,90,30', 0.9]] },
+  '09_jardin': { lamps: [[0.5, 0.52, 0.12, WARM, 0.25], [0.06, 0.79, 0.12, '235,245,255', 0.2], [0.97, 0.75, 0.12, '235,245,255', 0.2]] },
+  '10_escalier': { lamps: [[0.17, 0.12, 0.16, WARM, 0.35], [0.39, 0.33, 0.1, WARM, 0.35], [0.45, 0.42, 0.06, WARM, 0.35], [0.49, 0.46, 0.04, WARM, 0.35]] },
+  '11_porte': { gap: [0.38, 0.55] },
+  '12_noir': { torch: [0.07, 0.43] },
+  '13_bunker': { lamps: [[0.47, 0.05, 0.22, WARM, 0.08], [0.03, 0.6, 0.06, WARM, 0.5], [0.75, 0.3, 0.25, '255,120,80', 0.3]] },
+  affiche: { bolt: [0.8, 0.22] },
 };
 const B = CUES.bar;
 
 // ── Chargement (images, musique, visages) ──
-const store = { img: {}, faces: {}, audio: null, started: false, ready: null };
+const store = { img: {}, faces: {}, expr: {}, audio: null, started: false, ready: null };
 function loadImg(src) { return new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }); }
 export function preloadOpening() {
   if (store.ready) return store.ready;
@@ -30,6 +42,7 @@ export function preloadOpening() {
     await Promise.all([
       ...IMGS.map(async (n) => { store.img[n] = await loadImg(`./cine/${n}.webp`); }),
       ...FACES.map(async (id) => { store.faces[id] = await loadImg(`./generated/faces/${id}.png`); }),
+      ...EXPR.ids.map(async (id) => { store.expr[id] = await loadImg(`./generated/expr/${id}.webp`); }),
       (async () => { try { const r = await fetch('./audio/ouverture.m4a'); store.audioData = await r.arrayBuffer(); } catch {} })(),
     ]);
   })();
@@ -64,19 +77,24 @@ function placeholder(name, W, H) {
 function shots() {
   const C = CUES;
   return [
-    { t0: 0, t1: 2 * B, img: '01_ciel', cam: [[0.5, 0.25, 1.25], [0.5, 0.7, 1.08]], snow: 1, grade: 'night' },
-    { t0: 2 * B, t1: 4 * B, img: '02_village', cam: [[0.5, 0.55, 1.05], [0.5, 0.6, 1.22]], snow: 1, grade: 'night' },
-    { t0: 4 * B, t1: 6 * B, img: '03_maison', cam: [[0.5, 0.5, 1.08], [0.5, 0.58, 1.3]], snow: 1, grade: 'night', smoke: 1 },
-    { t0: 6 * B, t1: C.act2, img: '04_fenetre', cam: [[0.45, 0.5, 1.1], [0.55, 0.5, 1.25]], snow: 0.6, grade: 'warm', faces: 'window' },
-    { t0: C.act2, t1: C.act2 + 2 * B, img: '05_tele', cam: [[0.5, 0.48, 1.25], [0.5, 0.48, 1.5]], grade: 'tv', tv: 1 },
-    { t0: C.act2 + 2 * B, t1: C.act2 + 4 * B, img: '06_guirlande', cam: [[0.5, 0.5, 1.15], [0.48, 0.52, 1.3]], grade: 'warm', flicker: 1 },
-    { t0: C.act2 + 4 * B, t1: C.blast, img: '07_horizon', cam: [[0.5, 0.5, 1.05], [0.55, 0.47, 1.35]], snow: 0.4, grade: 'night', glowSky: 1 },
-    { t0: C.blast, t1: C.run, img: '08_onde', cam: [[0.5, 0.5, 1.35], [0.5, 0.52, 1.15]], grade: 'fire', blast: 1, ash: 1, embers: 1, debris: 1 },
-    { t0: C.run, t1: C.stairs, img: '09_jardin', cam: [[0.5, 0.55, 1.1], [0.5, 0.65, 1.3]], grade: 'fire', handheld: 1, beams: 1, ash: 1, siren: 1 },
-    { t0: C.stairs, t1: C.descent, img: '10_escalier', cam: [[0.5, 0.35, 1.05], [0.5, 0.7, 1.45]], grade: 'bunker', handheld: 0.5, faces: 'rush' },
-    { t0: C.descent, t1: C.dark, img: '11_porte', cam: [[0.55, 0.5, 1.05], [0.6, 0.5, 1.3]], grade: 'bunker', door: 1 },
-    { t0: C.dark, t1: C.title, img: '12_noir', cam: [[0.5, 0.5, 1.1], [0.5, 0.5, 1.2]], grade: 'bunker', torch: 1 },
-    { t0: C.title, t1: C.end, img: '13_bunker', cam: [[0.5, 0.5, 1.2], [0.5, 0.55, 1.05]], grade: 'warm', title: 1 },
+    // la nuit tombe sur la montagne : de la lune au village
+    { t0: 0, t1: 2 * B, img: '01_ciel', cam: [[0.66, 0.2, 1.12], [0.45, 0.78, 1.04]], snow: 1, grade: 'night' },
+    // la rue, puis travelling avant jusqu'à la maison (02 et 03 ont le même cadrage : le zoom s'enchaîne)
+    { t0: 2 * B, t1: 4 * B, img: '02_village', cam: [[0.45, 0.6, 1.02], [0.64, 0.46, 1.35]], snow: 1, grade: 'night', smoke: 1 },
+    { t0: 4 * B, t1: 6 * B, img: '03_maison', cam: [[0.62, 0.45, 1.1], [0.6, 0.45, 1.55]], snow: 1, grade: 'night', smoke: 1 },
+    { t0: 6 * B, t1: C.act2, img: '04_fenetre', cam: [[0.45, 0.45, 1.05], [0.6, 0.52, 1.35]], snow: 0.6, grade: 'warm', faces: 'window' },
+    { t0: C.act2, t1: C.act2 + 2 * B, img: '05_tele', cam: [[0.42, 0.4, 1.05], [0.445, 0.425, 1.45]], grade: 'tv', tv: 1 },
+    { t0: C.act2 + 2 * B, t1: C.act2 + 4 * B, img: '06_guirlande', cam: [[0.4, 0.55, 1.05], [0.55, 0.35, 1.2]], grade: 'warm', flicker: 1 },
+    { t0: C.act2 + 4 * B, t1: C.blast, img: '07_horizon', cam: [[0.62, 0.55, 1.02], [0.62, 0.26, 1.4]], snow: 0.4, grade: 'night', glowSky: 1 },
+    { t0: C.blast, t1: C.run, img: '08_onde', cam: [[0.55, 0.45, 1.4], [0.5, 0.55, 1.08]], grade: 'fire', blast: 1, ash: 1, embers: 1, debris: 1 },
+    { t0: C.run, t1: C.stairs, img: '09_jardin', cam: [[0.5, 0.5, 1.02], [0.48, 0.56, 1.5]], grade: 'fire', handheld: 1, ash: 1, embers: 0.5, siren: 1 },
+    { t0: C.stairs, t1: C.descent, img: '10_escalier', cam: [[0.45, 0.3, 1.05], [0.5, 0.62, 1.5]], grade: 'bunker', handheld: 0.5, faces: 'rush' },
+    { t0: C.descent, t1: C.dark, img: '11_porte', cam: [[0.6, 0.5, 1.02], [0.45, 0.55, 1.3]], grade: 'bunker', door: 1 },
+    { t0: C.dark, t1: C.title - B, img: '12_noir', cam: [[0.4, 0.5, 1.15], [0.6, 0.5, 1.25]], grade: 'bunker', torch: 1 },
+    // les lampes du bunker s'allument : on est chez nous
+    { t0: C.title - B, t1: C.title, img: '13_bunker', cam: [[0.5, 0.5, 1.15], [0.5, 0.5, 1.05]], grade: 'warm', lightsOn: 1 },
+    // l'affiche : néon qui s'allume, éclairs, braises, dédicace
+    { t0: C.title, t1: C.end, img: 'affiche', grade: 'fire', title: 1, embers: 0.6 },
   ];
 }
 const CAPTIONS = [
@@ -134,6 +152,7 @@ export async function playOpening(o) {
   const grains = [0, 1, 2, 3].map((k) => { const c = document.createElement('canvas'); c.width = c.height = 160; const g = c.getContext('2d'), d = g.createImageData(160, 160); for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (Math.random() - 0.5) * 120; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return c; });
   const vign = (() => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.hypot(W, H) * 0.6); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.75)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); return c; })();
   const dot = sprite(32, 'rgba(255,255,255,1)'), warm = sprite(64, 'rgba(255,190,110,0.9)'), ember = sprite(16, 'rgba(255,150,40,1)'), redGlow = sprite(64, 'rgba(255,60,30,0.9)');
+  const sprC = {}; const spr = (rgb) => sprC[rgb] || (sprC[rgb] = sprite(64, `rgba(${rgb},0.9)`));
   const imgs = {}; const imgOf = (n) => imgs[n] || (imgs[n] = store.img[n] || placeholder(n, W, H));
   const N = o.fam.length, NBtxt = NB[N] ? NB[N][0].toUpperCase() + NB[N].slice(1) : String(N);
   const SH = shots();
@@ -182,7 +201,41 @@ export async function playOpening(o) {
     ctx.restore();
   }
 
-  const fam = o.fam.filter((id) => faceOf(id));
+  let posterOff = null;
+  function makePosterOff(P) { const c = document.createElement('canvas'); c.width = P.width; c.height = P.height; const g = c.getContext('2d'); g.filter = 'saturate(0.35) brightness(0.42) contrast(1.1)'; g.drawImage(P, 0, 0); return c; }
+  // visage réaliste (fiches d'expressions) : vignette fondue en ovale ; fi = 0 neutre … 7 panique
+  const EXC = {};
+  function realFace(id, fi) {
+    const key = id + fi; if (EXC[key] !== undefined) return EXC[key];
+    const strip = store.expr[id]; if (!strip) return (EXC[key] = null);
+    const c = document.createElement('canvas'); c.width = EXPR.w; c.height = EXPR.h; const g = c.getContext('2d');
+    g.drawImage(strip, fi * EXPR.w, 0, EXPR.w, EXPR.h, 0, 0, EXPR.w, EXPR.h);
+    g.globalCompositeOperation = 'destination-in'; g.translate(EXPR.w / 2, EXPR.h * 0.47); g.scale(1, EXPR.h / EXPR.w);
+    const gr = g.createRadialGradient(0, 0, EXPR.w * 0.2, 0, 0, EXPR.w * 0.5); gr.addColorStop(0, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(-EXPR.w, -EXPR.w, EXPR.w * 2, EXPR.w * 2);
+    return (EXC[key] = c);
+  }
+  function realAt(id, fi, x, y, h, alpha = 1, lit = 1, op = 'source-over') {
+    const f = realFace(id, fi); if (!f) return faceAt(id, x, y, h * 0.8, alpha, lit);
+    const w = h * EXPR.w / EXPR.h; ctx.globalCompositeOperation = op; ctx.globalAlpha = clamp(alpha); ctx.filter = lit < 1 ? `brightness(${Math.max(0.05, lit)})` : 'none';
+    ctx.drawImage(f, x - w / 2, y - h / 2, w, h); ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
+  // silhouette humaine vue de dos, en pleine course (pieds en (x, y), hauteur h)
+  function person(x, y, h, ph) {
+    const sw = Math.sin(ph), bob = Math.abs(Math.cos(ph)) * h * 0.02, Y = (v) => y - v * h - bob;
+    ctx.fillStyle = ctx.strokeStyle = '#120a06'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // jambes
+    ctx.lineWidth = h * 0.075;
+    for (const k of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + k * h * 0.05, Y(0.47)); ctx.lineTo(x + k * h * 0.06 + k * sw * h * 0.02, Y(0.24 + 0.05 * k * sw)); ctx.lineTo(x + k * h * 0.055, Y(0.02 + Math.max(0, 0.1 * k * sw))); ctx.stroke(); }
+    // bras
+    ctx.lineWidth = h * 0.05;
+    for (const k of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + k * h * 0.12, Y(0.79)); ctx.lineTo(x + k * h * 0.16, Y(0.62 - 0.04 * k * sw)); ctx.lineTo(x + k * h * (0.15 - 0.03 * k * sw), Y(0.47 + 0.08 * k * sw)); ctx.stroke(); }
+    // torse (épaules tombantes, taille plus fine)
+    ctx.beginPath(); ctx.moveTo(x - h * 0.03, Y(0.86)); ctx.quadraticCurveTo(x - h * 0.14, Y(0.85), x - h * 0.135, Y(0.76)); ctx.lineTo(x - h * 0.1, Y(0.46)); ctx.lineTo(x + h * 0.1, Y(0.46)); ctx.lineTo(x + h * 0.135, Y(0.76)); ctx.quadraticCurveTo(x + h * 0.14, Y(0.85), x + h * 0.03, Y(0.86)); ctx.closePath(); ctx.fill();
+    // cou et tête
+    ctx.fillRect(x - h * 0.025, Y(0.9), h * 0.05, h * 0.06);
+    ctx.beginPath(); ctx.ellipse(x, Y(0.935), h * 0.058, h * 0.07, 0, 0, 7); ctx.fill();
+  }
+  const fam = o.fam.filter((id) => faceOf(id) || store.expr[id]);
   const mask = document.createElement('canvas'); mask.width = W; mask.height = H; const mg = mask.getContext('2d');
   // ── image par image ──
   const frame = () => {
@@ -202,16 +255,16 @@ export async function playOpening(o) {
     if (o.reduced) shake = 0;
     if (shake) ctx.translate((Math.sin(t * 47) + Math.sin(t * 31)) * shake * S * 0.5, (Math.cos(t * 41) + Math.sin(t * 23)) * shake * S * 0.5);
     // caméra (ralenti juste après l'explosion)
-    const [c0, c1] = s.cam, ke = s.blast ? 1 - (1 - k) ** 3 : e;
-    const img = imgOf(s.img);
-    const vis = cover(img, lerp(c0[0], c1[0], ke), lerp(c0[1], c1[1], ke), lerp(c0[2], c1[2], ke));
-    const tune = TUNE[s.img] || {};
+    const ke = s.blast ? 1 - (1 - k) ** 3 : e;
+    const img = imgOf(s.img), tune = TUNE[s.img] || {};
+    let vis = null;
+    if (s.cam) { const [c0, c1] = s.cam; vis = cover(img, lerp(c0[0], c1[0], ke), lerp(c0[1], c1[1], ke), lerp(c0[2], c1[2], ke)); }
     // ── effets propres au plan ──
-    if (tune.glows) for (const [u, v, r, kind] of tune.glows) { const [x, y] = vis.at(u, v); glow(x, y, r * vis.dw, warm, 0.25 + 0.08 * Math.sin(t * 3 + u * 10)); }
-    if (s.smoke && tune.smoke) { const [x, y] = vis.at(...tune.smoke); for (let i = 0; i < 6; i++) { const p = (t * 0.18 + i / 6) % 1; ctx.globalAlpha = 0.25 * (1 - p); ctx.drawImage(dot, x + p * 60 * S - 20 * S * (1 + p * 2), y - p * 160 * S - 20 * S * (1 + p * 2), 40 * S * (1 + p * 2), 40 * S * (1 + p * 2)); } ctx.globalAlpha = 1; }
+    if (tune.lamps && vis && !s.lightsOn) for (const [u, v, r, rgb, fl] of tune.lamps) { const [x, y] = vis.at(u, v); const f = 1 - fl * (0.5 + 0.5 * Math.sin(t * 11 + u * 40) * Math.sin(t * 4.3 + v * 30)); glow(x, y, r * vis.dw, spr(rgb), 0.32 * f); }
+    if (s.smoke && tune.smoke) { const [x, y] = vis.at(...tune.smoke); for (let i = 0; i < 8; i++) { const p = (t * 0.14 + i / 8) % 1; ctx.globalAlpha = 0.16 * Math.sin(p * Math.PI); ctx.drawImage(dot, x + p * 60 * S - 20 * S * (1 + p * 2), y - p * 160 * S - 20 * S * (1 + p * 2), 40 * S * (1 + p * 2), 40 * S * (1 + p * 2)); } ctx.globalAlpha = 1; }
     if (s.tv) {
       const [u, v, w, h] = tune.screen; const [x, y] = vis.at(u, v), sw = w * vis.dw, sh = h * vis.dh;
-      ctx.save(); ctx.beginPath(); ctx.rect(x, y, sw, sh); ctx.clip();
+      ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, sw, sh, sw * 0.08); ctx.clip();
       ctx.globalAlpha = 0.85; ctx.drawImage(grains[Math.floor(t * 30) % 4], x, y, sw, sh); ctx.globalAlpha = 1;
       if (t > s.t0 + 1.2) { ctx.fillStyle = 'rgba(160,10,10,0.92)'; ctx.fillRect(x, y + sh * 0.36, sw, sh * 0.28); ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.round(sh * 0.13)}px Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; if (Math.floor(t * 2) % 2 || t > s.t0 + 3) ctx.fillText('FLASH SPÉCIAL', x + sw / 2, y + sh / 2); }
       for (let j = 0; j < sh; j += 3 * S) { ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(x, y + j, sw, S); }
@@ -220,8 +273,9 @@ export async function playOpening(o) {
       once('static', () => F?.static(getAudio().currentTime + 0.05, 4.2, 0.8));
     }
     if (s.flicker) {
-      const fl = Math.sin(t * 13) + Math.sin(t * 29) + Math.sin(t * 7.3) > 0.9 || (k > 0.5 && Math.floor(t * 9) % 3 === 0);
-      if (fl) { ctx.fillStyle = 'rgba(0,0,0,0.78)'; ctx.fillRect(0, 0, W, H); } else glow(W / 2, H / 2, W, warm, 0.25);
+      const fl = Math.sin(t * 13) + Math.sin(t * 29) + Math.sin(t * 7.3) > 1.2 * (1.2 - k) || (k > 0.55 && Math.floor(t * 9) % 3 === 0);
+      if (fl) { ctx.fillStyle = 'rgba(0,0,0,0.72)'; ctx.fillRect(0, 0, W, H); for (const [u, v, r] of tune.bulbs || []) { const [x, y] = vis.at(u, v); ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.beginPath(); ctx.arc(x, y, r * vis.dw * 0.35, 0, 7); ctx.fill(); } }
+      else for (const [u, v, r, rgb] of tune.bulbs || []) { const [x, y] = vis.at(u, v); glow(x, y, r * vis.dw, spr(rgb), 0.45 + 0.1 * Math.sin(t * 17 + u * 9)); }
       once('fl1', () => F?.flicker(getAudio().currentTime + 0.05, 1)); if (k > 0.5) once('fl2', () => F?.flicker(getAudio().currentTime + 0.05, 1));
     }
     if (s.glowSky) {
@@ -238,18 +292,28 @@ export async function playOpening(o) {
       ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = `rgba(128,128,128,${clamp(1 - dt / 4)})`; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
       debris(t, 1, 0.25); embers(t, 1); ash(t, 1);
       // onde de choc : anneau qui balaie l'image
-      if (dt < 1.6 && !o.reduced) { const r = dt * W * 1.4; ctx.strokeStyle = `rgba(255,230,200,${0.5 * (1 - dt / 1.6)})`; ctx.lineWidth = 30 * S * (1 - dt / 1.6) + 2; ctx.beginPath(); ctx.arc(W * 0.6, H * 0.45, r, 0, Math.PI * 2); ctx.stroke(); }
+      if (dt < 1.6 && !o.reduced) { const r = dt * W * 1.4; ctx.strokeStyle = `rgba(255,230,200,${0.5 * (1 - dt / 1.6)})`; ctx.lineWidth = 30 * S * (1 - dt / 1.6) + 2; const [sx, sy] = vis.at(...(tune.blastAt || [0.6, 0.4])); ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.stroke(); }
       const fl = clamp(1 - dt / (o.reduced ? 0.6 : 1.4)); if (fl) { ctx.fillStyle = `rgba(255,248,235,${fl})`; ctx.fillRect(0, 0, W, H); }
     }
     if (s.beams) { ctx.globalCompositeOperation = 'lighter'; for (let b = 0; b < 3; b++) { const ang = -Math.PI / 2 + Math.sin(t * (0.9 + b * 0.37) + b * 2) * 0.6, ox = W * (0.25 + b * 0.25), oy = H * 1.02; const g = ctx.createLinearGradient(ox, oy, ox + Math.cos(ang) * H, oy + Math.sin(ang) * H); g.addColorStop(0, 'rgba(255,245,220,0.35)'); g.addColorStop(1, 'rgba(255,245,220,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + Math.cos(ang - 0.09) * H * 1.2, oy + Math.sin(ang - 0.09) * H * 1.2); ctx.lineTo(ox + Math.cos(ang + 0.09) * H * 1.2, oy + Math.sin(ang + 0.09) * H * 1.2); ctx.closePath(); ctx.fill(); } ctx.globalCompositeOperation = 'source-over'; }
     if (s.siren) { const p = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * 0.7); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = `rgba(255,0,0,${0.35 * p})`; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over'; }
     if (s.faces === 'window' && fam.length) { // souvenirs : les visages apparaissent doucement, comme des reflets dans la vitre
       const per = (s.t1 - s.t0 - 1) / Math.min(6, fam.length);
-      for (let j = 0; j < Math.min(6, fam.length); j++) { const st = s.t0 + 0.5 + j * per * 0.55, p = clamp((t - st) / 2.2); if (p <= 0 || p >= 1) continue; const id = fam[(j * 3 + 1) % fam.length]; faceAt(id, W * (0.25 + 0.5 * rnd(j + 200)), H * (0.3 + 0.35 * rnd(j + 201)), W * 0.36, 0.42 * Math.sin(p * Math.PI)); }
+      for (let j = 0; j < Math.min(6, fam.length); j++) { const st = s.t0 + 0.5 + j * per * 0.55, p = clamp((t - st) / 2.2); if (p <= 0 || p >= 1) continue; const id = fam[(j * 3 + 1) % fam.length]; realAt(id, j % 2 ? 2 : 1, W * (0.28 + 0.44 * rnd(j + 200)), H * (0.3 + 0.3 * rnd(j + 201)), W * 0.62, 0.8 * Math.sin(p * Math.PI), 1, 'screen'); }
     }
     if (s.faces === 'rush' && fam.length) { // la famille dévale l'escalier devant la caméra
-      const span = (s.t1 - s.t0 - 0.8) / fam.length;
-      for (let j = 0; j < fam.length; j++) { const st = s.t0 + 0.4 + j * span, p = (t - st) / 0.9; if (p <= 0 || p >= 1) continue; once('wh' + j, () => F?.whoosh(getAudio().currentTime + 0.02, 0.5)); const side = j % 2 ? 1 : -1; faceAt(fam[j], W / 2 + side * W * (0.05 + 0.28 * p), H * (0.42 + 0.25 * p), W * (0.35 + 0.9 * p * p), clamp(Math.sin(p * Math.PI) * 1.4), 0.65 + 0.35 * Math.sin(p * Math.PI)); }
+      const n = fam.length, span = (s.t1 - s.t0 - 1.2) / n, [vx, vy] = vis.at(0.5, 0.5);
+      ctx.save(); if (!o.reduced) ctx.filter = 'blur(' + Math.round(3 * S) + 'px)';
+      for (let j = n - 1; j >= 0; j--) {
+        const st = s.t0 + 0.3 + j * span + rnd(j + 400) * 0.3, p = (t - st) / 1.3; if (p <= 0 || p >= 1) continue;
+        once('wh' + j, () => F?.whoosh(getAudio().currentTime + 0.02, 0.45));
+        // entre par le bas de l'image (tout près de la caméra) et file vers le fond du couloir
+        const q = 1 - (1 - p) ** 2.2, side = (rnd(j + 401) - 0.5) * 0.45, h = lerp(H * 1.15, H * 0.13, q) * (0.85 + 0.25 * rnd(j + 402));
+        const x = lerp(W * (0.5 + side), vx + side * W * 0.06, q), y = lerp(H * 1.5, vy + H * 0.16, q);
+        ctx.globalAlpha = clamp(Math.min(p * 5, (1 - p) * 3)) * 0.93;
+        person(x, y, h, t * 9 + j * 1.7);
+      }
+      ctx.restore(); ctx.globalAlpha = 1;
     }
     if (s.door && tune.gap) {
       const [x, y] = vis.at(...tune.gap), before = t < CUES.clang, kk = before ? 1 - ease(clamp((t - s.t0) / (CUES.clang - s.t0))) : 0;
@@ -262,32 +326,50 @@ export async function playOpening(o) {
       if (!on) ctx.fillRect(0, 0, W, H);
       else {
         once('voice', () => o.voice && setTimeout(() => o.voice(o.fam[Math.floor(rnd(7) * o.fam.length)]), 2000));
-        const dt = t - CUES.torch, bx = W * (0.2 + 0.6 * ease(clamp(dt / 4.5))) + Math.sin(t * 2.3) * 12 * S, by = H * (0.5 + 0.06 * Math.sin(dt * 1.3)), br = W * (0.32 + 0.04 * Math.sin(t * 5));
+        const dt = t - CUES.torch, [tx, ty] = vis.at(...tune.torch), [ex, ey] = vis.at(0.72, 0.5), kk = ease(clamp(dt / 3.2)), bx = lerp(tx + W * 0.25, ex, kk) + Math.sin(t * 2.3) * 12 * S, by = lerp(ty, ey, kk) + Math.sin(dt * 1.3) * 10 * S, br = W * (0.34 + 0.04 * Math.sin(t * 5));
         // visages dans le faisceau
-        for (let j = 0; j < Math.min(5, fam.length); j++) { const fx = W * (0.15 + j * 0.18), fy = H * (0.47 + (j % 2) * 0.08), d = Math.abs(fx - bx) / br; if (d < 1.2) faceAt(fam[(j * 5 + 2) % fam.length], fx, fy, W * 0.3, clamp(1.2 - d), clamp(1.1 - d)); }
+        for (let j = 0; j < Math.min(5, fam.length); j++) { const fx = W * (0.15 + j * 0.18), fy = H * (0.47 + (j % 2) * 0.08), d = Math.abs(fx - bx) / br; if (d < 1.2) realAt(fam[(j * 5 + 2) % fam.length], [7, 3, 6, 7, 4][j], fx, fy, W * 0.42, clamp(1.3 - d), clamp(1.15 - d)); }
         const g = mg; // calque d'obscurité percé par le faisceau
         g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.fillStyle = 'rgba(0,0,0,0.97)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'destination-out';
         const gr = g.createRadialGradient(bx, by, 0, bx, by, br); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.6, 'rgba(0,0,0,0.85)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
         ctx.drawImage(mask, 0, 0);
-        glow(bx, by, br * 0.8, warm, 0.18);
+        glow(bx, by, br * 0.8, warm, 0.18); glow(tx, ty, W * 0.08, dot, 0.6);
         if (dt < 0.12) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
       }
       ctx.restore();
     }
+    const flick = (d) => (d < 0 ? 0 : d < 0.08 ? 1 : d < 0.18 ? 0.15 : d < 0.26 ? 1 : d < 0.34 ? 0.3 : d < 0.5 ? 0.85 : 1);
+    if (s.lightsOn) {
+      const dt = t - s.t0, on = flick(dt - 0.35);
+      if (on > 0.5) once('lon', () => F?.flicker(getAudio().currentTime + 0.02, 0.8));
+      ctx.fillStyle = `rgba(0,0,0,${0.93 * (1 - on)})`; ctx.fillRect(0, 0, W, H);
+      if (on) for (const [u, v, r, rgb] of tune.lamps || []) { const [x, y] = vis.at(u, v); glow(x, y, r * vis.dw, spr(rgb), 0.4 * on); }
+    }
     if (s.title) {
-      const dt = t - CUES.title;
-      ctx.fillStyle = `rgba(0,0,0,${clamp(0.75 - dt / 10, 0.45)})`; ctx.fillRect(0, 0, W, H);
-      const flick = (d) => (d < 0 ? 0 : d < 0.08 ? 1 : d < 0.18 ? 0.15 : d < 0.26 ? 1 : d < 0.34 ? 0.3 : 1);
-      const on1 = flick(dt) * (0.92 + 0.08 * Math.sin(t * 30)), on2 = flick(dt - 0.5) * (0.92 + 0.08 * Math.sin(t * 27 + 1));
-      neon('BUNKER', W / 2, H * 0.33, Math.round(W * 0.2), on1);
-      neon('FAMILY', W / 2, H * 0.33 + W * 0.21, Math.round(W * 0.2), on2);
-      if (dt > 0) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.2 * on1; ctx.drawImage(redGlow, W * 0.05, H * 0.33 - W * 0.35, W * 0.9, W * 0.8); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+      const dt = t - CUES.title, P = store.img.affiche;
+      const on1 = flick(dt) * (0.93 + 0.07 * Math.sin(t * 30) * Math.sin(t * 7)), on2 = flick(dt - 0.5) * (0.92 + 0.08 * Math.sin(t * 27 + 1));
+      if (P) {
+        // fond noir ; l'affiche en grand (titre sur toute la largeur), lent zoom ; bords fondus dans le noir
+        if (!posterOff) posterOff = makePosterOff(P);
+        const z = 1.32 + 0.08 * clamp(dt / 14), pw = W * z, ph = pw * P.height / P.width, px = (W - pw) / 2, py = H * 0.4 - ph / 2;
+        const fadeEdge = (src, a) => { ctx.globalAlpha = a; ctx.drawImage(src, px, py, pw, ph); ctx.globalAlpha = 1; };
+        fadeEdge(posterOff, 1); fadeEdge(P, clamp(on1));
+        // fondu haut/bas de l'affiche vers le fond
+        for (const [y0, y1] of [[py, py + ph * 0.18], [py + ph, py + ph * 0.8]]) { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); }
+        // éclairs
+        for (const tb of [3.2, 3.45, 8.1, 11.7]) { const d = dt - tb; if (d > 0 && d < 0.25 && !o.reduced) { const [u, v] = TUNE.affiche.bolt; glow(px + u * pw, py + v * ph, pw * 0.5, dot, 0.6 * (1 - d / 0.25)); ctx.fillStyle = `rgba(255,220,220,${0.12 * (1 - d / 0.25)})`; ctx.fillRect(0, 0, W, H); } }
+        ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.18 * on1; ctx.drawImage(redGlow, -W * 0.2, py - ph * 0.3, W * 1.4, ph * 1.8); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+      } else {
+        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+        neon('BUNKER', W / 2, H * 0.33, Math.round(W * 0.2), on1);
+        neon('FAMILY', W / 2, H * 0.33 + W * 0.21, Math.round(W * 0.2), on2);
+      }
       if (o.gift && t > CUES.dedication) {
         const p = clamp((t - CUES.dedication) / 1.8);
         ctx.save(); ctx.globalAlpha = p; ctx.textAlign = 'center'; ctx.fillStyle = '#ffe9c8'; ctx.shadowColor = 'rgba(255,180,90,0.8)'; ctx.shadowBlur = 18 * S;
         ctx.font = `${Math.round(W * 0.085)}px 'Snell Roundhand', 'Segoe Script', 'Brush Script MT', 'Apple Chancery', cursive`;
-        ctx.fillText(`Joyeux Noël, ${o.gift.prenom}`, W / 2, H * 0.72);
-        if (o.gift.message) { ctx.font = `italic ${Math.round(W * 0.042)}px Georgia, serif`; ctx.shadowBlur = 8 * S; wrapText(o.gift.message, W / 2, H * 0.72 + W * 0.09, W * 0.8, W * 0.055); }
+        ctx.fillText(`Joyeux Noël, ${o.gift.prenom}`, W / 2, H * 0.73);
+        if (o.gift.message) { ctx.font = `italic ${Math.round(W * 0.042)}px Georgia, serif`; ctx.shadowBlur = 8 * S; wrapText(o.gift.message, W / 2, H * 0.73 + W * 0.09, W * 0.8, W * 0.055); }
         ctx.restore();
       }
       const fo = clamp((t - (CUES.end - 2.5)) / 2.5); if (fo) { ctx.fillStyle = `rgba(0,0,0,${fo})`; ctx.fillRect(0, 0, W, H); }
@@ -295,6 +377,7 @@ export async function playOpening(o) {
     // ── particules d'ambiance ──
     if (s.snow) snow(t, s.snow, s.img === '07_horizon' ? 0.3 : 0);
     if (s.ash && !s.blast) ash(t, s.ash);
+    if (s.embers && !s.blast) embers(t, s.embers);
     // ── finition : étalonnage, éclat lumineux, grain, vignette, fondus entre plans ──
     grade(s.grade);
     if (!o.reduced) {

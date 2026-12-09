@@ -1,0 +1,2 @@
+// GÉNÉRÉ par tools/build_expressions.mjs — portraits réalistes disponibles (web/generated/expr/<id>.webp, 8 vignettes 160×200)
+export default {"w":160,"h":200,"frames":["neutre","heureux","hilare","surpris","mefiant","furieux","triste","panique"],"ids":["eric","valerie","clement","marie","pierre","maelle","xavier","caroline","louis","sacha","salome","didier","nathalie","antonin","lise","jean_pierre","martine","monstre","contamine","abou","jadis","brocanteur","leonie"]};

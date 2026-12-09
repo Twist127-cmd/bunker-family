@@ -1,6 +1,6 @@
 // Images de la cinématique d'ouverture (générées par IA, voir docs/CINEMATIQUE_IMAGES.md) :
-// assets/cine/<nom>.(png|jpg|jpeg|webp) → web/cine/<nom>.webp, 864 px de large max, qualité 0,82.
-// Le nom doit commencer comme dans la liste (01_ciel, 02_maison…) : « 01_ciel_v3.png » convient.
+// assets/cine/<nom>.(png|jpg|jpeg|webp) → web/cine/<nom>.webp, 1296 px max sur le plus grand côté, qualité 0,82.
+// Le nom doit commencer comme dans la liste (01_ciel, 02_maison…) : « 01_ciel_v3.png » convient ; l'affiche : un fichier qui commence par « Affiche ».
 // La conversion se fait dans Edge (canvas), sans dépendance.   Usage : node tools/build_cine.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,7 +11,7 @@ const IMGS = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'opening.js'), 'u
 
 const SRC = path.join(ROOT, 'assets', 'cine');
 const OUT = path.join(ROOT, 'web', 'cine');
-const MAXW = 864, Q = 0.82;
+const MAXS = 1296, Q = 0.82; // plus grand côté : 864 × 1296 pour un plan vertical, 1296 × 864 pour l'affiche
 fs.mkdirSync(OUT, { recursive: true });
 const all = fs.existsSync(SRC) ? fs.readdirSync(SRC).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)) : [];
 const MIMES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' };
@@ -28,7 +28,7 @@ try {
     const b64 = fs.readFileSync(path.join(SRC, f)).toString('base64');
     const out = await page.evaluate(`(async () => {
       const img = new Image(); img.src = 'data:${mime};base64,${b64}'; await img.decode();
-      const k = Math.min(1, ${MAXW} / img.naturalWidth), W = Math.round(img.naturalWidth * k), H = Math.round(img.naturalHeight * k);
+      const k = Math.min(1, ${MAXS} / Math.max(img.naturalWidth, img.naturalHeight)), W = Math.round(img.naturalWidth * k), H = Math.round(img.naturalHeight * k);
       const c = new OffscreenCanvas(W, H), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, W, H);
       const blob = await c.convertToBlob({ type: 'image/webp', quality: ${Q} });
       const u = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000));
