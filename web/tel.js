@@ -13,7 +13,7 @@ import { drawRoom, envOf, ptext, ptextW, P } from './hd.js';
 import { playNight, cineActive } from './cine.js';
 import { playOpening, preloadOpening, openingActive } from './opening.js';
 import { drawTitle, preloadTitle } from './title.js';
-import { drawReal, realReady, preloadReal } from './real.js';
+import { drawFace, realReady, preloadReal } from './real.js';
 
 const $ = (id) => document.getElementById(id);
 const head = $('head'), main = $('main'), foot = $('foot');
@@ -46,7 +46,7 @@ const rgba = new ImageData(W, 280);
 function blit(canvas, w, h) { toRGBA(scratch, rgba.data); canvas.getContext('2d').putImageData(rgba, 0, 0, 0, 0, w, h); }
 // Portraits : version réaliste (fiches d'expressions IA) dès qu'elle est chargée, sinon pixel art.
 // Réaliste : fondu entre expressions, respiration, petit mouvement quand le personnage parle, gris si absent.
-const PS = 192, pstate = new WeakMap();
+const PS = 320, pstate = new WeakMap();
 function drawPortrait(canvas, idx, expr, anim = false, talking = false, dim = false) {
   const c = idx >= 0 ? ch(idx) : null;
   if (c && realReady(c.id)) { drawRealPortrait(canvas, c.id, expr || 'neutre', anim, talking, dim); return; }
@@ -88,17 +88,15 @@ function drawRealPortrait(canvas, id, expr, anim, talking, dim) {
   st.key = key;
   if (canvas.width !== PS) { canvas.width = canvas.height = PS; canvas.classList.add('real'); }
   const g = canvas.getContext('2d'), t = now / 1000;
-  // respiration + léger balancement ; quand il parle : petits hochements
+  // respiration + léger balancement ; quand il parle : petits hochements. Cadrage centré sur le visage.
   let sc = 1, dx = 0, dy = 0;
-  if (moving) { sc += 0.012 + 0.012 * Math.sin(t * 1.6 + id.length); dx = Math.sin(t * 0.55 + id.length) * PS * 0.006; if (talking) dy = Math.abs(Math.sin(t * 8.5)) * PS * 0.012; }
-  // vignette entière (4:5) à peine réduite : la tête garde de l'air ; les côtés se fondent dans le fond
-  const h = PS * 1.1 * sc, w = h * 0.8, x = (PS - w) / 2 + dx, y = dy - PS * 0.02;
+  if (moving) { sc += 0.02 + 0.015 * Math.sin(t * 1.6 + id.length); dx = Math.sin(t * 0.55 + id.length) * 0.008; if (talking) dy = -Math.abs(Math.sin(t * 8.5)) * 0.012; }
+  const o = { fy: 0.3, sc, dx, dy };
   g.globalAlpha = 1; g.filter = dim ? 'grayscale(0.7) brightness(0.55)' : 'none';
   g.fillStyle = '#120807'; g.fillRect(0, 0, PS, PS);
-  if (k < 1 && st.prev) drawReal(g, id, st.prev, x, y, w, h, 0);
-  g.globalAlpha = k < 1 && st.prev ? k : 1; drawReal(g, id, expr, x, y, w, h, 0);
+  if (k < 1 && st.prev) drawFace(g, id, st.prev, PS, PS, o);
+  g.globalAlpha = k < 1 && st.prev ? k : 1; drawFace(g, id, expr, PS, PS, o);
   g.globalAlpha = 1; g.filter = 'none';
-  for (const [x0, x1] of [[x - 1, x + PS * 0.09], [x + w + 1, x + w - PS * 0.09]]) { const gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, '#120807'); gr.addColorStop(1, 'rgba(18,8,7,0)'); g.fillStyle = gr; g.fillRect(Math.min(x0, x1), 0, Math.abs(x1 - x0), PS); }
 }
 // trio de l'écran titre : portraits réalistes qui défilent en fondu (repli : pixel art)
 function drawTrio(c, j) {
@@ -108,8 +106,9 @@ function drawTrio(c, j) {
   preloadReal([cur, prev, idOf(step + 1)]);
   if (!realReady(cur)) { drawPortrait(c, pick(step), expr, j === 0, false, j !== 0); return; }
   const g = c.getContext('2d'), a = reduced ? 1 : Math.min(1, fr * 3.5);
-  g.globalAlpha = 1; if (a < 1 && realReady(prev)) drawReal(g, prev, expr, 0, 0, c.width, c.height); else { g.fillStyle = '#120807'; g.fillRect(0, 0, c.width, c.height); }
-  g.globalAlpha = a; drawReal(g, cur, expr, 0, 0, c.width, c.height); g.globalAlpha = 1;
+  const o = { fy: 0.3 };
+  g.globalAlpha = 1; g.fillStyle = '#120807'; g.fillRect(0, 0, c.width, c.height); if (a < 1 && realReady(prev)) drawFace(g, prev, expr, c.width, c.height, o);
+  g.globalAlpha = a; drawFace(g, cur, expr, c.width, c.height, o); g.globalAlpha = 1;
 }
 // portrait fixe (cinématiques)
 const pcache = new Map();
@@ -188,7 +187,7 @@ S.title = () => {
     main: `<div class="title-wrap tt"><canvas class="tt-bg" data-hero="1"></canvas><div class="tt-space"></div>
       <div class="plate">${gift ? 'POUR ' + esc(gift.toUpperCase()) : 'SURVIE FAMILIALE'}</div>
       <p class="quote">${gift && C.cadeau.message ? esc(C.cadeau.message) + '<br>' : ''}« Survivre à la fin du monde, c'est facile. Survivre à sa famille, beaucoup moins. »</p>
-      <div class="trio">${[-1, 0, 1].map((j) => `<canvas width="240" height="300" data-trio="${j}" class="${j ? 'dim' : ''}"></canvas>`).join('')}</div>
+      <div class="trio">${[-1, 0, 1].map((j) => `<canvas width="320" height="400" data-trio="${j}" class="${j ? 'dim' : ''}"></canvas>`).join('')}</div>
       <div class="menu">${items.map((it, i) => `<button class="btn ${i === 0 ? 'primary' : ''}" data-act="sel:${i}">${esc(it.l)}</button>`).join('')}</div></div>`,
   };
 };

@@ -22,3 +22,14 @@ export function drawReal(ctx, id, expr, x, y, w, h, fy = 0.4) {
   ctx.drawImage(img, fi * fw + (fw - sw) / 2, (fh - sh) * fy, sw, sh, x, y, w, h);
   return true;
 }
+
+// Portrait dans (0, 0, W, H), en « cover » : toute la photo de la case (déjà centrée sur le visage), au même cadrage
+// pour tout le monde — rien ne peut décentrer l'image. sc / dx / dy : respiration, balancement (fractions de W).
+export function drawFace(ctx, id, expr, W, H, o = {}) {
+  const img = loadReal(id); if (!img || !img.complete || !img.naturalWidth) return false;
+  const fi = Math.max(0, REAL_FRAMES.indexOf(expr)), s = Math.max(W / EXPR.w, H / EXPR.h) * (o.sc ?? 1);
+  const dw = EXPR.w * s, dh = EXPR.h * s;
+  const x = (W - dw) / 2 + (o.dx ?? 0) * W, y = (H - dh) * (o.fy ?? 0.3) + (o.dy ?? 0) * W;
+  ctx.drawImage(img, fi * EXPR.w, 0, EXPR.w, EXPR.h, x, y, dw, dh);
+  return true;
+}
