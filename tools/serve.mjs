@@ -7,6 +7,8 @@ import { ROOT } from './lib/root.mjs';
 const PORT = +(process.env.PORT || 5173);
 // --dist : sert la version en ligne préparée par tools/build_web.mjs (dist/), pour la tester avant publication
 const DIST = process.argv.includes('--dist');
+// --lan : joignable depuis les autres appareils du réseau local (téléphone sur le même Wi-Fi), pour tester sur un vrai téléphone
+const LAN = process.argv.includes('--lan');
 const BASE = DIST ? path.join(ROOT, 'dist') : ROOT;
 const ALLOWED = ['web', 'ui', 'core'];
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.m4a': 'audio/mp4', '.css': 'text/css; charset=utf-8', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
@@ -27,6 +29,7 @@ const server = http.createServer((req, res) => {
     res.end(data);
   });
 });
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, LAN ? '0.0.0.0' : '127.0.0.1', async () => {
   console.log(`\n  BUNKER FAMILY — simulateur web prêt :  http://localhost:${PORT}/\n  Mode développeur :                     http://localhost:${PORT}/web/?dev\n  (Ctrl+C pour arrêter)\n`);
+  if (LAN) { const os = await import('node:os'); for (const l of Object.values(os.networkInterfaces()).flat()) if (l && l.family === 'IPv4' && !l.internal) console.log(`  Sur le téléphone (même Wi-Fi) :         http://${l.address}:${PORT}/web/tel.html?pour=marie\n`); }
 });
