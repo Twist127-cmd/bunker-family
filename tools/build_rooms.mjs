@@ -20,9 +20,19 @@ const DEFAUT = {
   dehors: '09_jardin.png',
   toit: '07_horizon.png',
 };
+// images déposées sous leur propre nom : reconnues par mots-clés (le nom exact <salle>.png marche aussi)
+const ALIAS = {
+  generateur: /^g[ée]n[ée]rateur r[ée]tro/i, generateur_abime: /^g[ée]n[ée]rateur.*p[ée]nombre/i,
+  reserve: /garde-manger|r[ée]serve/i, radio: /^radio/i, cuisine: /^cuisine/i, piece: /^porte verrouill/i, dortoir: /^dortoir/i,
+};
 const MAXS = 1600, Q = 0.82;
 
-const find = (dir, base) => { if (!fs.existsSync(dir)) return null; const f = fs.readdirSync(dir).find((x) => new RegExp(`^${base}\\.(png|jpe?g|webp)$`, 'i').test(x)); return f ? path.join(dir, f) : null; };
+const find = (dir, base) => {
+  if (!fs.existsSync(dir)) return null;
+  const L = fs.readdirSync(dir).filter((x) => /\.(png|jpe?g|webp)$/i.test(x));
+  const f = L.find((x) => new RegExp(`^${base}\\.(png|jpe?g|webp)$`, 'i').test(x)) || (ALIAS[base] && L.find((x) => ALIAS[base].test(x.normalize('NFC'))));
+  return f ? path.join(dir, f) : null;
+};
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of fs.readdirSync(OUT)) fs.unlinkSync(path.join(OUT, f));
 const page = await openPage('about:blank');
@@ -42,8 +52,9 @@ try {
         return { w, h, b64: btoa(s) };
       })()`);
       fs.writeFileSync(path.join(OUT, s + suf + '.webp'), Buffer.from(r.b64, 'base64'));
-      if (!suf) meta[s] = { src: path.basename(file).replace(/\.[^.]+$/, ''), w: r.w, h: r.h, bad: false };
-      else meta[s].bad = true;
+      const nom = path.basename(file).replace(/\.[^.]+$/, '').normalize('NFC'); // NFC : clé des réglages de web/rooms.js
+      if (!suf) meta[s] = { src: nom, w: r.w, h: r.h, bad: false };
+      else { meta[s].bad = true; meta[s].srcBad = nom; }
       console.log((s + suf).padEnd(18), path.relative(CINE, file), `${r.w}×${r.h}`, Math.round(fs.statSync(path.join(OUT, s + suf + '.webp')).size / 1024) + ' Ko');
     }
   }

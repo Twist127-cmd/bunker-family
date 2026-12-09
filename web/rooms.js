@@ -12,6 +12,14 @@ const TUNE = {
   '12_noir': { focus: [0.5, 0.5], lamps: [], keep: true },
   '09_jardin': { focus: [0.5, 0.58], out: true },
   '07_horizon': { focus: [0.5, 0.3], out: true },
+  // images dédiées (assets/cine/salles) ; 5e valeur : 'blink' voyant qui clignote, 'spark' étincelles, 'keep' reste allumé
+  'Générateur rétro dans un bunker de Noël': { focus: [0.5, 0.5], lamps: [[0.16, 0.15, 0.14, '255,190,110'], [0.81, 0.19, 0.14, '255,190,110'], [0.02, 0.24, 0.06, '255,170,90'], [0.41, 0.37, 0.025, '255,30,20', 'blink']] },
+  'Générateur diesel de Noël dans la pénombre': { focus: [0.5, 0.5], dark: 0.08, lamps: [[0.34, 0.06, 0.15, '255,180,100'], [0.74, 0.22, 0.12, '255,180,100'], [0.57, 0.41, 0.025, '255,30,20', 'blink'], [0.89, 0.6, 0.05, '190,210,255', 'spark']] },
+  'Garde-manger souterrain de Noël': { focus: [0.5, 0.45], lamps: [[0.06, 0.14, 0.13, '255,190,110'], [0.9, 0.14, 0.13, '255,190,110'], [0.63, 0.62, 0.05, '255,170,90']] },
+  'Radio vintage de Noël dans un bunker': { focus: [0.55, 0.5], lamps: [[0.54, 0.14, 0.16, '255,190,110'], [0.85, 0.56, 0.06, '255,170,90'], [0.32, 0.5, 0.05, '255,190,90', 'keep']] },
+  'Cuisine-bunker rustique décorée pour Noël': { focus: [0.45, 0.45], lamps: [[0.13, 0.14, 0.14, '255,190,110'], [0.88, 0.21, 0.13, '255,190,110'], [0.46, 0.71, 0.04, '120,160,255', 'keep']] },
+  'Porte verrouillée dans un sous-sol abandonné': { focus: [0.5, 0.45], dark: 0.05, lamps: [[0.455, 0.13, 0.16, '255,200,130'], [0.52, 0.9, 0.12, '140,180,255', 'keep']] },
+  'Dortoir souterrain de Noël chaleureux': { focus: [0.5, 0.45], lamps: [[0.56, 0.07, 0.15, '255,190,110'], [0.61, 0.23, 0.09, '255,180,100'], [0.34, 0.26, 0.08, '255,180,100']] },
 };
 const DEF = { focus: [0.5, 0.5], lamps: [] };
 
@@ -35,7 +43,7 @@ export function drawRealRoom(ctx, name, W, H, t, e = {}, fx = {}) {
   const worn = (e.security ?? 60) < 30 || (e.energy ?? 60) < 25 || (e.morale ?? 60) < 25;
   let im = load(name); if (worn && m.bad && ok(load(name, true))) im = load(name, true);
   if (!ok(im)) return false;
-  const T = TUNE[m.src] || DEF, still = fx.reduced || fx.still;
+  const T = (im === cache[name + '_abime'] && TUNE[m.srcBad]) || TUNE[m.src] || DEF, still = fx.reduced || fx.still;
 
   // cadrage « cover » autour du point focal, léger travelling lent
   const z = still ? 1.04 : 1.07 + 0.02 * Math.sin(t / 9000);
@@ -57,9 +65,25 @@ export function drawRealRoom(ctx, name, W, H, t, e = {}, fx = {}) {
     let dark = (1 - en) * 0.42 + (e.night ? 0.36 : 0) + (cut ? 0.55 : 0) + (lit ? 0 : 0.28) + (T.dark || 0);
     if (T.keep) dark *= 0.5; // la photo est déjà dans le noir (lampe torche)
     if (dark > 0.01) { ctx.fillStyle = `rgba(6,4,10,${clamp(dark, 0, 0.82)})`; ctx.fillRect(0, 0, W, H); }
+    // voyants, étincelles, lumières indépendantes du courant
+    ctx.globalCompositeOperation = 'lighter';
+    for (const [u, v, r, rgb, kind] of T.lamps || []) {
+      if (!kind) continue;
+      let k = 0;
+      if (kind === 'blink') k = cut ? 0 : Math.sin(t / 260) > 0 ? 0.7 : 0.08;
+      else if (kind === 'spark') k = !still && hash(Math.floor(t / 45)) > 0.72 ? 0.5 + 0.5 * hash(Math.floor(t / 45) * 7) : 0;
+      else k = 0.22 * (0.85 + 0.15 * Math.sin(t / 500 + u * 7));
+      if (k <= 0) continue;
+      const [lx, ly] = P(u, v), R = r * dw;
+      const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, R);
+      g.addColorStop(0, `rgba(${rgb},${k})`); g.addColorStop(1, `rgba(${rgb},0)`);
+      ctx.fillStyle = g; ctx.fillRect(lx - R, ly - R, R * 2, R * 2);
+    }
+    ctx.globalCompositeOperation = 'source-over';
     if (lit) {
       ctx.globalCompositeOperation = 'lighter';
-      for (const [u, v, r, rgb] of T.lamps || []) {
+      for (const [u, v, r, rgb, kind] of T.lamps || []) {
+        if (kind) continue;
         const [lx, ly] = P(u, v), R = r * dw * (0.9 + 0.1 * Math.sin(t / 900 + u * 9));
         const k = (0.16 + 0.12 * en) * (hash(n * 3 + Math.round(u * 50)) < 0.05 ? 0.6 : 1);
         const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, R);
