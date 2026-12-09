@@ -62,11 +62,21 @@ try {
       const row = rows[r];
       // hauteur de la vignette : jusqu'à la rangée précédente (ou même pas que la rangée suivante pour la première)
       const pitch = r > 0 ? row[0][1] - rows[r - 1][0][3] : (rows[1] ? rows[1][0][1] - rows[0][0][3] : (row[0][2] - row[0][0]) * 1.25);
-      const cells = row.map(([x0, y0, x1]) => { const w = x1 - x0, cx = (x0 + x1) / 2, top = y0 - pitch + pitch * 0.06, h = y0 - top + 2; const cw = Math.min(w * 1.02, h * 0.8); return [Math.round(cx - cw / 2), Math.round(top), Math.round(cw), Math.round(Math.min(h, cw * 1.25))]; });
+      const cells = row.map(([x0, y0, x1]) => { const w = x1 - x0, cx = (x0 + x1) / 2, top = y0 - pitch + pitch * 0.05, h = y0 - top - 4; const cw = Math.min(w * 1.02, h * 0.8); return [Math.round(cx - cw / 2), Math.round(top), Math.round(cw), Math.round(Math.min(h, cw * 1.25))]; });
       const out = await page.evaluate(`(async () => {
         const img = new Image(); img.src = 'data:image/png;base64,${b64}'; await img.decode();
+        // retire les traits clairs du cadre de la fiche en haut et en bas de chaque case
+        const src = new OffscreenCanvas(img.naturalWidth, img.naturalHeight), sg = src.getContext('2d'); sg.drawImage(img, 0, 0);
+        const lum = (x, y, w) => { const d = sg.getImageData(x, y, w, 1).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; return s / (d.length / 4); };
+        const cells = ${JSON.stringify(cells)}.map(([x, y, w, h]) => {
+          const ref = [...Array(10)].map((_, i) => lum(x + 4, y + 14 + i, w - 8)).sort((a, b) => a - b)[5];
+          let t = 0; for (let i = 0; i < 12; i++) if (lum(x + 4, y + i, w - 8) > ref + 22) t = i + 2;
+          const refB = [...Array(10)].map((_, i) => lum(x + 4, y + h - 24 + i, w - 8)).sort((a, b) => a - b)[5];
+          let b = 0; for (let i = 0; i < 8; i++) if (lum(x + 4, y + h - 1 - i, w - 8) > refB + 22) b = i + 2;
+          return [x, y + t, w, h - t - b];
+        });
         const c = new OffscreenCanvas(${FW * 8}, ${FH}), g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
-        ${JSON.stringify(cells)}.forEach(([x, y, w, h], i) => { const s = Math.max(${FW} / w, ${FH} / h); const dw = w * s, dh = h * s; g.save(); g.beginPath(); g.rect(i * ${FW}, 0, ${FW}, ${FH}); g.clip(); g.drawImage(img, x, y, w, h, i * ${FW} + (${FW} - dw) / 2, 0, dw, dh); g.restore(); });
+        cells.forEach(([x, y, w, h], i) => { const s = Math.max(${FW} / w, ${FH} / h); const dw = w * s, dh = h * s; g.save(); g.beginPath(); g.rect(i * ${FW}, 0, ${FW}, ${FH}); g.clip(); g.drawImage(img, x, y, w, h, i * ${FW} + (${FW} - dw) / 2, 0, dw, dh); g.restore(); });
         const u = new Uint8Array(await (await c.convertToBlob({ type: 'image/webp', quality: 0.85 })).arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s);
       })()`);
       fs.writeFileSync(path.join(OUT, ids[r] + '.webp'), Buffer.from(out, 'base64'));

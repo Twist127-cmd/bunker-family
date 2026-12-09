@@ -223,3 +223,6 @@ table.kv td:last-child { text-align: right; font-weight: 700; }
   .tt .menu .btn { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
   .tt .menu { display: flex; flex-direction: column; gap: 6px; }
 }
+
+/* portraits réalistes */
+canvas.real { image-rendering: auto; }

@@ -243,7 +243,7 @@ export async function playOpening(o) {
   const frame = () => {
     if (done) return;
     raf = requestAnimationFrame(frame);
-    const t = window.__bfCineT ?? clock(); // __bfCineT : figer un instant (outil de capture)
+    const t = Math.max(0, window.__bfCineT ?? clock()); // __bfCineT : figer un instant (outil de capture)
     if (t > CUES.end + 0.3) { end(); return; }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
     const s = SH.find((x) => t >= x.t0 && t < x.t1) || SH[SH.length - 1];

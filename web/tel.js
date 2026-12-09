@@ -44,7 +44,14 @@ const IN_GAME = ['daystart', 'event', 'result', 'free', 'freeres', 'target'];
 const scratch = new Framebuffer();
 const rgba = new ImageData(W, 280);
 function blit(canvas, w, h) { toRGBA(scratch, rgba.data); canvas.getContext('2d').putImageData(rgba, 0, 0, 0, 0, w, h); }
+// Portraits : version réaliste (fiches d'expressions IA) dès qu'elle est chargée, sinon pixel art.
+// Réaliste : fondu entre expressions, respiration, petit mouvement quand le personnage parle, gris si absent.
+const PS = 192, pstate = new WeakMap();
 function drawPortrait(canvas, idx, expr, anim = false, talking = false, dim = false) {
+  const c = idx >= 0 ? ch(idx) : null;
+  if (c && realReady(c.id)) { drawRealPortrait(canvas, c.id, expr || 'neutre', anim, talking, dim); return; }
+  if (c) preloadReal([c.id]);
+  if (canvas.width !== 56) { canvas.width = canvas.height = 56; canvas.classList.remove('real'); }
   scratch.noClip(); scratch.fill(0, 0, 56, 56, COL.brick0);
   if (idx < 0 || !ch(idx)) { blit(canvas, 56, 56); return; }
   const id = ch(idx).id;
@@ -69,6 +76,29 @@ function drawLogo(canvas) {
   ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(0, 0, 480, 192);
   bigText(ctx, 'BUNKER', 240, 28, P.amber, 7);
   bigText(ctx, 'FAMILY', 240, 104, P.yellow, 7);
+}
+function drawRealPortrait(canvas, id, expr, anim, talking, dim) {
+  const now = performance.now(), fade = 260;
+  let st = pstate.get(canvas);
+  if (!st || st.id !== id) { st = { id, expr, prev: null, t0: 0, key: '' }; pstate.set(canvas, st); }
+  if (st.expr !== expr) { st.prev = st.expr; st.expr = expr; st.t0 = now; }
+  const k = Math.min(1, (now - st.t0) / fade), moving = anim && !reduced;
+  const key = expr + dim + talking;
+  if (!moving && k >= 1 && st.key === key && canvas.width === PS) return; // image fixe déjà dessinée
+  st.key = key;
+  if (canvas.width !== PS) { canvas.width = canvas.height = PS; canvas.classList.add('real'); }
+  const g = canvas.getContext('2d'), t = now / 1000;
+  // respiration + léger balancement ; quand il parle : petits hochements
+  let sc = 1, dx = 0, dy = 0;
+  if (moving) { sc += 0.012 + 0.012 * Math.sin(t * 1.6 + id.length); dx = Math.sin(t * 0.55 + id.length) * PS * 0.006; if (talking) dy = Math.abs(Math.sin(t * 8.5)) * PS * 0.012; }
+  // vignette entière (4:5) à peine réduite : la tête garde de l'air ; les côtés se fondent dans le fond
+  const h = PS * 1.1 * sc, w = h * 0.8, x = (PS - w) / 2 + dx, y = dy - PS * 0.02;
+  g.globalAlpha = 1; g.filter = dim ? 'grayscale(0.7) brightness(0.55)' : 'none';
+  g.fillStyle = '#120807'; g.fillRect(0, 0, PS, PS);
+  if (k < 1 && st.prev) drawReal(g, id, st.prev, x, y, w, h, 0);
+  g.globalAlpha = k < 1 && st.prev ? k : 1; drawReal(g, id, expr, x, y, w, h, 0);
+  g.globalAlpha = 1; g.filter = 'none';
+  for (const [x0, x1] of [[x - 1, x + PS * 0.09], [x + w + 1, x + w - PS * 0.09]]) { const gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, '#120807'); gr.addColorStop(1, 'rgba(18,8,7,0)'); g.fillStyle = gr; g.fillRect(Math.min(x0, x1), 0, Math.abs(x1 - x0), PS); }
 }
 // trio de l'écran titre : portraits réalistes qui défilent en fondu (repli : pixel art)
 function drawTrio(c, j) {
@@ -408,7 +438,7 @@ function mount() {
   for (const c of main.querySelectorAll('canvas[data-p], canvas[data-bg], canvas[data-logo], canvas[data-hero], canvas[data-trio], canvas[data-unknown]')) {
     if (c.dataset.p !== undefined) {
       const idx = +c.dataset.p, e = c.dataset.e;
-      if (c.dataset.anim) { const talk = !!c.dataset.talk; live.push(() => drawPortrait(c, idx, e, true, talk && !!app.sc.typing)); } else drawPortrait(c, idx, e);
+      if (c.dataset.anim) { const talk = !!c.dataset.talk; live.push(() => drawPortrait(c, idx, e, true, talk && !!app.sc.typing)); } else live.push(() => drawPortrait(c, idx, e));
     } else if (c.dataset.bg !== undefined) { const h = +(c.dataset.h || 112); live.push(() => drawBg(c, c.dataset.bg, h)); }
     else if (c.dataset.logo) live.push(() => drawLogo(c));
     else if (c.dataset.hero) { const sp = main.querySelector('.tt-space'); let lastH = -1; live.push(() => { const h = Math.round(drawTitle(c, app.t / 1000, reduced)); if (h && h !== lastH && sp) { lastH = h; sp.style.height = h + 'px'; } }); }
@@ -507,7 +537,8 @@ function opening() {
   const voices = C.voices.voices || {};
   return cinema(() => playOpening({ vol: vol(), reduced, fam: app.fam.map((i) => ch(i).id), gift: giftInfo(), voice: (id) => { const v = voices[id]; if (v) for (let k = 0; k < 16; k++) setTimeout(() => platform.voice(v, vol(), k), k * 70); } }));
 }
-setTimeout(() => preloadOpening(), 1500); preloadTitle(); // images et musique de l'ouverture chargées en avance
+setTimeout(() => preloadOpening(), 1500); preloadTitle(); // images et musique de l'ouverture, affiche du titre
+setTimeout(() => preloadReal(C.characters.map((c) => c.id)), 2500); // portraits réalistes de tout le monde (~1 Mo)
 function nightCine() {
   const s = app.game.state, b = app.sc.bilan;
   const left = app.game.len() - s.day;
