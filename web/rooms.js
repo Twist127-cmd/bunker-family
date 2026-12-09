@@ -1,0 +1,97 @@
+// Décors réalistes des salles (téléphone) : une photo de la salle + l'état du bunker par-dessus
+// (énergie → pénombre et lampes qui grésillent, coupure, nuit, alerte rouge, moral bas → couleurs ternes, poussière).
+// Une salle sans image (voir tools/build_rooms.mjs) renvoie false : l'appelant dessine le pixel art.
+import ROOMS from './generated/rooms.js';
+
+// réglages par IMAGE source (une nouvelle image dédiée repart des réglages neutres) :
+// focus [u, v] point gardé au centre du cadrage ; lamps [u, v, rayon (× largeur), 'r,g,b'] ; out : extérieur ; dark : pénombre de base
+const TUNE = {
+  '13_bunker_large': { focus: [0.5, 0.5], lamps: [[0.59, 0.05, 0.2, '255,190,110'], [0.115, 0.3, 0.12, '255,180,100'], [0.41, 0.23, 0.12, '255,180,100'], [0.79, 0.55, 0.08, '255,170,90'], [0.26, 0.49, 0.06, '255,170,90']] },
+  '10_escalier': { focus: [0.5, 0.42], lamps: [[0.21, 0.14, 0.22, '255,190,110'], [0.39, 0.33, 0.12, '255,180,100'], [0.44, 0.4, 0.08, '255,180,100']] },
+  '11_porte': { focus: [0.5, 0.45], lamps: [] },
+  '12_noir': { focus: [0.5, 0.5], lamps: [], keep: true },
+  '09_jardin': { focus: [0.5, 0.58], out: true },
+  '07_horizon': { focus: [0.5, 0.3], out: true },
+};
+const DEF = { focus: [0.5, 0.5], lamps: [] };
+
+const cache = {};
+function load(name, bad) {
+  const k = name + (bad ? '_abime' : '');
+  if (!cache[k]) { const im = new Image(); im.decoding = 'async'; im.src = new URL(`./rooms/${k}.webp`, import.meta.url).href; cache[k] = im; }
+  return cache[k];
+}
+const ok = (im) => im && im.complete && im.naturalWidth > 0;
+export const hasRoom = (name) => !!ROOMS[name];
+export function roomReady(name) { return !!ROOMS[name] && ok(load(name)); }
+export function preloadRooms() { for (const n in ROOMS) { load(n); if (ROOMS[n].bad) load(n, true); } }
+
+const hash = (i) => { let t = Math.imul((i | 0) + 0x9e3779b9, 2654435761) >>> 0; t ^= t >>> 13; t = Math.imul(t, 1274126177) >>> 0; return ((t ^ (t >>> 16)) >>> 0) / 4294967296; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+export function drawRealRoom(ctx, name, W, H, t, e = {}, fx = {}) {
+  const m = ROOMS[name]; if (!m) return false;
+  const en = clamp((e.energy ?? 70) / 100, 0, 1), crisis = e.crisis || [], cut = crisis.includes('energy');
+  const worn = (e.security ?? 60) < 30 || (e.energy ?? 60) < 25 || (e.morale ?? 60) < 25;
+  let im = load(name); if (worn && m.bad && ok(load(name, true))) im = load(name, true);
+  if (!ok(im)) return false;
+  const T = TUNE[m.src] || DEF, still = fx.reduced || fx.still;
+
+  // cadrage « cover » autour du point focal, léger travelling lent
+  const z = still ? 1.04 : 1.07 + 0.02 * Math.sin(t / 9000);
+  const s = Math.max(W / m.w, H / m.h) * z, dw = m.w * s, dh = m.h * s;
+  const pan = still ? 0 : Math.sin(t / 5200) * 0.025 * W;
+  const x = clamp(W / 2 - T.focus[0] * dw + pan, W - dw, 0), y = clamp(H / 2 - T.focus[1] * dh, H - dh, 0);
+  ctx.save();
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.filter = worn && !m.bad ? 'saturate(0.65) contrast(1.06) brightness(0.92)' : (e.morale ?? 60) < 35 ? 'saturate(0.8)' : 'none';
+  ctx.drawImage(im, x, y, dw, dh);
+  ctx.filter = 'none';
+  const P = (u, v) => [x + u * dw, y + v * dh];
+
+  if (!T.out) {
+    // lampes : grésillent quand l'énergie baisse ; une lampe « éteinte » assombrit toute la pièce (la lumière est dans la photo)
+    const flick = (en < 0.35 ? 0.12 : 0.015) + (worn ? 0.05 : 0);
+    const n = Math.floor(t / 70);
+    const lit = !cut && !e.night && (still || hash(n) > flick);
+    let dark = (1 - en) * 0.42 + (e.night ? 0.36 : 0) + (cut ? 0.55 : 0) + (lit ? 0 : 0.28) + (T.dark || 0);
+    if (T.keep) dark *= 0.5; // la photo est déjà dans le noir (lampe torche)
+    if (dark > 0.01) { ctx.fillStyle = `rgba(6,4,10,${clamp(dark, 0, 0.82)})`; ctx.fillRect(0, 0, W, H); }
+    if (lit) {
+      ctx.globalCompositeOperation = 'lighter';
+      for (const [u, v, r, rgb] of T.lamps || []) {
+        const [lx, ly] = P(u, v), R = r * dw * (0.9 + 0.1 * Math.sin(t / 900 + u * 9));
+        const k = (0.16 + 0.12 * en) * (hash(n * 3 + Math.round(u * 50)) < 0.05 ? 0.6 : 1);
+        const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, R);
+        g.addColorStop(0, `rgba(${rgb},${k})`); g.addColorStop(1, `rgba(${rgb},0)`);
+        ctx.fillStyle = g; ctx.fillRect(lx - R, ly - R, R * 2, R * 2);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    // poussière dans la lumière
+    if (!still) {
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 26; i++) {
+        const sp = 0.4 + hash(i * 7) * 0.8, px = ((hash(i) * W + t * 0.006 * sp * W / 100) % (W + 20)) - 10;
+        const py = ((hash(i * 3) * H + t * 0.004 * sp * H / 100) % (H + 20)) - 10, a = 0.05 + 0.12 * hash(i * 5) * (0.5 + 0.5 * Math.sin(t / 700 + i));
+        ctx.fillStyle = `rgba(255,220,170,${lit ? a : a * 0.3})`; ctx.fillRect(px, py, 1.4 + hash(i * 11) * 1.6, 1.4 + hash(i * 11) * 1.6);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+  } else if (e.night) { ctx.fillStyle = 'rgba(4,6,18,0.35)'; ctx.fillRect(0, 0, W, H); }
+
+  // alerte : gyrophare rouge
+  if (cut || crisis.length) {
+    const k = still ? 0.5 : 0.5 + 0.5 * Math.max(0, Math.sin(t / 180));
+    ctx.fillStyle = `rgba(200,20,10,${0.1 + 0.14 * k})`; ctx.fillRect(0, 0, W, H);
+    const g = ctx.createRadialGradient(W * 0.92, H * 0.12, 0, W * 0.92, H * 0.12, W * 0.5);
+    g.addColorStop(0, `rgba(255,40,20,${0.35 * k})`); g.addColorStop(1, 'rgba(255,40,20,0)');
+    ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
+  }
+  // vignette
+  const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+  return true;
+}

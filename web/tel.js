@@ -14,6 +14,7 @@ import { playNight, cineActive } from './cine.js';
 import { playOpening, preloadOpening, openingActive } from './opening.js';
 import { drawTitle, preloadTitle } from './title.js';
 import { drawFace, realReady, preloadReal } from './real.js';
+import { drawRealRoom, roomReady, preloadRooms } from './rooms.js';
 
 const $ = (id) => document.getElementById(id);
 const head = $('head'), main = $('main'), foot = $('foot');
@@ -64,7 +65,14 @@ function drawPortrait(canvas, idx, expr, anim = false, talking = false, dim = fa
 // Effets visuels complets ou réduits (moins de mouvement : pas de travelling, tremblement, flash ni particules)
 let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 try { const v = localStorage.getItem('bf_tel_fx'); if (v !== null) reduced = v === '1'; } catch {}
-function drawBg(canvas, name, h) { drawRoom(canvas.getContext('2d'), name || 'commune', canvas.width, canvas.height, app.t, envOf(app), { reduced }); }
+// décor : photo de la salle en haute définition si elle est là, sinon le pixel art d'origine
+function drawBg(canvas, name, h) {
+  name = name || 'commune';
+  const base = canvas._base || (canvas._base = [canvas.width, canvas.height]), real = roomReady(name), k = real ? 2.25 : 1;
+  if (canvas.width !== Math.round(base[0] * k)) { canvas.width = Math.round(base[0] * k); canvas.height = Math.round(base[1] * k); canvas.classList.toggle('real', real); }
+  const ctx = canvas.getContext('2d');
+  if (!real || !drawRealRoom(ctx, name, canvas.width, canvas.height, app.t, envOf(app), { reduced })) drawRoom(ctx, name, canvas.width, canvas.height, app.t, envOf(app), { reduced });
+}
 function bigText(ctx, str, cx, y, col, s) {
   const x = Math.round(cx - ptextW(str, s) / 2);
   for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [1, -1], [-1, 1]]) ptext(ctx, str, x + dx * s, y + dy * s, P.ink, s);
@@ -537,7 +545,8 @@ function opening() {
   return cinema(() => playOpening({ vol: vol(), reduced, fam: app.fam.map((i) => ch(i).id), gift: giftInfo(), voice: (id) => { const v = voices[id]; if (v) for (let k = 0; k < 16; k++) setTimeout(() => platform.voice(v, vol(), k), k * 70); } }));
 }
 setTimeout(() => preloadOpening(), 1500); preloadTitle(); // images et musique de l'ouverture, affiche du titre
-setTimeout(() => preloadReal(C.characters.map((c) => c.id)), 2500); // portraits réalistes de tout le monde (~1 Mo)
+setTimeout(() => preloadReal(C.characters.map((c) => c.id)), 2500);
+setTimeout(() => preloadRooms(), 3200); // décors réalistes des salles (~0,6 Mo) // portraits réalistes de tout le monde (~1 Mo)
 function nightCine() {
   const s = app.game.state, b = app.sc.bilan;
   const left = app.game.len() - s.day;

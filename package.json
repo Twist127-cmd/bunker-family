@@ -23,7 +23,8 @@
     "build:web": "node tools/build_web.mjs",
     "preview:web": "node tools/build_web.mjs && node tools/serve.mjs --dist",
     "deploy": "node tools/deploy_pages.mjs",
-    "nfc": "node tools/nfc_links.mjs"
+    "nfc": "node tools/nfc_links.mjs",
+    "rooms": "node tools/build_rooms.mjs"
   },
   "devDependencies": {
     "jpeg-js": "0.4.4",

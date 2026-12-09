@@ -1,0 +1,2 @@
+// GÉNÉRÉ par tools/build_rooms.mjs — décors réalistes disponibles (web/rooms/<salle>.webp ; bad : variante <salle>_abime.webp)
+export default {"commune":{"src":"13_bunker_large","w":1024,"h":493,"bad":false},"dortoir":{"src":"12_noir","w":1024,"h":1536,"bad":false},"sas":{"src":"11_porte","w":1024,"h":1536,"bad":false},"couloir":{"src":"10_escalier","w":1024,"h":1536,"bad":false},"dehors":{"src":"09_jardin","w":1024,"h":1536,"bad":false},"toit":{"src":"07_horizon","w":1024,"h":1536,"bad":false}};
