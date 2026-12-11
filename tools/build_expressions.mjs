@@ -1,5 +1,5 @@
 // Portraits réalistes (version téléphone) : découpe des fiches d'expressions générées par IA.
-// assets/cine/Fiche d'expressions*.png (+ <Prénom>.png pour une fiche individuelle plus fine) →
+// assets/sprites/private/Fiche d'expressions du bunker N.png (planches réalistes) →
 // web/generated/expr/<id>.webp : bande de 8 vignettes (neutre, heureux, hilare, surpris, mefiant, furieux, triste, panique).
 // Les cases sont repérées automatiquement grâce aux étiquettes crème placées sous chaque vignette.
 // Usage : node tools/build_expressions.mjs [--planche]   (--planche : écrit aussi une planche de contrôle)
@@ -8,18 +8,17 @@ import path from 'node:path';
 import { ROOT } from './lib/root.mjs';
 import { openPage } from './lib/edge.mjs';
 
-const SRC = path.join(ROOT, 'assets', 'cine');
+const SRC = path.join(ROOT, 'assets', 'sprites', 'private');
 const OUT = path.join(ROOT, 'web', 'generated', 'expr');
 const FW = 256, FH = 256; // taille d'une vignette (carrée, comme la photo de chaque case) — environ 2× la case d'origine, agrandie avec netteté
 // rangées de chaque fiche, de haut en bas (fiches générées dans cet ordre)
 const SHEETS = [
-  [/bunker-1\.png$/, ['eric', 'valerie', 'clement', 'marie', 'pierre']],
-  [/bunker-2\.png$/, ['maelle', 'xavier', 'caroline', 'louis', 'sacha', 'salome']],
-  [/bunker-3\.png$/, ['didier', 'nathalie', 'antonin', 'lise', 'jean_pierre', 'martine']],
-  [/bunker-4\.png$/, ['monstre', 'contamine', 'abou', 'jadis', 'brocanteur', 'leonie']],
-  // fiche individuelle, plus fine : remplace la rangée de la fiche 2. Une seule rangée d'expressions (la 2e rangée
-  // d'étiquettes, ce sont les vues en pied) : écart cadre du haut → étiquette mesuré à la main ; cases hautes
-  [/^Caroline\.png$/, ['caroline'], { pitch: 234 }],
+  [/bunker 1\.png$/, ['eric', 'valerie', 'clement', 'marie', 'pierre']],
+  [/bunker 2\.png$/, ['maelle', 'xavier', 'caroline', 'louis', 'sacha', 'salome']],
+  [/bunker 3\.png$/, ['didier', 'nathalie', 'antonin', 'lise', 'jean_pierre', 'martine']],
+  // le monstre a ses propres cases (Neutre, Surpris, Méfiant, Furieux, Paniqué, Curieux, Affamé, Blessé) :
+  // remises dans l'ordre du jeu — heureux ← curieux, hilare ← affamé, triste ← blessé
+  [/bunker 4\.png$/, ['monstre', 'contamine', 'abou', 'jadis', 'leonie', 'brocanteur'], { cols: { monstre: [0, 5, 6, 1, 2, 3, 7, 4] } }],
 ];
 fs.mkdirSync(OUT, { recursive: true });
 const files = fs.readdirSync(SRC);
@@ -58,14 +57,17 @@ try {
     if (!full.length) { console.log(f, ': aucune rangée complète — ignorée'); continue; }
     const cols = [...Array(8)].map((_, i) => med(full.map((r) => (r[i][0] + r[i][2]) / 2)));
     const lw = med(full.flat().map((b) => b[2] - b[0])), lh = med(full.flat().map((b) => b[3] - b[1]));
-    const rows = res.rows.map((r) => { const y1 = med(r.map((b) => b[3])); return cols.map((cx) => { const b = r.find((b) => Math.abs((b[0] + b[2]) / 2 - cx) < lw * 0.4 && b[2] - b[0] < lw * 1.2); return b && b[3] - b[1] < lh * 1.3 ? b : [cx - lw / 2, y1 - lh, cx + lw / 2, y1]; }); }).filter((r, i, a) => true).slice(0, ids.length);
+    // grille régulière : chaque case reprend les colonnes médianes et le bas médian de sa rangée (une étiquette
+    // mal repérée — coupée par le texte, collée à un vêtement clair — ne décale plus sa vignette)
+    const rows = res.rows.map((r) => { const y1 = med(r.map((b) => b[3])); return cols.map((cx) => [cx - lw / 2, y1 - lh, cx + lw / 2, y1]); }).filter((r, i, a) => true).slice(0, ids.length);
     if (rows.length < ids.length) { console.log(`${f} : ${rows.length} rangées trouvées sur ${ids.length} — ignorée`); continue; }
     for (let r = 0; r < ids.length; r++) {
       const row = rows[r];
       // hauteur de la vignette : jusqu'à la rangée précédente (ou même pas que la rangée suivante pour la première)
       const pitch = opt.pitch ?? (r > 0 ? row[0][1] - rows[r - 1][0][3] : (rows[1] ? rows[1][0][1] - rows[0][0][3] : (row[0][2] - row[0][0]) * 1.25));
       // toute la photo visible de chaque case : largeur de l'étiquette, du cadre du haut jusqu'à l'étiquette
-      const cells = row.map(([x0, y0, x1]) => { const w = x1 - x0, cx = (x0 + x1) / 2, top = y0 - pitch + pitch * 0.05, h = y0 - top - 4; const cw = w * 0.98; return [Math.round(cx - cw / 2), Math.round(top), Math.round(cw), Math.round(h)]; });
+      const cells0 = row.map(([x0, y0, x1]) => { const w = x1 - x0, cx = (x0 + x1) / 2, top = y0 - pitch + pitch * 0.05, h = y0 - top - 4; const cw = w * 0.98; return [Math.round(cx - cw / 2), Math.round(top), Math.round(cw), Math.round(h)]; });
+      const map = opt.cols?.[ids[r]], cells = map ? map.map((k) => cells0[k]) : cells0;
       const out = await page.evaluate(`(async () => {
         const img = new Image(); img.src = 'data:image/png;base64,${b64}'; await img.decode();
         // retire les traits clairs du cadre de la fiche en haut et en bas de chaque case
