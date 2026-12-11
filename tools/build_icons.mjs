@@ -1,11 +1,47 @@
-// Icônes de l'appli web (écran d'accueil iPhone / Android, onglet) dessinées avec le moteur graphique du jeu.
-// Sortie : web/icons/icon-{180,192,512}.png + favicon-32.png. Aucune donnée privée.
+// Icônes de l'appli web (écran d'accueil iPhone / Android, onglet).
+// Source : le logo assets/cine/logo/*.png (carré, cadre arrondi sur fond noir) recadré sur son cadre, réduit dans Edge.
+// À défaut de logo : icône dessinée avec le moteur graphique du jeu.
+// Sortie : web/icons/icon-{180,192,512}.png, icon-maskable-512.png (Android : logo réduit, zone sûre), favicon-32.png.
 import fs from 'node:fs';
+import { openPage } from './lib/edge.mjs';
 import path from 'node:path';
 import { PNG } from 'pngjs';
 import { ROOT } from './lib/root.mjs';
 import { Framebuffer, COL, W, toRGBA } from '../ui/gfx.js';
 import { measure } from '../ui/font.js';
+
+const LOGO_DIR = path.join(ROOT, 'assets/cine/logo');
+const logo = fs.existsSync(LOGO_DIR) && fs.readdirSync(LOGO_DIR).find((f) => /\.(png|jpe?g|webp)$/i.test(f));
+if (logo) {
+  const b64 = fs.readFileSync(path.join(LOGO_DIR, logo)).toString('base64');
+  const page = await openPage('about:blank');
+  try {
+    const out = await page.evaluate(`(async () => {
+      const img = new Image(); img.src = 'data:image/png;base64,${b64}'; await img.decode();
+      const N = img.naturalWidth, c0 = new OffscreenCanvas(N, N), g0 = c0.getContext('2d'); g0.drawImage(img, 0, 0);
+      // cadre du logo : tout ce qui n'est pas (presque) noir
+      const d = g0.getImageData(0, 0, N, N).data; let x0 = N, y0 = N, x1 = 0, y1 = 0;
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = (y * N + x) * 4; if (d[i] + d[i + 1] + d[i + 2] > 60) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+      const side = Math.max(x1 - x0, y1 - y0) + 1, sx = Math.round((x0 + x1 - side) / 2), sy = Math.round((y0 + y1 - side) / 2);
+      // réduction par paliers (net, sans crénelage)
+      const shrink = (n, k = 1, bg = null) => {
+        let cur = new OffscreenCanvas(side, side); cur.getContext('2d').drawImage(img, sx, sy, side, side, 0, 0, side, side);
+        const t = Math.round(n * k); while (cur.width / 2 >= t) { const h = new OffscreenCanvas(Math.round(cur.width / 2), Math.round(cur.height / 2)), hg = h.getContext('2d'); hg.imageSmoothingQuality = 'high'; hg.drawImage(cur, 0, 0, h.width, h.height); cur = h; }
+        const c = new OffscreenCanvas(n, n), g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+        if (bg) { g.fillStyle = bg; g.fillRect(0, 0, n, n); } // noir : les coins noirs du logo s'y fondent
+        g.drawImage(cur, (n - t) / 2, (n - t) / 2, t, t); return c;
+      };
+      const enc = async (c) => { const u = new Uint8Array(await (await c.convertToBlob({ type: 'image/png' })).arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
+      return { crop: [sx, sy, side], files: {
+        'icon-180': await enc(shrink(180)), 'icon-192': await enc(shrink(192)), 'icon-512': await enc(shrink(512)), 'favicon-32': await enc(shrink(32)),
+        'icon-maskable-512': await enc(shrink(512, 0.74, '#000')) } };
+    })()`);
+    const dir = path.join(ROOT, 'web/icons'); fs.mkdirSync(dir, { recursive: true });
+    for (const [n, b] of Object.entries(out.files)) fs.writeFileSync(path.join(dir, n + '.png'), Buffer.from(b, 'base64'));
+    console.log(`Icônes écrites dans web/icons/ depuis ${logo} (cadre ${out.crop.join(', ')})`);
+  } finally { await page.close(); }
+  process.exit(0);
+}
 
 const S = 64; // icône dessinée en 64×64 pixels « jeu », puis agrandie sans flou
 const fb = new Framebuffer();
