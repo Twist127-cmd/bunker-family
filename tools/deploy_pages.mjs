@@ -20,6 +20,7 @@ git(['init', '-q', '-b', 'gh-pages'], DIST);
 git(['config', 'user.name', name], DIST);
 git(['config', 'user.email', email], DIST);
 git(['config', 'core.autocrlf', 'false'], DIST);
+git(['config', 'http.postBuffer', '524288000'], DIST); // envoi d'un seul bloc (~15 Mo) : évite les coupures « unexpected disconnect »
 git(['add', '-A'], DIST);
 git(['commit', '-q', '-m', `Publication du jeu (source ${rev}${dirty})`], DIST);
 execFileSync('git', ['push', '-f', remote, 'gh-pages'], { cwd: DIST, stdio: 'inherit' });
