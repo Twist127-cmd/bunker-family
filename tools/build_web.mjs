@@ -34,7 +34,8 @@ const urls = ['./', ...files.filter((f) => f.startsWith('web/')).map((f) => './'
 fs.writeFileSync(path.join(DIST, 'web/sw.js'), `// GÉNÉRÉ par tools/build_web.mjs — version ${version}
 const CACHE = 'bunker-${version}';
 const FILES = ${JSON.stringify(urls)};
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
+// cache: 'reload' : chaque fichier vient du serveur, pas du cache HTTP du navigateur (sinon une nouvelle version peut garder d'anciennes images)
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 // Toujours la même version complète du jeu (le cache), jamais un mélange ancien / nouveau.
 self.addEventListener('fetch', (e) => {

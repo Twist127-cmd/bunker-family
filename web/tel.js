@@ -602,4 +602,15 @@ let seenTip = false;
 try { seenTip = localStorage.getItem('bf_tip_ios') === '1'; } catch {}
 if (IOS && !STANDALONE && !seenTip) showTip("Astuce : pour garder ta partie, installe le jeu avant de commencer. Appuie sur Partager (le carré avec la flèche ↑), puis « Sur l'écran d'accueil ». Ensuite, lance le jeu depuis la nouvelle icône. Et monte le son !", 'bf_tip_ios');
 try { navigator.storage?.persist?.(); } catch {}
-if ('serviceWorker' in navigator && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) navigator.serviceWorker.register('./sw.js').catch(() => {});
+if ('serviceWorker' in navigator && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  // Une nouvelle version publiée s'installe pendant qu'on joue l'ancienne (copie hors ligne). Si elle prend la main
+  // alors qu'on est encore sur l'écran titre, on recharge tout de suite : sinon l'écran titre montre l'ancienne
+  // version et la partie la nouvelle (anciens visages puis nouveaux). En pleine partie : rien, elle servira au lancement suivant.
+  const hadSW = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadSW || reloading || app.screen !== 'title' || openingActive()) return;
+    reloading = true; location.reload();
+  });
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
+}
