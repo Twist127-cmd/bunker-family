@@ -33,3 +33,21 @@ export function drawFace(ctx, id, expr, W, H, o = {}) {
   ctx.drawImage(img, fi * EXPR.w, 0, EXPR.w, EXPR.h, x, y, dw, dh);
   return true;
 }
+
+// Grand portrait de chaque rangée des fiches (écran titre) : plus détaillé que les cases d'expression.
+const heroes = {};
+export const hasHero = (id) => (EXPR.heroes || []).includes(id);
+function loadHero(id) {
+  if (!hasHero(id)) return null;
+  if (!heroes[id]) { const i = new Image(); i.decoding = 'async'; i.src = `./generated/expr/${id}_hero.webp`; heroes[id] = i; }
+  return heroes[id];
+}
+export const heroReady = (id) => { const i = loadHero(id); return !!(i && i.complete && i.naturalWidth); };
+export function preloadHero(ids) { for (const id of ids) loadHero(id); }
+// en « cover » dans (0, 0, W, H) ; false si pas (encore) là
+export function drawHero(ctx, id, W, H) {
+  const img = loadHero(id); if (!img || !img.complete || !img.naturalWidth) return false;
+  const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+  ctx.drawImage(img, (W - dw) / 2, (H - dh) * 0.3, dw, dh);
+  return true;
+}

@@ -13,17 +13,18 @@ const OUT = path.join(ROOT, 'web', 'generated', 'expr');
 const FW = 256, FH = 256; // taille d'une vignette (carrée, comme la photo de chaque case) — environ 2× la case d'origine, agrandie avec netteté
 // rangées de chaque fiche, de haut en bas (fiches générées dans cet ordre)
 const SHEETS = [
-  [/bunker 1\.png$/, ['eric', 'valerie', 'clement', 'marie', 'pierre']],
-  [/bunker 2\.png$/, ['maelle', 'xavier', 'caroline', 'louis', 'sacha', 'salome']],
-  [/bunker 3\.png$/, ['didier', 'nathalie', 'antonin', 'lise', 'jean_pierre', 'martine']],
+  // hero : centre (fraction de la largeur) du grand portrait à gauche de chaque rangée, plus détaillé que les cases
+  [/bunker 1\.png$/, ['eric', 'valerie', 'clement', 'marie', 'pierre'], { hero: 0.168 }],
+  [/bunker 2\.png$/, ['maelle', 'xavier', 'caroline', 'louis', 'sacha', 'salome'], { hero: 0.168 }],
+  [/bunker 3\.png$/, ['didier', 'nathalie', 'antonin', 'lise', 'jean_pierre', 'martine'], { hero: 0.172 }],
   // le monstre a ses propres cases (Neutre, Surpris, Méfiant, Furieux, Paniqué, Curieux, Affamé, Blessé) :
   // remises dans l'ordre du jeu — heureux ← curieux, hilare ← affamé, triste ← blessé
-  [/bunker 4\.png$/, ['monstre', 'contamine', 'abou', 'jadis', 'leonie', 'brocanteur'], { cols: { monstre: [0, 5, 6, 1, 2, 3, 7, 4] } }],
+  [/bunker 4\.png$/, ['monstre', 'contamine', 'abou', 'jadis', 'leonie', 'brocanteur'], { cols: { monstre: [0, 5, 6, 1, 2, 3, 7, 4] }, hero: 0.076, heroMaxW: 170 }],
 ];
 fs.mkdirSync(OUT, { recursive: true });
 const files = fs.readdirSync(SRC);
 const page = await openPage('about:blank');
-const done = {};
+const done = {}, heroes = [];
 try {
   for (const [re, ids, opt = {}] of SHEETS) {
     const f = files.find((x) => re.test(x));
@@ -105,6 +106,24 @@ try {
       })()`);
       fs.writeFileSync(path.join(OUT, ids[r] + '.webp'), Buffer.from(out, 'base64'));
       done[ids[r]] = `${f} (${cells[0][2]}×${cells[0][3]} px)`;
+      if (opt.hero) { // grand portrait de la rangée (écran titre) : 4:5, du haut des cases au bas des étiquettes
+        const top = cells0[0][1] + 8, bot = Math.round(row[0][3]), hh = bot - top, hw = Math.min(Math.round(hh * 0.8), opt.heroMaxW ?? 1e9), hx = Math.round(res.W * opt.hero - hw / 2);
+        const hb = await page.evaluate(`(async () => {
+          const img = new Image(); img.src = 'data:image/png;base64,${b64}'; await img.decode();
+          const [x, y, w, h] = [${hx}, ${top}, ${hw}, ${hh}], OW = 384, OH = 480;
+          let cur = new OffscreenCanvas(w, h); cur.getContext('2d').drawImage(img, x, y, w, h, 0, 0, w, h);
+          const s = Math.max(OW / w, OH / h);
+          while (cur.width * 1.5 < w * s) { const n = new OffscreenCanvas(Math.round(cur.width * 1.5), Math.round(cur.height * 1.5)), ng = n.getContext('2d'); ng.imageSmoothingQuality = 'high'; ng.drawImage(cur, 0, 0, n.width, n.height); cur = n; }
+          const fr = new OffscreenCanvas(OW, OH), fg = fr.getContext('2d'); fg.imageSmoothingQuality = 'high'; fg.drawImage(cur, (OW - w * s) / 2, (OH - h * s) / 2, w * s, h * s);
+          const bl = new OffscreenCanvas(OW, OH), bg = bl.getContext('2d'); bg.filter = 'blur(1.4px)'; bg.drawImage(fr, 0, 0);
+          const d = fg.getImageData(0, 0, OW, OH), p = d.data, q = bg.getImageData(0, 0, OW, OH).data;
+          for (let k = 0; k < p.length; k += 4) for (let j = 0; j < 3; j++) p[k + j] = p[k + j] + 0.9 * (p[k + j] - q[k + j]);
+          fg.putImageData(d, 0, 0);
+          const u = new Uint8Array(await (await fr.convertToBlob({ type: 'image/webp', quality: 0.9 })).arrayBuffer()); let t = ''; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(t);
+        })()`);
+        fs.writeFileSync(path.join(OUT, ids[r] + '_hero.webp'), Buffer.from(hb, 'base64'));
+        heroes.push(ids[r]);
+      }
     }
   }
   if (process.argv.includes('--planche')) {
@@ -118,6 +137,6 @@ try {
   }
 } finally { await page.close(); }
 const ids = Object.keys(done);
-fs.writeFileSync(path.join(ROOT, 'web', 'generated', 'expr.js'), `// GÉNÉRÉ par tools/build_expressions.mjs — portraits réalistes disponibles (web/generated/expr/<id>.webp, 8 vignettes ${FW}×${FH})\nexport default ${JSON.stringify({ w: FW, h: FH, frames: ['neutre', 'heureux', 'hilare', 'surpris', 'mefiant', 'furieux', 'triste', 'panique'], ids })};\n`);
+fs.writeFileSync(path.join(ROOT, 'web', 'generated', 'expr.js'), `// GÉNÉRÉ par tools/build_expressions.mjs — portraits réalistes disponibles (web/generated/expr/<id>.webp, 8 vignettes ${FW}×${FH})\nexport default ${JSON.stringify({ w: FW, h: FH, frames: ['neutre', 'heureux', 'hilare', 'surpris', 'mefiant', 'furieux', 'triste', 'panique'], ids, heroes })};\n`);
 for (const id of ids) console.log(id.padEnd(12), done[id]);
 console.log(ids.length, 'personnages');

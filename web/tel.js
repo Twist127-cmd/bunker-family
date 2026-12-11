@@ -13,7 +13,7 @@ import { drawRoom, envOf, ptext, ptextW, P } from './hd.js';
 import { playNight, cineActive } from './cine.js';
 import { playOpening, preloadOpening, openingActive } from './opening.js';
 import { drawTitle, preloadTitle } from './title.js';
-import { drawFace, realReady, preloadReal, hasReal } from './real.js';
+import { drawFace, realReady, preloadReal, hasReal, drawHero, heroReady, preloadHero, hasHero } from './real.js';
 import { drawRealRoom, roomReady, preloadRooms, roomFor, PIX } from './rooms.js';
 
 const $ = (id) => document.getElementById(id);
@@ -113,13 +113,16 @@ function drawTrio(c, j) {
   const n = app.fam.length, per = 2200, step = Math.floor(app.t / per), fr = (app.t % per) / per, base = Math.max(0, app.giftIdx);
   const pick = (k) => app.fam[(((k + base + j) % n) + n) % n], idOf = (k) => ch(pick(k)).id, expr = j === 0 ? 'hilare' : 'neutre';
   const cur = idOf(step), prev = idOf(step - 1);
-  preloadReal([cur, prev, idOf(step + 1)]);
-  if (!realReady(cur)) { if (!hasReal(cur)) { drawPortrait(c, pick(step), expr, j === 0, false, j !== 0); return; } // pas de portrait réaliste : pixel art
-    const g = c.getContext('2d'); g.globalAlpha = 1; g.fillStyle = '#120807'; g.fillRect(0, 0, c.width, c.height); if (realReady(prev)) drawFace(g, prev, expr, c.width, c.height, { fy: 0.3 }); return; } // en chargement : on garde le précédent
+  preloadReal([cur, prev, idOf(step + 1)]); preloadHero([cur, prev, idOf(step + 1)]);
+  // grand portrait des fiches (plus net) s'il existe, sinon la case d'expression
+  const face = (g, id) => (heroReady(id) ? drawHero(g, id, c.width, c.height) : drawFace(g, id, expr, c.width, c.height, { fy: 0.3 }));
+  const ready = (id) => (hasHero(id) ? heroReady(id) : realReady(id));
+  if (!ready(cur)) { if (!hasReal(cur) && !hasHero(cur)) { drawPortrait(c, pick(step), expr, j === 0, false, j !== 0); return; } // pas de portrait réaliste : pixel art
+    const g = c.getContext('2d'); g.globalAlpha = 1; g.fillStyle = '#120807'; g.fillRect(0, 0, c.width, c.height); if (ready(prev)) face(g, prev); return; } // en chargement : on garde le précédent
   const g = c.getContext('2d'), a = reduced ? 1 : Math.min(1, fr * 3.5);
   const o = { fy: 0.3 };
-  g.globalAlpha = 1; g.fillStyle = '#120807'; g.fillRect(0, 0, c.width, c.height); if (a < 1 && realReady(prev)) drawFace(g, prev, expr, c.width, c.height, o);
-  g.globalAlpha = a; drawFace(g, cur, expr, c.width, c.height, o); g.globalAlpha = 1;
+  g.globalAlpha = 1; g.fillStyle = '#120807'; g.fillRect(0, 0, c.width, c.height); if (a < 1 && ready(prev)) face(g, prev);
+  g.globalAlpha = a; face(g, cur); g.globalAlpha = 1;
 }
 // portrait fixe (cinématiques)
 const pcache = new Map();
@@ -548,7 +551,7 @@ function opening() {
   return cinema(() => playOpening({ vol: vol(), reduced, fam: app.fam.map((i) => ch(i).id), gift: giftInfo(), voice: (id) => { const v = voices[id]; if (v) for (let k = 0; k < 16; k++) setTimeout(() => platform.voice(v, vol(), k), k * 70); } }));
 }
 setTimeout(() => preloadOpening(), 1500); preloadTitle(); // images et musique de l'ouverture, affiche du titre
-preloadReal(app.fam.map((i) => ch(i).id)); // visages de l'écran titre : tout de suite
+preloadHero(app.fam.map((i) => ch(i).id)); preloadReal(app.fam.map((i) => ch(i).id)); // visages de l'écran titre : tout de suite
 setTimeout(() => preloadReal(C.characters.map((c) => c.id)), 2500);
 setTimeout(() => preloadRooms(), 3200); // décors réalistes des salles (~0,6 Mo) // portraits réalistes de tout le monde (~1 Mo)
 function nightCine() {
