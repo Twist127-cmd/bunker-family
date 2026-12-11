@@ -9,7 +9,9 @@ import { drawRoom } from './hd.js';
 import FACES from './generated/faces.js';
 import EXPR from './generated/expr.js';
 
-const IMGS = ['01_ciel', '02_village', '03_maison', '04_fenetre', '05_tele', '06_guirlande', '07_horizon', '08_onde', '09_jardin', '10_escalier', '11_porte', '12_noir', '13_bunker', 'affiche', '14_neige_premier_plan', '15_debris'];
+// a_… à h_… : plans de coupe en paysage 16:9 (la caméra y cadre une bande verticale)
+const IMGS = ['01_ciel', '02_village', '03_maison', '04_fenetre', '05_tele', '06_guirlande', '07_horizon', '08_onde', '09_jardin', '10_escalier', '11_porte', '12_noir', '13_bunker', 'affiche', '14_neige_premier_plan', '15_debris',
+  'a_horloge', 'b_table', 'c_vin', 'd_vitre', 'e_pieds', 'f_volant', 'g_dehors', 'h_papier'];
 // Réglages par image (coordonnées 0-1 dans l'image).
 //   lamps : [u, v, rayon (fraction de la largeur), couleur, scintillement 0-1] — halos additifs posés sur les lumières de l'image
 //   smoke : cheminée ; screen : écran de télé [u, v, w, h] ; blast : point de l'explosion ; gap : porte entrouverte
@@ -30,6 +32,14 @@ export const TUNE = {
   '12_noir': { torch: [0.07, 0.43] },
   '13_bunker': { lamps: [[0.47, 0.05, 0.22, WARM, 0.08], [0.03, 0.6, 0.06, WARM, 0.5], [0.75, 0.3, 0.25, '255,120,80', 0.3]] },
   affiche: { bolt: [0.8, 0.22] },
+  a_horloge: { lamps: [[0.3, 0.41, 0.06, WARM, 0.5], [0.06, 0.06, 0.05, WARM, 0.3], [0.17, 0.98, 0.05, WARM, 0.3]] },
+  b_table: { lamps: [[0.17, 0.31, 0.03, WARM, 0.6], [0.13, 0.31, 0.03, WARM, 0.6], [0.2, 0.52, 0.03, WARM, 0.6], [0.74, 0.54, 0.03, WARM, 0.6], [0.98, 0.35, 0.04, WARM, 0.5], [0.94, 0.47, 0.04, WARM, 0.5]] },
+  c_vin: { lamps: [[0.26, 0.27, 0.07, WARM, 0.7], [0.9, 0.15, 0.04, WARM, 0.3]] },
+  d_vitre: { lamps: [[0.78, 0.2, 0.14, '255,120,40', 0.8], [0.86, 0.4, 0.1, '255,120,40', 0.8], [0.04, 0.58, 0.08, '255,140,60', 0.6], [0.28, 0.48, 0.04, WARM, 0.3]] },
+  e_pieds: { lamps: [[0.42, 0.2, 0.06, '235,245,255', 0.4], [0.66, 0.05, 0.06, '235,245,255', 0.4]] },
+  f_volant: { lamps: [[0.18, 0.1, 0.1, '255,40,30', 0.5]] },
+  g_dehors: { lamps: [[0.3, 0.41, 0.2, RED, 0.3], [0.87, 0.2, 0.03, WARM, 0.3], [0.99, 0.17, 0.03, WARM, 0.3], [0.74, 0.28, 0.03, WARM, 0.3], [0.82, 0.04, 0.03, WARM, 0.3]] },
+  h_papier: { lamps: [[0.17, 0.12, 0.05, WARM, 0.4], [0.26, 0.69, 0.05, '255,245,220', 0.15]] },
 };
 const B = CUES.bar;
 
@@ -77,34 +87,50 @@ function placeholder(name, W, H) {
 function shots() {
   const C = CUES;
   return [
+    // ACTE 1 — l'heure, la montagne, le village, la maison, la fenêtre, la table du réveillon
+    // (plans de coupe en paysage : on cadre une bande verticale ; « cut » = coupe franche, sans fondu au noir)
+    { t0: 0, t1: 1.5 * B, img: 'a_horloge', cam: [[0.665, 0.3, 1.25], [0.67, 0.5, 1.06]], grade: 'warm', tick: 1 },
     // la nuit tombe sur la montagne : de la lune au village
-    { t0: 0, t1: 2 * B, img: '01_ciel', cam: [[0.66, 0.2, 1.12], [0.45, 0.78, 1.04]], snow: 1, grade: 'night' },
+    { t0: 1.5 * B, t1: 3 * B, img: '01_ciel', cam: [[0.66, 0.2, 1.12], [0.45, 0.78, 1.04]], snow: 1, grade: 'night' },
     // la rue, puis travelling avant jusqu'à la maison (02 et 03 ont le même cadrage : le zoom s'enchaîne)
-    { t0: 2 * B, t1: 4 * B, img: '02_village', cam: [[0.45, 0.6, 1.02], [0.64, 0.46, 1.35]], snow: 1, grade: 'night', smoke: 1 },
-    { t0: 4 * B, t1: 6 * B, img: '03_maison', cam: [[0.62, 0.45, 1.1], [0.6, 0.45, 1.55]], snow: 1, grade: 'night', smoke: 1 },
-    { t0: 6 * B, t1: C.act2, img: '04_fenetre', cam: [[0.45, 0.45, 1.05], [0.6, 0.52, 1.35]], snow: 0.6, grade: 'warm', faces: 'window' },
+    { t0: 3 * B, t1: 4.25 * B, img: '02_village', cam: [[0.45, 0.6, 1.02], [0.64, 0.46, 1.35]], snow: 1, grade: 'night', smoke: 1 },
+    { t0: 4.25 * B, t1: 5.5 * B, img: '03_maison', cam: [[0.62, 0.45, 1.1], [0.6, 0.45, 1.55]], snow: 1, grade: 'night', smoke: 1 },
+    { t0: 5.5 * B, t1: 7 * B, img: '04_fenetre', cam: [[0.45, 0.45, 1.05], [0.6, 0.52, 1.35]], snow: 0.6, grade: 'warm', faces: 'window' },
+    // la table vue du dessus : travelling le long de la raclette
+    { t0: 7 * B, t1: C.act2, img: 'b_table', cam: [[0.3, 0.5, 1.08], [0.56, 0.42, 1.2]], grade: 'warm', cut: 1 },
+    // ACTE 2 — la télé, la guirlande qui grésille, le vin qui frissonne, l'horizon qui rougit
     { t0: C.act2, t1: C.act2 + 2 * B, img: '05_tele', cam: [[0.42, 0.4, 1.05], [0.445, 0.425, 1.45]], grade: 'tv', tv: 1 },
-    { t0: C.act2 + 2 * B, t1: C.act2 + 4 * B, img: '06_guirlande', cam: [[0.4, 0.55, 1.05], [0.55, 0.35, 1.2]], grade: 'warm', flicker: 1 },
-    { t0: C.act2 + 4 * B, t1: C.blast, img: '07_horizon', cam: [[0.62, 0.55, 1.02], [0.62, 0.26, 1.4]], snow: 0.4, grade: 'night', glowSky: 1 },
-    { t0: C.blast, t1: C.run, img: '08_onde', cam: [[0.55, 0.45, 1.4], [0.5, 0.55, 1.08]], grade: 'fire', blast: 1, ash: 1, embers: 1, debris: 1 },
-    { t0: C.run, t1: C.stairs, img: '09_jardin', cam: [[0.5, 0.5, 1.02], [0.48, 0.56, 1.5]], grade: 'fire', handheld: 1, ash: 1, embers: 0.5, siren: 1 },
+    { t0: C.act2 + 2 * B, t1: C.act2 + 3.5 * B, img: '06_guirlande', cam: [[0.4, 0.55, 1.05], [0.55, 0.35, 1.2]], grade: 'warm', flicker: 1 },
+    { t0: C.act2 + 3.5 * B, t1: C.act2 + 5 * B, img: 'c_vin', cam: [[0.36, 0.42, 1.08], [0.6, 0.44, 1.3]], grade: 'warm', tremor: 1, cut: 1 },
+    { t0: C.act2 + 5 * B, t1: C.blast, img: '07_horizon', cam: [[0.62, 0.55, 1.02], [0.62, 0.26, 1.4]], snow: 0.4, grade: 'night', glowSky: 1 },
+    // L'EXPLOSION — l'onde, puis la baie vitrée du salon qui vole en éclats
+    { t0: C.blast, t1: C.blast + 1.5 * B, img: '08_onde', cam: [[0.55, 0.45, 1.4], [0.5, 0.55, 1.08]], grade: 'fire', blast: 1, ash: 1, embers: 1, debris: 1 },
+    { t0: C.blast + 1.5 * B, t1: C.run, img: 'd_vitre', cam: [[0.63, 0.4, 1.15], [0.58, 0.48, 1.02]], grade: 'fire', handheld: 1.5, embers: 0.6, ash: 0.3, debris: 0.3, cut: 1 },
+    // LA FUITE — le jardin, les pantoufles dans l'escalier, la famille qui dévale
+    { t0: C.run, t1: C.run + 2.5 * B, img: '09_jardin', cam: [[0.5, 0.5, 1.02], [0.48, 0.56, 1.5]], grade: 'fire', handheld: 1, ash: 1, embers: 0.5, siren: 1 },
+    { t0: C.run + 2.5 * B, t1: C.stairs, img: 'e_pieds', cam: [[0.5, 0.35, 1.2], [0.52, 0.6, 1.04]], grade: 'bunker', handheld: 1.2, cut: 1 },
     { t0: C.stairs, t1: C.descent, img: '10_escalier', cam: [[0.45, 0.3, 1.05], [0.5, 0.62, 1.5]], grade: 'bunker', handheld: 0.5, faces: 'rush' },
-    { t0: C.descent, t1: C.dark, img: '11_porte', cam: [[0.6, 0.5, 1.02], [0.45, 0.55, 1.3]], grade: 'bunker', door: 1 },
-    { t0: C.dark, t1: C.title - B, img: '12_noir', cam: [[0.4, 0.5, 1.15], [0.6, 0.5, 1.25]], grade: 'bunker', torch: 1 },
+    // LA PORTE — elle se referme, on serre le volant (CLANG), dehors le silence et la neige
+    { t0: C.descent, t1: C.descent + 2 * B, img: '11_porte', cam: [[0.6, 0.5, 1.02], [0.45, 0.55, 1.3]], grade: 'bunker', door: 1 },
+    { t0: C.descent + 2 * B, t1: C.clang + 0.4, img: 'f_volant', cam: [[0.44, 0.5, 1.0], [0.47, 0.5, 1.22]], grade: 'bunker', door: 1, clangFx: 1, handheld: 0.6, cut: 1 },
+    { t0: C.clang + 0.4, t1: C.dark, img: 'g_dehors', cam: [[0.32, 0.42, 1.08], [0.57, 0.62, 1.18]], snow: 0.7, ash: 0.25, grade: 'night', cut: 1 },
+    // LE NOIR — la lampe torche, le (dernier) rouleau de papier toilette
+    { t0: C.dark, t1: C.torch + 2.2, img: '12_noir', cam: [[0.4, 0.5, 1.15], [0.6, 0.5, 1.25]], grade: 'bunker', torch: 1 },
+    { t0: C.torch + 2.2, t1: C.title - 0.5 * B, img: 'h_papier', cam: [[0.56, 0.5, 1.02], [0.62, 0.52, 1.3]], grade: 'bunker', cut: 1 },
     // les lampes du bunker s'allument : on est chez nous
-    { t0: C.title - B, t1: C.title, img: '13_bunker', cam: [[0.5, 0.5, 1.15], [0.5, 0.5, 1.05]], grade: 'warm', lightsOn: 1 },
+    { t0: C.title - 0.5 * B, t1: C.title, img: '13_bunker', cam: [[0.5, 0.5, 1.15], [0.5, 0.5, 1.05]], grade: 'warm', lightsOn: 1 },
     // l'affiche : néon qui s'allume, éclairs, braises, dédicace
     { t0: C.title, t1: C.end, img: 'affiche', grade: 'fire', title: 1, embers: 0.6 },
   ];
 }
 const CAPTIONS = [
-  [1.2, 2 * B + 1, '24 décembre, 18 h 42.'],
-  [4 * B + 0.4, 6 * B + 2.2, 'Toute la famille est réunie pour le réveillon.'],
+  [0.9, 1.5 * B + 0.8, '24 décembre, 18 h 42.'],
+  [5.5 * B + 0.4, CUES.act2 - 0.2, 'Toute la famille est réunie pour le réveillon.'],
   [CUES.act2 + 0.6, CUES.act2 + 2 * B, '« … restez chez vous. Ce n\'est pas un exercice. »', 'tv'],
   [CUES.run + 0.6, CUES.run + 2 * B, 'TOUT LE MONDE AU BUNKER !', 'shout'],
   [CUES.stairs + 0.3, CUES.stairs + 3 * B, '{N} personnes. Un escalier. Aucune patience.'],
   [CUES.descent + 1, CUES.dark - 0.2, '19 h 06. La porte se referme.'],
-  [CUES.torch + 2.2, CUES.title - 0.2, '« Quelqu\'un a pensé au papier toilette ? »'],
+  [CUES.torch + 2.4, CUES.title - 0.2, '« Quelqu\'un a pensé au papier toilette ? »'],
   [CUES.title + 2.6, CUES.dedication + 0.2, 'Survivre à la fin du monde, c\'est facile. Survivre à sa famille, beaucoup moins.', 'quote'],
 ];
 const NB = ['zéro', 'une', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf', 'vingt'];
@@ -184,11 +210,14 @@ export async function playOpening(o) {
     }
     ctx.globalAlpha = 1;
     const fg = store.img['14_neige_premier_plan'];
-    if (fg && !o.reduced) { ctx.globalAlpha = 0.5 * k; const yy = ((t * 140 * S) % H); ctx.drawImage(fg, 0, yy - H, W, H); ctx.drawImage(fg, 0, yy, W, H); ctx.globalAlpha = 1; }
+    if (fg && !o.reduced) { // calque sur fond noir : fusion « écran » (le noir disparaît), proportions gardées, défile vers le bas
+      const fh = H, fw = fh * fg.width / fg.height, fx = (W - fw) / 2 + Math.sin(t * 0.4) * 20 * S + wind * ((t * 40 * S) % fw * 0.1), yy = (t * 140 * S) % fh;
+      ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.55 * k; ctx.drawImage(fg, fx, yy - fh, fw, fh); ctx.drawImage(fg, fx, yy, fw, fh); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    }
   }
   function ash(t, k) { const n = o.reduced ? 40 : 120; for (let i = 0; i < n; i++) { const d = 0.3 + rnd(i + 50) * 0.7, x = ((rnd(i + 51) * W + t * 25 * S * d + Math.sin(t + i) * 10 * S) % W), y = ((rnd(i + 52) * H + t * (25 + 40 * d) * S) % H); ctx.globalAlpha = k * 0.6 * d; ctx.fillStyle = i % 3 ? '#8a7f78' : '#c8bdb4'; ctx.fillRect(x, y, 2 * S * d + 1, 2 * S * d + 1); } ctx.globalAlpha = 1; }
   function embers(t, k) { ctx.globalCompositeOperation = 'lighter'; const n = o.reduced ? 20 : 60; for (let i = 0; i < n; i++) { const p = (t * (0.08 + rnd(i + 80) * 0.12) + rnd(i + 81)) % 1, x = rnd(i + 82) * W + Math.sin(t * 2 + i) * 20 * S, y = H * (1.05 - p * 1.1), sz = (3 + rnd(i + 83) * 6) * S; ctx.globalAlpha = k * Math.sin(p * Math.PI) * (0.5 + 0.5 * Math.sin(t * 9 + i)); ctx.drawImage(ember, x - sz, y - sz, sz * 2, sz * 2); } ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
-  function debris(t, k, speed = 1) { const n = o.reduced ? 15 : 45; ctx.fillStyle = '#1a1210'; for (let i = 0; i < n; i++) { const p = (t * speed * (0.15 + rnd(i + 90) * 0.3) + rnd(i + 91)) % 1, x = W * (-0.1 + p * 1.2), y = rnd(i + 92) * H + Math.sin(p * 6 + i) * 30 * S, s = (2 + rnd(i + 93) * 7) * S; ctx.globalAlpha = k * 0.8; ctx.save(); ctx.translate(x, y); ctx.rotate(t * 3 * rnd(i + 94) + i); ctx.fillRect(-s, -s / 3, s * 2, s * 0.66); ctx.restore(); } ctx.globalAlpha = 1; const dbr = store.img['15_debris']; if (dbr && !o.reduced) { ctx.globalAlpha = 0.7 * k; ctx.drawImage(dbr, -W * 0.2 + ((t * speed * 0.2) % 1) * W * 1.4, 0, W, H); ctx.globalAlpha = 1; } }
+  function debris(t, k, speed = 1) { const n = o.reduced ? 15 : 45; ctx.fillStyle = '#1a1210'; for (let i = 0; i < n; i++) { const p = (t * speed * (0.15 + rnd(i + 90) * 0.3) + rnd(i + 91)) % 1, x = W * (-0.1 + p * 1.2), y = rnd(i + 92) * H + Math.sin(p * 6 + i) * 30 * S, s = (2 + rnd(i + 93) * 7) * S; ctx.globalAlpha = k * 0.8; ctx.save(); ctx.translate(x, y); ctx.rotate(t * 3 * rnd(i + 94) + i); ctx.fillRect(-s, -s / 3, s * 2, s * 0.66); ctx.restore(); } ctx.globalAlpha = 1; const dbr = store.img['15_debris']; if (dbr && !o.reduced) { const dh = H * 1.1, dw = dh * dbr.width / dbr.height, z = 1 + ((t * speed * 0.35) % 1) * 0.6; ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.75 * k; ctx.drawImage(dbr, (W - dw * z) / 2, (H - dh * z) / 2, dw * z, dh * z); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; } }
   function faceAt(id, x, y, size, alpha = 1, lit = 1) {
     const f = faceOf(id); if (!f) return;
     ctx.globalAlpha = clamp(alpha); ctx.drawImage(f, x - size / 2, y - size / 2, size, size); ctx.globalAlpha = 1;
@@ -252,6 +281,7 @@ export async function playOpening(o) {
     let shake = 0;
     if (s.blast) shake = Math.max(0, 1 - (t - CUES.blast) / 2.5) * 22;
     if (s.handheld) shake = Math.max(shake, 2.5 * s.handheld);
+    if (s.tremor) shake = Math.max(shake, 0.8 + 5 * k * k); // le sol se met à vibrer avant l'explosion
     if (s.door && t > CUES.clang) shake = Math.max(shake, Math.max(0, 1 - (t - CUES.clang) / 0.8) * 18);
     if (s.title && t > CUES.title) shake = Math.max(shake, Math.max(0, 1 - (t - CUES.title) / 0.5) * 10);
     if (o.reduced) shake = 0;
@@ -376,6 +406,10 @@ export async function playOpening(o) {
       }
       const fo = clamp((t - (CUES.end - 2.5)) / 2.5); if (fo) { ctx.fillStyle = `rgba(0,0,0,${fo})`; ctx.fillRect(0, 0, W, H); }
     }
+    if (s.tick) for (let j = 1; j < 4; j++) if (t > s.t0 + j) once('tick' + j, () => F?.click(getAudio().currentTime + 0.01, 0.7)); // tic-tac de la pendule
+    if (s.tremor) { once('hb1', () => F?.heartbeat(getAudio().currentTime + 0.4, 0.8)); if (k > 0.5) once('hb2', () => F?.heartbeat(getAudio().currentTime + 0.05, 1)); }
+    if (s.clangFx && t > CUES.clang) { const dt = t - CUES.clang, fl = clamp(1 - dt / 0.3); if (fl && !o.reduced) { ctx.fillStyle = `rgba(255,235,220,${fl * 0.6})`; ctx.fillRect(0, 0, W, H); } }
+    if (s.debris && !s.blast) debris(t, s.debris, 0.5);
     // ── particules d'ambiance ──
     if (s.snow) snow(t, s.snow, s.img === '07_horizon' ? 0.3 : 0);
     if (s.ash && !s.blast) ash(t, s.ash);
@@ -391,7 +425,7 @@ export async function playOpening(o) {
     ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.16; const gt = grains[Math.floor(t * 24) % 4]; const ox = Math.floor(rnd(Math.floor(t * 24)) * 160);
     for (let y = -ox; y < H; y += 160 * 2) for (let x = -ox; x < W; x += 160 * 2) ctx.drawImage(gt, x, y, 320, 320);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    const fin = clamp((t - s.t0) / 0.35), fout = s.title ? 1 : clamp((s.t1 - t) / 0.25);
+    const nx = SH[SH.indexOf(s) + 1], fin = s.cut ? 1 : clamp((t - s.t0) / (s.t0 === 0 ? 0.6 : 0.35)), fout = s.title || (nx && nx.cut) ? 1 : clamp((s.t1 - t) / 0.25);
     const fade = 1 - Math.min(fin, fout); if (fade > 0 && !(s.blast && t - CUES.blast < 1)) { ctx.fillStyle = `rgba(0,0,0,${fade})`; ctx.fillRect(0, 0, W, H); }
     // sous-titres
     const c = CAPTIONS.find(([a0, a1]) => t >= a0 && t < a1);

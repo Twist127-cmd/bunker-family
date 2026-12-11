@@ -45,3 +45,11 @@ Ces deux images améliorent la profondeur. Dans ChatGPT, demande « fond transpa
 |---|---|
 | `14_neige_premier_plan.png` | Large blurry snowflakes in the foreground, out of focus, isolated on a transparent background. |
 | `15_debris.png` | Flying debris, splinters and ash pieces, motion blur, isolated on a transparent background. |
+
+## Plans de coupe (décembre 2026)
+Images paysage 16:9 (1672 × 941) dans `assets/cine/`, la caméra n'en cadre qu'une bande verticale :
+`a_horloge` (18 h 42), `b_table` (raclette vue du dessus), `c_vin` (le vin frissonne avant l'explosion),
+`d_vitre` (la baie vitrée vole en éclats), `e_pieds` (pantoufles dans l'escalier), `f_volant` (on serre le volant
+de la porte — CLANG), `g_dehors` (la trappe sous la neige), `h_papier` (le dernier rouleau).
+Calques sur fond noir, fusionnés en « écran » : `14_neige_premier_plan`, `15_debris`.
+Après un changement d'image : `npm run cine`.

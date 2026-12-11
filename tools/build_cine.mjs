@@ -11,7 +11,7 @@ const IMGS = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'opening.js'), 'u
 
 const SRC = path.join(ROOT, 'assets', 'cine');
 const OUT = path.join(ROOT, 'web', 'cine');
-const MAXS = 1296, Q = 0.82; // plus grand côté : 864 × 1296 pour un plan vertical, 1296 × 864 pour l'affiche
+const MAXS = 1296, Q = 0.82; // plans de coupe en paysage (a_… à h_…) : 1672 px, la caméra n'en montre qu'une bande verticale ; plus grand côté : 864 × 1296 pour un plan vertical, 1296 × 864 pour l'affiche
 fs.mkdirSync(OUT, { recursive: true });
 const all = fs.existsSync(SRC) ? fs.readdirSync(SRC).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)) : [];
 const MIMES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' };
@@ -28,7 +28,7 @@ try {
     const b64 = fs.readFileSync(path.join(SRC, f)).toString('base64');
     const out = await page.evaluate(`(async () => {
       const img = new Image(); img.src = 'data:${mime};base64,${b64}'; await img.decode();
-      const k = Math.min(1, ${MAXS} / Math.max(img.naturalWidth, img.naturalHeight)), W = Math.round(img.naturalWidth * k), H = Math.round(img.naturalHeight * k);
+      const k = Math.min(1, ${/^[a-z]_/.test(name) ? 1672 : MAXS} / Math.max(img.naturalWidth, img.naturalHeight)), W = Math.round(img.naturalWidth * k), H = Math.round(img.naturalHeight * k);
       const c = new OffscreenCanvas(W, H), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, W, H);
       const blob = await c.convertToBlob({ type: 'image/webp', quality: ${Q} });
       const u = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000));
